@@ -25,14 +25,19 @@
             --product-cravematch: #FF7F6E;
             --product-cravematch-hover: #E66858;
 
-            --product-tripkit: #074469;
-            --product-tripkit-accent: #0284C7;
-            --product-tripkit-hover: #0369A1;
-
             --product-finyang: #D4B36A;
             --product-finyang-hover: #B8923F;
             --product-finyang-navy: #0A1128;
             --product-finyang-bg: #FCF9F2;
+
+            --product-upbook: #DE0442;
+            --product-upbook-hover: #B5033A;
+            --product-upbook-bg: #FFF6F8;
+
+            --product-rafiki: #B8431B;
+            --product-rafiki-hover: #9E3714;
+            --product-rafiki-sage: #1A6454;
+            --product-rafiki-bg: #FBF8F3;
 
             --product-afribush: #B88A34;
             --product-afribush-hover: #967027;
@@ -65,6 +70,11 @@
             background: rgba(16, 185, 129, 0.12);
             color: #059669;
             border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+        .badge-early {
+            background: rgba(222, 4, 66, 0.1);
+            color: #B5033A;
+            border: 1px solid rgba(222, 4, 66, 0.24);
         }
     </style>
 </head>
@@ -167,7 +177,7 @@
                             <span class="text-xs font-bold uppercase tracking-wider text-[#B8923F] bg-amber-50 border border-amber-200/70 px-3 py-1 rounded-full">Financial Intelligence</span>
                             <span class="badge-live text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Live Production</span>
                         </div>
-                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">FinYang AI <span class="w-9 h-9 md:w-11 md:h-11 rounded-xl bg-white shadow-md border border-amber-200/80 inline-flex items-center justify-center p-1.5"><img src="../finyang-logo.svg" alt="FinYang AI Logo" class="h-full w-auto object-contain"></span></h2>
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">FinYang AI <img src="../finyang-logo.svg" alt="FinYang AI Logo" class="w-11 h-11 md:w-12 md:h-12 rounded-full shadow-md object-contain inline-block"></h2>
                         <p class="mt-4 text-lg text-slate-600 leading-relaxed">
                             Bank statement intelligence for any bank in any country. Turn multi-month, multi-account PDF statements into verified ledgers, audited cash-flow metrics, and decision-ready AI credit committee memorandums in minutes.
                         </p>
@@ -190,7 +200,7 @@
                             </div>
                         </div>
                         <div class="mt-10 flex flex-wrap gap-4">
-                            <a href="https://finyang.net/" target="_blank" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#0A1128] hover:bg-[#14224A] text-[#F0DA9A] border border-[#D4B36A]/40 font-semibold shadow-lg transition-all text-base">
+                            <a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#0A1128] hover:bg-[#14224A] text-[#F0DA9A] border border-[#D4B36A]/40 font-semibold shadow-lg transition-all text-base">
                                 Visit FinYang Website &rarr;
                             </a>
                         </div>
@@ -202,162 +212,151 @@
             </div>
         </section>
 
-        <!-- Product 3: CraveMatch (Salmon Pink) -->
-        <section id="crave-match" class="py-24 bg-[#FFF6F5] border-b border-red-100">
-            <div class="container mx-auto px-6">
-                <!-- Intro: banner + headline -->
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div class="lg:order-2 animate-on-scroll fade-in-up">
-                        <div class="flex flex-wrap items-center gap-2 mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#FF7F6E] bg-red-50 border border-red-200/60 px-3 py-1 rounded-full">Recipes · Nutrition · Fitness</span>
-                            <span class="badge-upcoming text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Upcoming Product</span>
-                        </div>
-                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">CraveMatch <img src="../crave-match.png" alt="CraveMatch Logo" class="w-9 h-9 md:w-11 md:h-11 rounded-xl shadow-md object-contain inline-block"></h2>
-                        <p class="mt-4 text-xl md:text-2xl font-extrabold text-brand-navy leading-snug">
-                            Swipe dinner. <span class="text-[#FF7F6E]">Eat well.</span> <span class="text-[#2F8F82]">Move well.</span>
-                        </p>
-                        <p class="mt-3 text-lg text-slate-600 leading-relaxed">
-                            Pick dinner in seconds, cook from what's already in your fridge, snap your meals to track calories, and follow guided workouts, all tuned to how you feel today.
-                        </p>
-                        <div class="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-slate-700">
-                            <span class="bg-white border border-red-100 rounded-full px-3.5 py-1.5 shadow-sm">1,200+ recipes</span>
-                            <span class="bg-white border border-red-100 rounded-full px-3.5 py-1.5 shadow-sm">iPhone &amp; Android</span>
-                            <span class="bg-white border border-red-100 rounded-full px-3.5 py-1.5 shadow-sm">Apple Health &amp; Health Connect</span>
-                        </div>
-                        <div class="mt-8 flex flex-wrap gap-4">
-                            <a href="https://crave-match.vercel.app" target="_blank" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#FF7F6E] hover:bg-[#E66858] text-white font-semibold shadow-lg transition-all text-base">
-                                Launch Interactive Web Demo &rarr;
-                            </a>
-                        </div>
-                    </div>
-                    <div class="lg:order-1 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <img src="../cravematch-banner.png" alt="CraveMatch: swipe dinner, eat well, move well" width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-red-100 aspect-[2/1] object-cover">
-                    </div>
-                </div>
-
-                <!-- Features in two groups + what's new -->
-                <div class="mt-14 grid lg:grid-cols-3 gap-6 animate-on-scroll fade-in-up">
-                    <div class="bg-white rounded-3xl border border-red-100 shadow-sm p-6 md:p-7">
-                        <p class="text-xs font-bold uppercase tracking-wider text-[#FF7F6E]">Eat</p>
-                        <h3 class="mt-1 text-xl font-extrabold text-brand-navy">Dinner, decided</h3>
-                        <ul class="mt-5 space-y-4">
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center text-lg">🔥</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Swipe to match.</strong> Swipe right to shortlist a dish. Every swipe teaches CraveMatch your taste.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center text-lg">🧊</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Smart fridge.</strong> Scan a barcode or snap your shelves. Recipes show how much you can already make.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center text-lg">🛒</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Smart grocery list.</strong> Add what's missing in one tap. What you already have is left off.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-red-50 flex items-center justify-center text-lg">🤖</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">AI sous chef.</strong> Ask for swaps and ideas that fit your tastes and your fridge.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-white rounded-3xl border border-teal-100 shadow-sm p-6 md:p-7">
-                        <p class="text-xs font-bold uppercase tracking-wider text-[#2F8F82]">Feel &amp; move</p>
-                        <h3 class="mt-1 text-xl font-extrabold text-brand-navy">Your vitality, in one place</h3>
-                        <ul class="mt-5 space-y-4">
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-teal-50 flex items-center justify-center text-lg">💚</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Vitality score.</strong> One daily score from your meals, steps, sleep and activity.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-teal-50 flex items-center justify-center text-lg">📸</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Snap a meal.</strong> Point the scanner at your plate and watch AI label each food with calories and macros.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-teal-50 flex items-center justify-center text-lg">🏋️</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Guided workouts.</strong> Sessions picked for today, with animated moves, a rep counter and timers.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 w-9 h-9 rounded-xl bg-teal-50 flex items-center justify-center text-lg">🌸</span>
-                                <span class="text-sm text-slate-700"><strong class="text-brand-navy">Cycle-aware.</strong> Optional meals and workouts suited to each phase of your cycle.</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="rounded-3xl p-6 md:p-7 text-white shadow-lg bg-gradient-to-br from-[#3A1514] via-[#6E2522] to-[#B8463A]">
-                        <p class="text-xs font-bold uppercase tracking-wider text-[#FFD7CF]">What's new</p>
-                        <h3 class="mt-1 text-xl font-extrabold">Latest update</h3>
-                        <ul class="mt-5 space-y-3.5 text-sm text-red-50/95">
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"></span>
-                                <span><strong class="text-white">Guided workouts:</strong> pick a workout suited to how you are today and follow along with animated moves, a rep counter, timers and rest breaks.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"></span>
-                                <span><strong class="text-white">Your week:</strong> a heat map of your vitality across the week.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"></span>
-                                <span>Cycle-aware meals and workouts.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"></span>
-                                <span>Your Pro subscription now stays with your account across devices.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <span class="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#5EEAD4]"></span>
-                                <span>Manage your subscription straight from Settings.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Product 4: TripKit (Aviation Teal / Cobalt Blue) -->
-        <section id="tripkit" class="py-24 bg-white border-b border-slate-200/60">
+        <!-- Product 3: Upbook (Crimson Rose) -->
+        <section id="upbook" class="py-24 bg-[#FFF6F8] border-b border-rose-100">
             <div class="container mx-auto px-6">
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
                     <div class="animate-on-scroll fade-in-up">
-                        <div class="flex items-center gap-2 mb-3">
-                            <span class="text-xs font-bold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/60 px-3 py-1 rounded-full">Smart Travel Companion</span>
-                            <span class="badge-upcoming text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Upcoming Product</span>
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#DE0442] bg-rose-50 border border-rose-200/70 px-3 py-1 rounded-full">AI Accounting Layer</span>
+                            <span class="badge-early text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Early Access</span>
                         </div>
-                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">TripKit <img src="../trip-kit-icon.png" alt="TripKit Logo" class="w-9 h-9 md:w-11 md:h-11 rounded-xl shadow-md object-contain inline-block"></h2>
-                        <p class="mt-4 text-lg text-slate-600 leading-relaxed">
-                            The all-in-one flight copilot and offline travel suite. From in-flight GNSS telemetry tracking in airplane mode to dynamic day-by-day itineraries and zero-Wi-Fi multiplayer lounge games.
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">Upbook <img src="../upbook-icon.svg" alt="Upbook Logo" class="w-9 h-9 md:w-11 md:h-11 rounded-xl shadow-md object-contain inline-block"></h2>
+                        <p class="mt-4 text-xl md:text-2xl font-extrabold text-brand-navy leading-snug">
+                            Your accounting system, <span class="text-[#DE0442]">without the accounting.</span>
+                        </p>
+                        <p class="mt-3 text-lg text-slate-600 leading-relaxed">
+                            Upbook is a plain-English AI layer on top of Xero, Sage, and Microsoft 365. Ask for what you need—it reconciles multi-currency payments, chases overdue invoices, tracks bills, and keeps your books tidy while checking with you before anything important.
                         </p>
                         <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0284C7] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>In-Flight Telemetry:</strong> Altitude, ground speed, and route ETA (no Wi-Fi needed).</span>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-rose-200/70 shadow-sm">
+                                <span class="text-[#DE0442] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Official Connections:</strong> Works inside Xero, Sage, Outlook, OneDrive, Excel, Word, and PowerPoint.</span>
                             </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0284C7] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Dynamic Itineraries:</strong> Live destination weather, flight gates & reservations.</span>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-rose-200/70 shadow-sm">
+                                <span class="text-[#DE0442] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Payment &amp; Invoice Automation:</strong> Sorts multi-currency bank lines and chases late payers on schedule.</span>
                             </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0284C7] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Offline Nearby Lounge:</strong> P2P multiplayer Rummikub & Chess in flight.</span>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-rose-200/70 shadow-sm">
+                                <span class="text-[#DE0442] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>You Stay in Charge:</strong> Confidence thresholds, look-but-don't-touch mode, full audit log &amp; one-click undo.</span>
                             </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0284C7] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Travel Wallet & eSIM:</strong> Stacked boarding passes with QR codes & global data.</span>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-rose-200/70 shadow-sm">
+                                <span class="text-[#DE0442] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Slip-Scan, Slack &amp; MCP:</strong> Native Slip-Scan receipt sync, Slack alerts, MCP server, plus web, iOS &amp; Android apps.</span>
                             </div>
                         </div>
-                        <div class="mt-10">
-                            <a href="./contact.html" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#074469] hover:bg-[#05324D] text-white font-semibold shadow-lg transition-all text-base">
-                                Inquire Early Access &rarr;
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#DE0442] hover:bg-[#B5033A] text-white font-semibold shadow-lg transition-all text-base">
+                                Visit Upbook Website &rarr;
                             </a>
                         </div>
                     </div>
                     <div class="animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <img src="../tripkit-banner.png" alt="TripKit Showcase Banner" width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-sky-200 aspect-[2/1] object-cover">
+                        <a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="block group">
+                            <img src="../upbook-banner.png" alt="Upbook: Your accounting system, without the accounting" width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-rose-200/60 aspect-[2/1] object-cover transform transition-transform duration-500 group-hover:scale-[1.02]">
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Product 5: AfriBush (Savanna Gold & Deep Ranger Slate) -->
+        <!-- Product 4: CraveMatch (Salmon Pink & Vitality Teal) -->
+        <section id="crave-match" class="py-24 bg-[#FFF6F5] border-b border-red-100">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="lg:order-2 animate-on-scroll fade-in-up">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#FF7F6E] bg-red-50 border border-red-200/60 px-3 py-1 rounded-full">Vitality · Nutrition · Fitness</span>
+                            <span class="badge-upcoming text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Upcoming Product</span>
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">CraveMatch <img src="../crave-match.png" alt="CraveMatch Logo" class="w-9 h-9 md:w-11 md:h-11 rounded-xl shadow-md object-contain inline-block"></h2>
+                        <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+                            Swipe dinner. Eat well. Move well. CraveMatch is a personal vitality system across iPhone and Android that links with your phone's health platform and wearables to unite daily vitality scoring, live AI meal scanning, guided workouts, smart fridge matching, and 1,200+ recipes.
+                        </p>
+                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-teal-200/70 shadow-sm">
+                                <span class="text-[#2F8F82] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Cross-Phone Health Sync:</strong> Apple Health &amp; Health Connect (Apple Watch, Samsung Health, Fitbit, Garmin, Oura) kept on-device.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-teal-200/70 shadow-sm">
+                                <span class="text-[#2F8F82] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Vitality Score &amp; Live Scanner:</strong> Daily vitality score, weekly heat map &amp; live camera calorie/macro scanner.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-red-100 shadow-sm">
+                                <span class="text-[#FF7F6E] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Guided Workouts &amp; Cycle-Aware:</strong> Animated sessions with rep counters &amp; timers, plus cycle-aware meals and training.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-red-100 shadow-sm">
+                                <span class="text-[#FF7F6E] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Swipe Dinner &amp; Smart Fridge:</strong> Swipe 1,200+ recipes, scan barcodes or shelves &amp; build one-tap smart grocery lists.</span>
+                            </div>
+                        </div>
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#FF7F6E] hover:bg-[#E66858] text-white font-semibold shadow-lg transition-all text-base">
+                                Visit CraveMatch Website &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:order-1 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="block group">
+                            <img src="../cravematch-banner.png" alt="CraveMatch: swipe dinner, eat well, move well" width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-red-100 aspect-[2/1] object-cover transform transition-transform duration-500 group-hover:scale-[1.02]">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product 5: Rafiki (Terracotta & Sage) -->
+        <section id="rafiki" class="py-24 bg-[#FBF8F3] border-b border-stone-200/80">
+            <div class="container mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-on-scroll fade-in-up">
+                        <div class="flex flex-wrap items-center gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-[#B8431B] bg-orange-50 border border-orange-200/70 px-3 py-1 rounded-full">Offline SMS AI · Africa</span>
+                            <span class="badge-upcoming text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Upcoming Product</span>
+                        </div>
+                        <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy flex items-center gap-3">Rafiki <img src="../rafiki-icon.svg" alt="Rafiki Logo" class="w-9 h-9 md:w-11 md:h-11 rounded-xl shadow-md object-contain inline-block"></h2>
+                        <p class="mt-4 text-xl md:text-2xl font-extrabold text-brand-navy leading-snug">
+                            AI across Africa. <span class="text-[#B8431B]">No internet required.</span>
+                        </p>
+                        <p class="mt-3 text-lg text-slate-600 leading-relaxed">
+                            Roughly 65% of people across Sub-Saharan Africa live within mobile cellular coverage yet remain offline. Rafiki lets anyone text a local phone number from any keypad phone or smartphone to get concise, context-aware AI help over plain SMS.
+                        </p>
+                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-sm">
+                                <span class="text-[#B8431B] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Works on Any GSM Phone:</strong> Zero data bundles, Wi-Fi, app downloads, or account passwords required.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-sm">
+                                <span class="text-[#1A6454] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Tool-Calling AI Harness:</strong> Live FX rates, 3-day weather, safe math, reminders &amp; factual lookup.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-sm">
+                                <span class="text-[#B8431B] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>Single-Bubble GSM-7 SMS:</strong> Delivers concatenated multi-part replies cleanly on basic feature phones.</span>
+                            </div>
+                            <div class="flex items-start bg-white p-3.5 rounded-xl border border-stone-200/80 shadow-sm">
+                                <span class="text-[#1A6454] font-bold mr-3">✓</span>
+                                <span class="text-sm text-slate-700"><strong>29 African Country Presets:</strong> Launching in South Africa (+27), Angola (+244) next, across major languages.</span>
+                            </div>
+                        </div>
+                        <div class="mt-10 flex flex-wrap gap-4">
+                            <a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#B8431B] hover:bg-[#9E3714] text-white font-semibold shadow-lg transition-all text-base">
+                                Visit Rafiki Website &rarr;
+                            </a>
+                        </div>
+                    </div>
+                    <div class="animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                        <a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="block group">
+                            <img src="../rafiki-banner.png" alt="Rafiki: AI across Africa. No internet required." width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-stone-200/80 aspect-[2/1] object-cover transform transition-transform duration-500 group-hover:scale-[1.02]">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product 6: AfriBush (Savanna Gold & Deep Ranger Slate) -->
         <section id="afribush" class="py-24 bg-[#FBF8F2] border-b border-amber-200/60">
             <div class="container mx-auto px-6">
                 <div class="grid lg:grid-cols-2 gap-12 items-center">
@@ -389,13 +388,13 @@
                             </div>
                         </div>
                         <div class="mt-10 flex flex-wrap gap-4">
-                            <a href="https://afribush.com/" target="_blank" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#121A14] hover:bg-[#1D2B20] text-[#F0CF85] border border-[#D4A346]/40 font-semibold shadow-lg transition-all text-base">
+                            <a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-8 py-3.5 rounded-xl bg-[#121A14] hover:bg-[#1D2B20] text-[#F0CF85] border border-[#D4A346]/40 font-semibold shadow-lg transition-all text-base">
                                 Visit AfriBush Website &rarr;
                             </a>
                         </div>
                     </div>
                     <div class="lg:order-1 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <a href="https://afribush.com/" target="_blank" class="block group">
+                        <a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="block group">
                             <img src="../afribush-banner.png" alt="AfriBush Showcase Banner" width="1200" height="600" loading="lazy" decoding="async" class="rounded-3xl shadow-xl w-full border border-amber-200/50 aspect-[2/1] object-cover transform transition-transform duration-500 group-hover:scale-[1.02]">
                         </a>
                     </div>
@@ -422,10 +421,11 @@
                     <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Products</h3>
                     <ul class="text-slate-400 space-y-2.5 text-sm">
                         <li><a href="./slip-scan.html" class="hover:text-blue-400 transition-colors">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
-                        <li><a href="https://crave-match.vercel.app" target="_blank" class="hover:text-red-400 transition-colors">CraveMatch <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="./products.html#tripkit" class="hover:text-sky-400 transition-colors">TripKit <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
+                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition-colors">Upbook <span class="text-xs text-rose-400">(Early Access)</span></a></li>
+                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">CraveMatch <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition-colors">Rafiki <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
                     </ul>
                 </div>
                 <div>
