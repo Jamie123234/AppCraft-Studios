@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Services - AppCraft Studios</title>
+    <title>Our Capabilities - AppCraft Studios</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -23,17 +23,74 @@
         .bg-brand-navy { background-color: var(--brand-navy); }
         .bg-brand-light-blue { background-color: var(--brand-light-blue); }
         .border-brand-primary { border-color: var(--brand-primary); }
-        
-        .btn-primary { background-color: var(--brand-primary); color: white; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 18px var(--brand-accent-glow); }
-        .btn-primary:hover { background-color: var(--brand-primary-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35); }
-        
+
+        .btn-primary {
+            background-color: var(--brand-primary);
+            color: white;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 18px var(--brand-accent-glow);
+        }
+        .btn-primary:hover {
+            background-color: var(--brand-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35);
+        }
+
         .animate-on-scroll { opacity: 0; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
         .fade-in-up { transform: translateY(30px); }
         .is-visible { opacity: 1; transform: translate(0, 0); }
+
         header { transition: background-color 0.3s, box-shadow 0.3s; }
         header.scrolled { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06); }
         .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
-        .service-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(11, 25, 44, 0.08); }
+
+        .hero-section {
+            position: relative;
+            background: linear-gradient(135deg, #F0F5FB 0%, #FFFFFF 50%, #E8F0FA 100%);
+            background-size: 200% 200%;
+            animation: heroShift 12s ease infinite;
+        }
+        @keyframes heroShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--brand-primary);
+            transition: width 0.3s ease-in-out;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .capability-card {
+            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+        .capability-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(29, 99, 237, 0.35);
+            box-shadow: 0 18px 40px -16px rgba(29, 99, 237, 0.16);
+        }
+        .capability-card .icon-tile {
+            background: linear-gradient(180deg, #F8FBFF 0%, #EAF2FE 100%);
+            border: 1px solid rgba(29, 99, 237, 0.16);
+            color: var(--brand-primary);
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        .capability-card:hover .icon-tile {
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            color: #FFFFFF;
+            box-shadow: 0 10px 22px -8px rgba(29, 99, 237, 0.48);
+            transform: scale(1.04);
+        }
     </style>
 </head>
 <body>
@@ -47,9 +104,9 @@
                     <span>AppCraft Studios</span>
                 </a>
                 <nav class="hidden md:flex items-center space-x-8">
-                    <a href="./products.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
-                    <a href="./services.html" class="text-brand-primary font-bold">Services</a>
-                    <a href="./contact.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Contact</a>
+                    <a href="./products.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
+                    <a href="./services.html" class="nav-link text-brand-primary font-bold">Services</a>
+                    <a href="./contact.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Contact</a>
                 </nav>
                 <div class="hidden md:block">
                     <a href="./contact.html" class="btn-primary font-semibold px-6 py-2.5 rounded-xl">Get in Touch</a>
@@ -70,118 +127,249 @@
     </header>
 
     <!-- Main Content -->
-    <main class="pt-24">
+    <main>
         <!-- Page Hero -->
-        <section class="text-center py-20 bg-gradient-to-b from-[#F0F5FB] to-[#F8FAFC] border-b border-slate-200/60">
+        <section class="hero-section text-center pt-36 pb-20 border-b border-slate-200/60">
             <div class="container mx-auto px-6">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-brand-primary text-xs font-bold uppercase tracking-wider mb-4 animate-on-scroll fade-in-up">Engineering Expertise</span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-navy animate-on-scroll fade-in-up">Our Capabilities</h1>
-                <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-600 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-brand-primary text-xs font-bold uppercase tracking-wider mb-5 animate-on-scroll fade-in-up">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+                    Engineering &amp; Product Disciplines
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-navy tracking-tight animate-on-scroll fade-in-up">Our Capabilities</h1>
+                <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-600 leading-relaxed animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
                     We offer a specialized set of engineering and design disciplines that power our products and select client partnerships.
                 </p>
+                <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs md:text-sm font-semibold text-slate-600 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
+                    <span class="inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Production AI &amp; OCR
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Native &amp; Cross-Platform Apps
+                    </span>
+                    <span class="inline-flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        Offline-First &amp; Cloud Systems
+                    </span>
+                </div>
             </div>
         </section>
 
-        <!-- Services Grid -->
+        <!-- Capabilities Grid -->
         <section class="py-24 bg-white">
             <div class="container mx-auto px-6">
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Service 1 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.2s;">
+                    <!-- Capability 01 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.05s;">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">🤖</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">AI & Machine Learning</h3>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="4" y="4" width="16" height="16" rx="2"/>
+                                        <rect x="9" y="9" width="6" height="6"/>
+                                        <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">01</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">AI &amp; Applied Intelligence</h3>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm">
                                 From financial OCR in Slip-Scan, forensic underwriting in FinYang AI, and accounting agents in Upbook to meal-vision vitality AI in CraveMatch and offline SMS AI in Rafiki, we engineer practical AI systems that solve real-world problems.
                             </p>
                         </div>
-                    </div>
-                    <!-- Service 2 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.4s;">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">📱</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">Cross-Platform Development</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Using modern frameworks like Flutter and Swift/Kotlin, we architect fluid, high-performance mobile applications for iOS and Android from single, maintainable codebases.
-                            </p>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Document OCR</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">AI Agents</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Computer Vision</span>
                         </div>
                     </div>
-                    <!-- Service 3 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.6s;">
+
+                    <!-- Capability 02 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.1s;">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">⚡</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">Cloud & Backend Systems</h3>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="5" y="2" width="14" height="20" rx="2"/>
+                                        <path d="M12 18h.01"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">02</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Cross-Platform Mobile &amp; Web</h3>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Resilient API architectures built with Node.js, Express, Go, and PostgreSQL. Engineered for sub-second responses, continuous scalability, and bulletproof security.
+                                Fluid iOS, Android, and web applications built with Flutter, Swift/Kotlin, and modern TypeScript/React architectures—delivering native performance and hardware integrations from maintainable codebases.
                             </p>
                         </div>
-                    </div>
-                    <!-- Service 4 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.8s;">
-                        <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">🎨</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">UI/UX & Design Systems</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Micro-animations, dark-mode ergonomics, and cohesive component ecosystems that elevate standard software into unforgettable, high-conversion experiences.
-                            </p>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Flutter</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">iOS &amp; Android</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Next.js &amp; React</span>
                         </div>
                     </div>
-                    <!-- Service 5 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 1.0s;">
+
+                    <!-- Capability 03 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.15s;">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">🚀</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">DevOps & Cloud Infrastructure</h3>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="3" width="20" height="7" rx="2"/>
+                                        <rect x="2" y="14" width="20" height="7" rx="2"/>
+                                        <path d="M6 6.5h.01"/><path d="M6 17.5h.01"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">03</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Cloud &amp; Backend Systems</h3>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Automated CI/CD deployment pipelines, container orchestration with Docker and Kubernetes, and infrastructure-as-code to ensure high availability, lightning-fast releases, and zero-downtime reliability.
+                                Resilient APIs, webhooks, and data pipelines built with Node.js, Python, Go, and PostgreSQL—engineered for low-latency responses, strict ledger integrity, and continuous scalability.
                             </p>
                         </div>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">PostgreSQL</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Node.js &amp; Python</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Realtime APIs</span>
+                        </div>
                     </div>
-                    <!-- Service 6 -->
-                    <div class="bg-[#F0F6FE] border border-blue-100 p-8 rounded-3xl service-card transition-all duration-300 animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 1.2s;">
+
+                    <!-- Capability 04 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.2s;">
                         <div>
-                            <div class="w-14 h-14 rounded-2xl bg-blue-100 text-brand-primary flex items-center justify-center text-2xl font-bold mb-6">🛡️</div>
-                            <h3 class="text-2xl font-bold text-brand-navy">Enterprise Security & Compliance</h3>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                        <polyline points="2 17 12 22 22 17"/>
+                                        <polyline points="2 12 12 17 22 12"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">04</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Product Design &amp; Systems</h3>
                             <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Bank-grade end-to-end encryption, automated vulnerability auditing, zero-trust access controls, and SOC2/POPIA-ready data architectures engineered to safeguard sensitive financial, personal, and enterprise assets.
+                                Refined visual hierarchy, cohesive component libraries, light/dark ergonomics, and tactile interactions that turn complex financial and operational workflows into clear software.
                             </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Design Systems</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Interaction Craft</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Light &amp; Dark UI</span>
+                        </div>
+                    </div>
+
+                    <!-- Capability 05 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.25s;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="18" cy="18" r="3"/>
+                                        <circle cx="6" cy="6" r="3"/>
+                                        <path d="M6 21V9a9 9 0 0 0 9 9"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">05</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">DevOps &amp; Cloud Infrastructure</h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
+                                Automated CI/CD deployment pipelines, container orchestration with Docker, telemetry monitoring, and infrastructure-as-code for rapid releases and zero-downtime reliability.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">CI/CD Pipelines</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Docker &amp; Cloud</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Zero-Downtime</span>
+                        </div>
+                    </div>
+
+                    <!-- Capability 06 -->
+                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.3s;">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
+                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
+                                        <path d="m9 12 2 2 4-4"/>
+                                    </svg>
+                                </div>
+                                <span class="text-xs font-bold tracking-widest text-slate-400">06</span>
+                            </div>
+                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Enterprise Security &amp; Compliance</h3>
+                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
+                                End-to-end AES-256 and TLS encryption, scoped permissions, full audit logging, and POPIA/SOC2-aligned data architectures built to protect sensitive financial and personal records.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">AES-256 &amp; TLS</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">POPIA &amp; SOC2</span>
+                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Zero-Trust Auth</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Capabilities Checklist -->
-        <section class="py-24 bg-white border-b border-slate-200/60">
+        <!-- Delivery Standards -->
+        <section class="py-24 bg-slate-50 border-t border-b border-slate-200/60">
             <div class="container mx-auto px-6">
                 <div class="max-w-4xl mx-auto">
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy text-center mb-12">What We Deliver to Our Clients</h2>
+                    <div class="text-center mb-12">
+                        <span class="text-sm font-bold uppercase tracking-widest text-brand-primary">Delivery Standards</span>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mt-2">Built for Production from Day One</h2>
+                    </div>
                     <div class="grid md:grid-cols-2 gap-6">
-                        <div class="flex items-start bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
-                            <span class="text-brand-primary font-bold text-lg mr-4">✓</span>
+                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
+                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+                                </svg>
+                            </div>
                             <div>
                                 <h4 class="font-bold text-brand-navy text-base">Full Lifecycle Product Ownership</h4>
-                                <p class="text-slate-600 text-sm mt-1">From napkin wireframe to App Store and Google Play deployment.</p>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">From architecture and design systems through App Store, Google Play, and cloud release.</p>
                             </div>
                         </div>
-                        <div class="flex items-start bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
-                            <span class="text-brand-primary font-bold text-lg mr-4">✓</span>
+
+                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
+                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
                             <div>
-                                <h4 class="font-bold text-brand-navy text-base">SOC2 & Enterprise Data Security</h4>
-                                <p class="text-slate-600 text-sm mt-1">End-to-end encryption, scoped permissions, and automated security scanning.</p>
+                                <h4 class="font-bold text-brand-navy text-base">SOC2 &amp; Enterprise Data Security</h4>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">End-to-end encryption, scoped OAuth permissions, and automated security auditing.</p>
                             </div>
                         </div>
-                        <div class="flex items-start bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
-                            <span class="text-brand-primary font-bold text-lg mr-4">✓</span>
+
+                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
+                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
                             <div>
-                                <h4 class="font-bold text-brand-navy text-base">CI/CD & Automated DevOps</h4>
-                                <p class="text-slate-600 text-sm mt-1">Zero-downtime rolling deploys with automated integration test suites.</p>
+                                <h4 class="font-bold text-brand-navy text-base">CI/CD &amp; Automated Testing</h4>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">Zero-downtime rolling deployments backed by automated integration and regression suites.</p>
                             </div>
                         </div>
-                        <div class="flex items-start bg-slate-50 p-6 rounded-2xl border border-slate-200/70">
-                            <span class="text-brand-primary font-bold text-lg mr-4">✓</span>
+
+                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
+                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="20" x2="18" y2="10"/>
+                                    <line x1="12" y1="20" x2="12" y2="4"/>
+                                    <line x1="6" y1="20" x2="6" y2="14"/>
+                                </svg>
+                            </div>
                             <div>
                                 <h4 class="font-bold text-brand-navy text-base">Post-Launch Performance Analytics</h4>
-                                <p class="text-slate-600 text-sm mt-1">Real-time telemetry, crash auditing, and cohort retention metrics.</p>
+                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">Real-time telemetry, crash auditing, and cohort retention metrics across live deployments.</p>
                             </div>
                         </div>
                     </div>
@@ -191,6 +379,7 @@
 
         <!-- CTA Section -->
         <section class="py-20 bg-brand-navy text-white text-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:24px_24px]"></div>
             <div class="container mx-auto px-6 relative z-10">
                 <h2 class="text-3xl md:text-5xl font-extrabold text-white animate-on-scroll fade-in-up">Have a project in mind?</h2>
                 <p class="mt-4 max-w-xl mx-auto text-lg text-slate-300 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
