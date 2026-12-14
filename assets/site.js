@@ -2,12 +2,26 @@
 (() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Header background on scroll
+    // Header: slides away while scrolling down, comes back on scroll up, turns light over light sections.
     const header = document.querySelector('header.site');
     if (header) {
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+        const darkZones = [...document.querySelectorAll('.page-hero, .on-dark, footer.site')];
+        const menu = document.getElementById('mobile-menu');
+        let lastY = window.scrollY, ticking = false;
+        const onScroll = () => {
+            ticking = false;
+            const y = window.scrollY, mid = header.offsetHeight / 2;
+            const menuOpen = !!(menu && menu.classList.contains('open'));
+            header.classList.toggle('scrolled', y > 30);
+            if (Math.abs(y - lastY) > 6) {
+                header.classList.toggle('tucked', y > lastY && y > 160 && !menuOpen);
+                lastY = y;
+            }
+            header.classList.toggle('light', y > 30 && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
+        };
         onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        header.addEventListener('focusin', () => header.classList.remove('tucked'));
     }
 
     // Mobile menu
@@ -16,6 +30,7 @@
     if (toggle && menu) {
         toggle.addEventListener('click', () => {
             const open = menu.classList.toggle('open');
+            if (open) header.classList.remove('light', 'tucked');
             toggle.setAttribute('aria-expanded', open);
         });
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));

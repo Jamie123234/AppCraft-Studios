@@ -64,8 +64,17 @@ p { margin: 0; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Header ---------- */
-header.site { position: fixed; inset: 0 0 auto; z-index: 50; transition: background 0.3s, border-color 0.3s; border-bottom: 1px solid transparent; }
-header.site.scrolled { background: rgba(8, 12, 36, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.07); }
+header.site { position: fixed; inset: 0 0 auto; z-index: 50; transition: background 0.3s, border-color 0.3s, transform 0.4s var(--ease); border-bottom: 1px solid transparent; }
+header.site.scrolled { background: rgba(8, 12, 36, 0.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: rgba(255,255,255,0.07); }
+header.site.tucked { transform: translateY(-100%); }
+header.site.light { background: rgba(243, 245, 250, 0.78); border-color: rgba(10,14,38,0.07); }
+header.site.light .nav { color: var(--ink); }
+header.site.light .nav-links a { color: rgba(10,14,38,0.62); }
+header.site.light .nav-links a:hover, header.site.light .nav-links a[aria-current] { color: var(--ink); }
+header.site.light .nav-links a::after { background: var(--blue); }
+header.site.light .btn-light { background: var(--ink); color: #fff; }
+header.site.light .btn-light .arrow { background: rgba(255,255,255,0.16); color: #fff; }
+header.site.light .menu-btn { color: var(--ink); border-color: rgba(10,14,38,0.18); }
 .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; color: #fff; }
 .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
 .brand img { width: 36px; height: 36px; object-fit: contain; }

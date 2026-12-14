@@ -107,10 +107,19 @@
         /* ---------- Header ---------- */
         header {
             position: fixed; inset: 0 0 auto; z-index: 50;
-            transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+            transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s, transform 0.4s var(--ease);
             border-bottom: 1px solid transparent;
         }
-        header.scrolled { background: rgba(8, 12, 36, 0.82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-color: rgba(255,255,255,0.07); }
+        header.scrolled { background: rgba(8, 12, 36, 0.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: rgba(255,255,255,0.07); }
+        header.tucked { transform: translateY(-100%); }
+        header.light { background: rgba(243, 245, 250, 0.78); border-color: rgba(10,14,38,0.07); }
+        header.light .nav { color: var(--ink); }
+        header.light .nav-links a { color: rgba(10,14,38,0.62); }
+        header.light .nav-links a:hover, header.light .nav-links a[aria-current] { color: var(--ink); }
+        header.light .nav-links a::after { background: var(--blue); }
+        header.light .btn-light { background: var(--ink); color: #fff; }
+        header.light .btn-light .arrow { background: rgba(255,255,255,0.16); color: #fff; }
+        header.light .menu-btn { color: var(--ink); border-color: rgba(10,14,38,0.18); }
         .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; color: #fff; }
         .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
         .brand img { width: 36px; height: 36px; object-fit: contain; }
@@ -254,6 +263,7 @@
         /* Side media column. Videos are rendered at 3:4 to fill it edge to edge. */
         .panel-media { position: relative; min-width: 0; min-height: 520px; background: var(--accent-media); overflow: hidden; }
         .panel-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .panel-media .ambient { display: none; }
         /* Products without a video yet: the uncropped banner floats in the column */
         .panel-media.banner { display: flex; align-items: center; justify-content: center; padding: 36px; aspect-ratio: auto; }
         .panel-media.banner img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 20px; box-shadow: 0 40px 80px -30px rgba(0,0,0,0.45); position: relative; transition: transform 0.8s var(--ease); }
@@ -403,11 +413,15 @@
         /* Product panels: side-by-side only while the media column stays close to the videos' 3:4 shape */
         @media (max-width: 1180px) {
             .panel { grid-template-columns: 1fr !important; }
-            .panel-media { order: -1; aspect-ratio: 3 / 4; width: min(100%, 560px); max-height: none; min-height: 0; justify-self: center; border-radius: 26px; margin: 24px auto 0; }
+            .panel-media { order: -1; width: 100%; height: clamp(520px, 74vh, 780px); min-height: 0; margin: 0; border-radius: 0; }
+            .panel-media video { left: 50%; right: auto; width: auto; aspect-ratio: 3 / 4; transform: translateX(-50%); box-shadow: 0 0 90px rgba(0,0,0,0.35); }
+            .panel-media .ambient { display: block; position: absolute; inset: -10%; width: 120%; height: 120%; background: center / cover no-repeat; filter: blur(46px) saturate(1.35); opacity: 0.95; }
             .panel-media.banner { aspect-ratio: auto; width: 100%; padding: 28px; margin: 0; border-radius: 0; }
         }
         @media (max-width: 760px) {
-            .panel-media { width: 100%; margin: 0; border-radius: 0; }
+            .panel-media { height: auto; aspect-ratio: 3 / 4; }
+            .panel-media video { left: 0; width: 100%; transform: none; box-shadow: none; }
+            .panel-media .ambient { display: none; }
         }
         @media (max-width: 1080px) {
             .services-grid { grid-template-columns: repeat(2, 1fr); }
@@ -447,6 +461,12 @@
             .founder-facts b { font-size: 24px; }
             .founder-facts span { font-size: 12px; line-height: 1.45; display: block; }
             .founder blockquote { overflow-wrap: break-word; }
+        }
+        @media (max-width: 440px) {
+            .founder-facts { grid-template-columns: minmax(0, 1fr); }
+            .founder-facts li { display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; }
+            .founder-facts b { flex: none; min-width: 1.1em; }
+            .founder-facts span { font-size: 13px; }
             .products { border-radius: 0 0 32px 32px; }
         }
         @media (max-width: 1180px) { .orbit { display: none; } }
@@ -900,15 +920,30 @@
 
         // Header background on scroll
         const header = document.getElementById('main-header');
-        const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 30);
+        // Slides away while scrolling down, comes back on any scroll up, and turns light over light sections.
+        const darkZones = [...document.querySelectorAll('.hero, .products, footer')];
+        let lastY = window.scrollY, ticking = false;
+        const onScroll = () => {
+            ticking = false;
+            const y = window.scrollY, mid = header.offsetHeight / 2;
+            const menuOpen = document.getElementById('mobile-menu').classList.contains('open');
+            header.classList.toggle('scrolled', y > 30);
+            if (Math.abs(y - lastY) > 6) {
+                header.classList.toggle('tucked', y > lastY && y > 160 && !menuOpen);
+                lastY = y;
+            }
+            header.classList.toggle('light', y > 30 && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
+        };
         onScroll();
-        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        header.addEventListener('focusin', () => header.classList.remove('tucked'));
 
         // Mobile menu
         const toggle = document.getElementById('menu-toggle');
         const menu = document.getElementById('mobile-menu');
         toggle.addEventListener('click', () => {
             const open = menu.classList.toggle('open');
+            if (open) header.classList.remove('light', 'tucked');
             toggle.setAttribute('aria-expanded', open);
         });
         menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
@@ -986,6 +1021,21 @@
                 setCtrl(v);
             });
         }
+        const midWidth = window.matchMedia('(min-width: 761px) and (max-width: 1180px)');
+        videos.forEach(v => {
+            const amb = document.createElement('canvas');
+            amb.className = 'ambient'; amb.width = 24; amb.height = 32; amb.setAttribute('aria-hidden', 'true');
+            if (v.poster) amb.style.backgroundImage = `url("${v.poster}")`;
+            v.before(amb);
+            const actx = amb.getContext('2d');
+            let n = 0;
+            const paint = () => {
+                if (v.paused || !midWidth.matches) return;
+                if (n++ % 6 === 0 && v.readyState >= 2) { try { actx.drawImage(v, 0, 0, 24, 32); } catch (e) {} }
+                requestAnimationFrame(paint);
+            };
+            v.addEventListener('play', () => requestAnimationFrame(paint));
+        });
         videos.forEach(v => {
             const bar = v.parentElement.querySelector('.media-progress i');
             v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
