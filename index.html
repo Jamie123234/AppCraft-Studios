@@ -229,7 +229,16 @@
         .svc.more h3 { margin-top: 0; }
         .svc.more .btn { align-self: flex-start; margin-top: 26px; }
         .svc.feature canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
-        .svc.feature > *:not(canvas):not(.num) { position: relative; }
+        .svc > *:not(canvas):not(.num) { position: relative; }
+        /* Services particles: a soft field behind the grid, a glow on the blue card, and a burst on hover for the white cards */
+        #services { position: relative; overflow: hidden; }
+        #services > .wrap { position: relative; }
+        .section-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 1;
+            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 78%); }
+        .svc .card-particles, .svc.more canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        .svc .card-particles { opacity: 0; transition: opacity 0.5s var(--ease); }
+        .svc:hover .card-particles { opacity: 1; }
+        .svc.more canvas { opacity: 0.6; }
 
         /* ---------- Product showcase ---------- */
         .products { background: var(--navy); color: #fff; border-radius: 0 0 48px 48px; border-top: 1px solid rgba(255,255,255,0.06); }
@@ -699,6 +708,7 @@
 
     <!-- Services -->
     <section class="block" id="services">
+        <canvas class="section-particles" aria-hidden="true"></canvas>
         <div class="wrap">
             <div class="section-head reveal">
                 <div>
@@ -758,6 +768,7 @@
                     <div class="tags"><span>Design</span><span>SEO</span><span>Lead capture</span></div>
                 </a>
                 <a href="./pages/contact.html" class="svc more reveal">
+                    <canvas class="more-particles" aria-hidden="true"></canvas>
                     <div>
                         <h3>Something else in mind?</h3>
                         <p>AI automation, cloud and DevOps, data dashboards, or modernising an existing system. If it's software, we can scope it.</p>
@@ -1151,6 +1162,12 @@
             }
 
             const host = canvas.parentElement;
+            let onScreen = false, hovered = !o.hover;
+            const go = () => { const was = running; running = onScreen && hovered; if (running && !was) requestAnimationFrame(frame); };
+            if (o.hover) {
+                host.addEventListener('pointerenter', () => { hovered = true; go(); });
+                host.addEventListener('pointerleave', () => { hovered = false; go(); });
+            }
             host.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
             host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
             new ResizeObserver(resize).observe(canvas);
@@ -1163,17 +1180,23 @@
                 return;
             }
             // Pause when off-screen to save battery.
-            new IntersectionObserver(([e]) => {
-                const was = running; running = e.isIntersecting;
-                if (running && !was) requestAnimationFrame(frame);
-            }).observe(canvas);
-            requestAnimationFrame(frame);
+            running = false;
+            new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; go(); }).observe(canvas);
         }
 
         particleField(document.getElementById('particles'), { shape: true, density: 0.00016, link: 110 });
         particleField(document.getElementById('founder-particles'), { density: 0.00007, link: 120, speed: 0.2 });
         particleField(document.getElementById('cta-particles'), { density: 0.00009, link: 130, speed: 0.3 });
         document.querySelectorAll('.mini-particles').forEach(c => particleField(c, { density: 0.00025, link: 90, speed: 0.2, mouse: false }));
+        const lightDots = { color: '24,96,216', dots: ['24,168,240', '24,96,216', '42,63,184'] };
+        particleField(document.querySelector('.section-particles'), Object.assign({ density: 0.00005, link: 140, speed: 0.18 }, lightDots));
+        particleField(document.querySelector('.more-particles'), { density: 0.00022, link: 100, speed: 0.22, color: '255,255,255', dots: ['255,255,255', '200,235,255', '170,200,255'] });
+        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more)').forEach(card => {
+            const c = document.createElement('canvas');
+            c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
+            card.prepend(c);
+            particleField(c, Object.assign({ density: 0.0004, link: 80, speed: 0.3, hover: true }, lightDots));
+        });
     })();
     </script>
 </body>
