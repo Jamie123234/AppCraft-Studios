@@ -62,7 +62,7 @@
     // Particle network (same look as the homepage)
     function particleField(canvas, opts) {
         const ctx = canvas.getContext('2d');
-        const o = Object.assign({ density: 0.0001, link: 120, color: '141,182,255', mouse: true, speed: 0.25 }, opts);
+        const o = Object.assign({ density: 0.0001, link: 120, color: '72,192,240', dots: ['92,206,250', '72,150,255', '120,140,255'], mouse: true, speed: 0.25 }, opts);
         let w, h, dpr, pts = [], running = true;
         const mouse = { x: -9999, y: -9999 };
 
@@ -73,10 +73,11 @@
             canvas.width = w * dpr; canvas.height = h * dpr;
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             const n = Math.max(24, Math.min(180, Math.round(w * h * o.density)));
-            pts = Array.from({ length: n }, () => ({
+            pts = Array.from({ length: n }, (_, i) => ({
                 x: Math.random() * w, y: Math.random() * h,
                 vx: (Math.random() - 0.5) * o.speed, vy: (Math.random() - 0.5) * o.speed,
-                r: Math.random() * 1.6 + 0.6
+                r: Math.random() * 1.6 + 0.6,
+                c: o.dots[i % o.dots.length]
             }));
         }
 
@@ -107,8 +108,7 @@
                     }
                 }
             }
-            ctx.fillStyle = `rgba(${o.color},0.6)`;
-            for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+            for (const p of pts) { ctx.fillStyle = `rgba(${p.c},0.6)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
             requestAnimationFrame(frame);
         }
 
