@@ -345,7 +345,14 @@
         .proof-list small { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--blue); }
 
         /* ---------- Founder ---------- */
-        .founder-section { background: var(--paper); padding-bottom: 110px; }
+        .founder-section { position: relative; overflow: hidden; background: var(--paper); padding-bottom: 110px; }
+        .founder-section > .wrap { position: relative; }
+        .founder-photo canvas.halo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+        .founder-facts li { position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; }
+        .founder-facts li > *:not(canvas) { position: relative; }
+        .founder-facts li:hover { border-color: rgba(92,200,245,0.35); background: rgba(92,200,245,0.06); }
+        .founder-facts .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
+        .founder-facts li:hover .card-particles { opacity: 1; }
         .founder {
             position: relative; overflow: hidden;
             display: grid; grid-template-columns: 0.95fr 1.05fr; align-items: stretch;
@@ -837,11 +844,13 @@
 
     <!-- Founder -->
     <section class="founder-section" id="founder">
+        <canvas class="section-particles" aria-hidden="true"></canvas>
         <div class="wrap">
             <div class="founder on-dark reveal">
                 <canvas id="founder-particles" aria-hidden="true"></canvas>
                 <div class="founder-photo">
                     <div class="founder-glow" aria-hidden="true"></div>
+                    <canvas class="halo" aria-hidden="true"></canvas>
                     <div class="portrait"><div class="portrait-disc"><picture>
                         <source srcset="founder.webp" type="image/webp">
                         <img src="founder.png" alt="Jamie Abrahams, founder of AppCraft Studios" width="775" height="796" loading="lazy" decoding="async"
@@ -1082,6 +1091,49 @@
            Drifting points that link up when close, gently pulled toward a
            target shape (a rounded diamond echoing the AppCraft mark) and
            pushed away by the cursor. */
+        // A ring of particles orbiting the founder portrait, linked to their neighbours.
+        function haloRing(canvas) {
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const portrait = canvas.parentElement.querySelector('.portrait');
+            const cols = ['92,206,250', '72,150,255', '120,140,255'];
+            let w, h, cx, cy, r, pts = [], running = false, t = 0;
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const rect = canvas.getBoundingClientRect(), pr = portrait.getBoundingClientRect();
+                w = rect.width; h = rect.height;
+                canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                cx = pr.left - rect.left + pr.width / 2; cy = pr.top - rect.top + pr.height / 2; r = pr.width / 2;
+                const n = Math.round(Math.max(40, Math.min(90, r * 0.36)));
+                pts = Array.from({ length: n }, (_, i) => ({
+                    a: (i / n) * Math.PI * 2 + Math.random() * 0.08,
+                    off: 10 + Math.random() * 22, wob: Math.random() * Math.PI * 2,
+                    sp: (0.0016 + Math.random() * 0.0012) * (i % 4 === 0 ? -1 : 1),
+                    s: Math.random() * 1.5 + 0.7, c: cols[i % cols.length]
+                }));
+            }
+            function draw() {
+                t += 0.012;
+                ctx.clearRect(0, 0, w, h);
+                const xy = pts.map(p => {
+                    p.a += p.sp;
+                    const rr = r + p.off + Math.sin(t + p.wob) * 6;
+                    return [cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, p];
+                });
+                const L2 = 56 * 56;
+                for (let i = 0; i < xy.length; i++) for (let j = i + 1; j < xy.length; j++) {
+                    const dx = xy[i][0] - xy[j][0], dy = xy[i][1] - xy[j][1], d2 = dx * dx + dy * dy;
+                    if (d2 < L2) { ctx.strokeStyle = `rgba(72,192,240,${(1 - d2 / L2) * 0.4})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(xy[i][0], xy[i][1]); ctx.lineTo(xy[j][0], xy[j][1]); ctx.stroke(); }
+                }
+                for (const [x, y, p] of xy) { ctx.fillStyle = `rgba(${p.c},0.9)`; ctx.beginPath(); ctx.arc(x, y, p.s, 0, Math.PI * 2); ctx.fill(); }
+            }
+            const loop = () => { if (!running) return; draw(); requestAnimationFrame(loop); };
+            new ResizeObserver(() => { resize(); if (!running) draw(); }).observe(canvas);
+            resize();
+            if (reduceMotion) { draw(); return; }
+            new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(loop); }).observe(canvas);
+        }
+
         function particleField(canvas, opts) {
             const ctx = canvas.getContext('2d');
             const o = Object.assign({ density: 0.00011, link: 120, color: '72,192,240', dots: ['92,206,250', '72,150,255', '120,140,255'], shape: false, mouse: true, speed: 0.25 }, opts);
@@ -1198,6 +1250,13 @@
         const lightDots = { color: '24,96,216', dots: ['24,168,240', '24,96,216', '42,63,184'] };
         document.querySelectorAll('.section-particles').forEach(c => particleField(c, Object.assign({ density: 0.00005, link: 140, speed: 0.18 }, lightDots)));
         particleField(document.querySelector('.more-particles'), { density: 0.00022, link: 100, speed: 0.22, color: '255,255,255', dots: ['255,255,255', '200,235,255', '170,200,255'] });
+        document.querySelectorAll('.founder-facts li').forEach(card => {
+            const c = document.createElement('canvas');
+            c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
+            card.prepend(c);
+            particleField(c, { density: 0.0012, link: 60, speed: 0.3, hover: true });
+        });
+        haloRing(document.querySelector('.founder-photo .halo'));
         document.querySelectorAll('.services-grid .svc:not(.feature):not(.more), .steps .step, .proof-list li').forEach(card => {
             const c = document.createElement('canvas');
             c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
