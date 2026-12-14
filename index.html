@@ -322,7 +322,13 @@
         /* ---------- Process ---------- */
         .process { padding-top: 0; }
         .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-        .step { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 30px; }
+        .step { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 30px; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; }
+        .step:hover, .proof-list li:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(8,12,36,0.25); border-color: rgba(24,96,216,0.3); }
+        .step > *:not(canvas), .proof-list li > *:not(canvas) { position: relative; }
+        .step .card-particles, .proof-list li .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
+        .step:hover .card-particles, .proof-list li:hover .card-particles { opacity: 1; }
+        #process { position: relative; overflow: hidden; }
+        #process > .wrap { position: relative; }
         .step .big { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--grad); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; box-shadow: 0 14px 30px -12px rgba(24,96,216,0.6); }
         .step h3 { font-size: 22px; margin-top: 26px; }
         .step p { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
@@ -332,7 +338,7 @@
         .proven h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; margin-top: 18px; }
         .proven > div > p { color: var(--muted); margin-top: 14px; font-size: 16px; }
         .proof-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .proof-list li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+        .proof-list li { position: relative; overflow: hidden; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
         .proof-list img { width: 46px; height: 46px; border-radius: 13px; object-fit: contain; background: #fff; box-shadow: 0 6px 16px rgba(8,12,36,0.08); }
         .proof-list h4 { font-size: 16.5px; letter-spacing: -0.01em; }
         .proof-list p { font-size: 14px; color: var(--muted); margin-top: 4px; }
@@ -781,6 +787,7 @@
 
     <!-- Process -->
     <section class="block process" id="process">
+        <canvas class="section-particles" aria-hidden="true"></canvas>
         <div class="wrap">
             <div class="section-head reveal">
                 <div>
@@ -1189,9 +1196,9 @@
         particleField(document.getElementById('cta-particles'), { density: 0.00009, link: 130, speed: 0.3 });
         document.querySelectorAll('.mini-particles').forEach(c => particleField(c, { density: 0.00025, link: 90, speed: 0.2, mouse: false }));
         const lightDots = { color: '24,96,216', dots: ['24,168,240', '24,96,216', '42,63,184'] };
-        particleField(document.querySelector('.section-particles'), Object.assign({ density: 0.00005, link: 140, speed: 0.18 }, lightDots));
+        document.querySelectorAll('.section-particles').forEach(c => particleField(c, Object.assign({ density: 0.00005, link: 140, speed: 0.18 }, lightDots)));
         particleField(document.querySelector('.more-particles'), { density: 0.00022, link: 100, speed: 0.22, color: '255,255,255', dots: ['255,255,255', '200,235,255', '170,200,255'] });
-        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more)').forEach(card => {
+        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more), .steps .step, .proof-list li').forEach(card => {
             const c = document.createElement('canvas');
             c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
             card.prepend(c);
