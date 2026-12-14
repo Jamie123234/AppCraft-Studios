@@ -328,13 +328,14 @@
             border: 1px solid rgba(141,182,255,0.35); font-size: 72px; font-weight: 700; letter-spacing: -0.04em; color: var(--sky);
             background: rgba(255,255,255,0.03); position: relative; z-index: 1;
         }
-        .founder-copy { padding: 64px 60px 56px 24px; display: flex; flex-direction: column; justify-content: center; }
+        .founder-copy { padding: 64px 60px 56px 24px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
         .founder blockquote { margin: 24px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
         .founder blockquote .soft { color: rgba(255,255,255,0.55); }
         .founder-meta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); }
         .founder-meta b { display: block; font-size: 19px; }
         .founder-meta small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); }
-        .founder-facts { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .founder-facts { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .founder-facts li { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
         .founder-facts li { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 16px 18px; }
         .founder-facts b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; }
         .founder-facts span { font-size: 13px; color: rgba(255,255,255,0.6); }
@@ -383,7 +384,7 @@
             .steps, .principles { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
             .product-strip { grid-template-columns: repeat(3, 1fr); }
             .cta { grid-template-columns: 1fr; padding: 64px 40px; }
-            .founder { grid-template-columns: 1fr; }
+            .founder { grid-template-columns: minmax(0, 1fr); }
             .founder-photo { min-height: 0; padding: 52px 24px 28px; }
             .founder-copy { padding: 8px 40px 52px; }
             .foot-grid { grid-template-columns: 1fr 1fr; }
@@ -407,9 +408,11 @@
             .cta { padding: 52px 26px; border-radius: 30px; }
             .founder { border-radius: 30px; }
             .founder-copy { padding: 0 26px 40px; }
-            .founder-facts { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-            .founder-facts li { padding: 12px; }
+            .founder-facts { gap: 8px; }
+            .founder-facts li { padding: 12px 11px; }
             .founder-facts b { font-size: 24px; }
+            .founder-facts span { font-size: 12px; line-height: 1.45; display: block; }
+            .founder blockquote { overflow-wrap: break-word; }
             .products, .process { border-radius: 32px 32px 0 0; }
         }
         @media (prefers-reduced-motion: reduce) {
