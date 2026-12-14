@@ -3,549 +3,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Custom software, mobile apps, CRMs, integrations, accounting systems and websites from AppCraft Studios.">
     <title>Services &amp; Capabilities - AppCraft Studios</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
-        :root {
-            --brand-primary: #1D63ED;
-            --brand-primary-hover: #154FC1;
-            --brand-navy: #0B192C;
-            --brand-slate: #1E293B;
-            --brand-light-blue: #F0F5FB;
-            --brand-ice-border: #DCE6F2;
-            --brand-accent-glow: rgba(29, 99, 237, 0.2);
-        }
-        .text-brand-primary { color: var(--brand-primary); }
-        .text-brand-navy { color: var(--brand-navy); }
-        .bg-brand-primary { background-color: var(--brand-primary); }
-        .bg-brand-navy { background-color: var(--brand-navy); }
-        .bg-brand-light-blue { background-color: var(--brand-light-blue); }
-        .border-brand-primary { border-color: var(--brand-primary); }
-
-        .btn-primary {
-            background-color: var(--brand-primary);
-            color: white;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 18px var(--brand-accent-glow);
-        }
-        .btn-primary:hover {
-            background-color: var(--brand-primary-hover);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35);
-        }
-
-        .animate-on-scroll { opacity: 0; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .fade-in-up { transform: translateY(30px); }
-        .is-visible { opacity: 1; transform: translate(0, 0); }
-
-        header { transition: background-color 0.3s, box-shadow 0.3s; }
-        header.scrolled { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06); }
-        .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
-
-        .hero-section {
-            position: relative;
-            background: linear-gradient(135deg, #F0F5FB 0%, #FFFFFF 50%, #E8F0FA 100%);
-            background-size: 200% 200%;
-            animation: heroShift 12s ease infinite;
-        }
-        @keyframes heroShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .nav-link { position: relative; }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--brand-primary);
-            transition: width 0.3s ease-in-out;
-        }
-        .nav-link:hover::after { width: 100%; }
-
-        .capability-card {
-            transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.3s ease, box-shadow 0.35s ease;
-        }
-        .capability-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(29, 99, 237, 0.35);
-            box-shadow: 0 18px 40px -16px rgba(29, 99, 237, 0.16);
-        }
-        .capability-card .icon-tile {
-            background: linear-gradient(180deg, #F8FBFF 0%, #EAF2FE 100%);
-            border: 1px solid rgba(29, 99, 237, 0.16);
-            color: var(--brand-primary);
-            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-        }
-        .capability-card:hover .icon-tile {
-            background: var(--brand-primary);
-            border-color: var(--brand-primary);
-            color: #FFFFFF;
-            box-shadow: 0 10px 22px -8px rgba(29, 99, 237, 0.48);
-            transform: scale(1.04);
-        }
-    </style>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="/" class="text-2xl font-extrabold text-brand-navy flex items-center tracking-tight">
-                    <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-9 w-9 mr-3 object-contain">
-                    <span>AppCraft Studios</span>
-                </a>
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="./products.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
-                    <a href="./services.html" class="nav-link text-brand-primary font-bold">Services</a>
-                    <a href="./contact.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Contact</a>
-                </nav>
-                <div class="hidden md:block">
-                    <a href="./contact.html" class="btn-primary font-semibold px-6 py-2.5 rounded-xl">Get in Touch</a>
-                </div>
-                <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-brand-navy hover:bg-gray-100">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html" aria-current="page">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+            <a href="./contact.html" class="btn btn-light">Start a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
         </div>
-        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md shadow-xl absolute top-full left-0 w-full opacity-0 transform -translate-y-2 pointer-events-none transition-all duration-300">
-            <div class="px-6 py-5 space-y-3">
-                <a href="./products.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Products</a>
-                <a href="./services.html" class="block py-2 text-brand-primary font-bold">Services</a>
-                <a href="./contact.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Contact</a>
-                <a href="./contact.html" class="btn-primary block text-center w-full mt-4 font-semibold px-5 py-3 rounded-xl">Get in Touch</a>
-            </div>
-        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <!-- Main Content -->
-    <main>
-        <!-- Page Hero -->
-        <section class="hero-section text-center pt-36 pb-20 border-b border-slate-200/60">
-            <div class="container mx-auto px-6">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-brand-primary text-xs font-bold uppercase tracking-wider mb-5 animate-on-scroll fade-in-up">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-                    Engineering &amp; Product Disciplines
+    <section class="page-hero on-dark">
+        <canvas data-particles aria-hidden="true"></canvas>
+        <div class="wrap">
+                <span class="eyebrow">Engineering &amp; product disciplines</span>
+                <h1>Services &amp; <span class="soft">capabilities.</span></h1>
+                <p class="lead">Custom software, mobile apps, CRMs, integrations, accounting systems and websites, built on the same engineering disciplines that power our own products.</p>
+                <div class="chips"><span>Production AI &amp; OCR</span><span>Native &amp; cross-platform apps</span><span>Offline-first &amp; cloud systems</span></div>
+        </div>
+    </section>
+    <main class="sheet">
+        <section class="block" id="client-services">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">What we build for you</span>
+                        <h2>Client services</h2>
+                    </div>
+                    <p class="side">The same team that ships Slip-Scan, FinYang AI, Upbook and CraveMatch, building software for your business.</p>
                 </div>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-navy tracking-tight animate-on-scroll fade-in-up">Services &amp; Capabilities</h1>
-                <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-slate-600 leading-relaxed animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
-                    Custom software, mobile apps, CRMs, integrations, accounting systems and websites, built on the same engineering disciplines that power our own products.
-                </p>
-                <div class="mt-8 flex flex-wrap justify-center items-center gap-6 text-xs md:text-sm font-semibold text-slate-600 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                    <span class="inline-flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        Production AI &amp; OCR
-                    </span>
-                    <span class="inline-flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        Native &amp; Cross-Platform Apps
-                    </span>
-                    <span class="inline-flex items-center gap-2">
-                        <svg class="w-4 h-4 text-brand-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                        Offline-First &amp; Cloud Systems
-                    </span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Client Services -->
-        <section id="client-services" class="py-24 bg-slate-50 border-b border-slate-200/60">
-            <div class="container mx-auto px-6">
-                <div class="max-w-2xl mb-14">
-                    <span class="text-sm font-bold uppercase tracking-widest text-brand-primary">What We Build For You</span>
-                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy mt-2 tracking-tight">Client Services</h2>
-                    <p class="mt-4 text-slate-600 text-lg">The same team that ships Slip-Scan, FinYang AI, Upbook and CraveMatch, building software for your business.</p>
-                </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div id="custom-software" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">01</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Custom Software</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">Internal tools, client portals and full platforms built around how your business actually runs, with workflow automation and practical AI where it helps.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Web Platforms</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Client Portals</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Workflow Automation</span></div>
-                    </div>
-                    <div id="apps" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">02</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Mobile Apps</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">iOS and Android apps from MVP to App Store and Play Store launch, built with the same stack and standards behind our own live apps.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">iOS</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Android</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Store Launch</span></div>
-                    </div>
-                    <div id="crm" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.6c1.4.6 2.3 2 2.6 4.4"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">03</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">CRM Systems</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">Custom CRMs that put leads, quotes, clients and follow-ups in one place, with pipelines shaped around your sales process instead of a generic template.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Sales Pipelines</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Quoting</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Automated Follow-ups</span></div>
-                    </div>
-                    <div id="integrations" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">04</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Integrations</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">We connect the tools you already use, including accounting, email, payments, messaging and your own databases, so data moves on its own without being copied by hand.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">APIs</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Webhooks</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Data Sync</span></div>
-                    </div>
-                    <div id="accounting" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11.5h2M14 11.5h2M8 15.5h2M14 15.5h2"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">05</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Accounting Systems</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">Bookkeeping automation, invoice and payment reconciliation, expense capture and reporting, connected to Xero, Sage and your bank data. It's what we build in Slip-Scan, FinYang AI and Upbook.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Xero &amp; Sage</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Reconciliation</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Reporting</span></div>
-                    </div>
-                    <div id="websites" class="scroll-mt-28 bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">06</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Website Builds</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">Fast, well-designed marketing sites and web apps with SEO built in and lead-capture forms wired straight into your CRM.</p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2"><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Design</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">SEO</span><span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Lead Capture</span></div>
-                    </div>
+                <div class="grid-3">
+                <article class="card lift reveal dark" id="custom-software">
+                    <span class="num">01</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
+                    <h3>Custom software</h3>
+                    <p>Internal tools, client portals and full platforms built around how your business actually runs, with workflow automation and practical AI where it helps.</p>
+                    <div class="tags"><span>Web platforms</span><span>Client portals</span><span>Workflow automation</span></div>
+                </article>
+                <article class="card lift reveal" id="apps">
+                    <span class="num">02</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+                    <h3>Mobile apps</h3>
+                    <p>iOS and Android apps from MVP to App Store and Play Store launch, built with the same stack and standards behind our own live apps.</p>
+                    <div class="tags"><span>iOS</span><span>Android</span><span>Store launch</span></div>
+                </article>
+                <article class="card lift reveal" id="crm">
+                    <span class="num">03</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></span>
+                    <h3>CRM systems</h3>
+                    <p>Custom CRMs that put leads, quotes, clients and follow-ups in one place, with pipelines shaped around your sales process instead of a generic template.</p>
+                    <div class="tags"><span>Sales pipelines</span><span>Quoting</span><span>Automated follow-ups</span></div>
+                </article>
+                <article class="card lift reveal" id="integrations">
+                    <span class="num">04</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg></span>
+                    <h3>Integrations</h3>
+                    <p>We connect the tools you already use, including accounting, email, payments, messaging and your own databases, so data moves on its own without being copied by hand.</p>
+                    <div class="tags"><span>APIs</span><span>Webhooks</span><span>Data sync</span></div>
+                </article>
+                <article class="card lift reveal" id="accounting">
+                    <span class="num">05</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
+                    <h3>Accounting systems</h3>
+                    <p>Bookkeeping automation, invoice and payment reconciliation, expense capture and reporting, connected to Xero, Sage and your bank data. It's what we build in Slip-Scan, FinYang AI and Upbook.</p>
+                    <div class="tags"><span>Xero &amp; Sage</span><span>Reconciliation</span><span>Reporting</span></div>
+                </article>
+                <article class="card lift reveal" id="websites">
+                    <span class="num">06</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5Z"/></svg></span>
+                    <h3>Website builds</h3>
+                    <p>Fast, well-designed marketing sites and web apps with SEO built in and lead-capture forms wired straight into your CRM.</p>
+                    <div class="tags"><span>Design</span><span>SEO</span><span>Lead capture</span></div>
+                </article>
                 </div>
             </div>
         </section>
-
-        <!-- Capabilities Grid -->
-        <section class="py-24 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="max-w-2xl mb-14">
-                    <span class="text-sm font-bold uppercase tracking-widest text-brand-primary">Under the Hood</span>
-                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-navy mt-2 tracking-tight">Engineering Capabilities</h2>
+        <section class="band on-dark">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Under the hood</span>
+                        <h2>Engineering <span class="soft">capabilities.</span></h2>
+                    </div>
+                    <p class="side">The disciplines behind every product we ship, and every system we build for clients.</p>
                 </div>
-                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <!-- Capability 01 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.05s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="4" y="4" width="16" height="16" rx="2"/>
-                                        <rect x="9" y="9" width="6" height="6"/>
-                                        <path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">01</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">AI &amp; Applied Intelligence</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                From financial OCR in Slip-Scan, forensic underwriting in FinYang AI, and accounting agents in Upbook to meal-vision vitality AI in CraveMatch and offline SMS AI in Rafiki, we engineer practical AI systems that solve real-world problems.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Document OCR</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">AI Agents</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Computer Vision</span>
-                        </div>
-                    </div>
-
-                    <!-- Capability 02 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.1s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="5" y="2" width="14" height="20" rx="2"/>
-                                        <path d="M12 18h.01"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">02</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Cross-Platform Mobile &amp; Web</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Fluid iOS, Android, and web applications built with Flutter, Swift/Kotlin, and modern TypeScript/React architectures—delivering native performance and hardware integrations from maintainable codebases.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Flutter</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">iOS &amp; Android</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Next.js &amp; React</span>
-                        </div>
-                    </div>
-
-                    <!-- Capability 03 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.15s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="2" y="3" width="20" height="7" rx="2"/>
-                                        <rect x="2" y="14" width="20" height="7" rx="2"/>
-                                        <path d="M6 6.5h.01"/><path d="M6 17.5h.01"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">03</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Cloud &amp; Backend Systems</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Resilient APIs, webhooks, and data pipelines built with Node.js, Python, Go, and PostgreSQL—engineered for low-latency responses, strict ledger integrity, and continuous scalability.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">PostgreSQL</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Node.js &amp; Python</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Realtime APIs</span>
-                        </div>
-                    </div>
-
-                    <!-- Capability 04 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.2s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
-                                        <polyline points="2 17 12 22 22 17"/>
-                                        <polyline points="2 12 12 17 22 12"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">04</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Product Design &amp; Systems</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Refined visual hierarchy, cohesive component libraries, light/dark ergonomics, and tactile interactions that turn complex financial and operational workflows into clear software.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Design Systems</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Interaction Craft</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Light &amp; Dark UI</span>
-                        </div>
-                    </div>
-
-                    <!-- Capability 05 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.25s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="18" cy="18" r="3"/>
-                                        <circle cx="6" cy="6" r="3"/>
-                                        <path d="M6 21V9a9 9 0 0 0 9 9"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">05</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">DevOps &amp; Cloud Infrastructure</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                Automated CI/CD deployment pipelines, container orchestration with Docker, telemetry monitoring, and infrastructure-as-code for rapid releases and zero-downtime reliability.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">CI/CD Pipelines</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Docker &amp; Cloud</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Zero-Downtime</span>
-                        </div>
-                    </div>
-
-                    <!-- Capability 06 -->
-                    <div class="bg-white border border-slate-200/80 p-8 rounded-3xl shadow-sm capability-card group animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.3s;">
-                        <div>
-                            <div class="flex items-center justify-between mb-6">
-                                <div class="w-12 h-12 rounded-2xl icon-tile flex items-center justify-center">
-                                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/>
-                                        <path d="m9 12 2 2 4-4"/>
-                                    </svg>
-                                </div>
-                                <span class="text-xs font-bold tracking-widest text-slate-400">06</span>
-                            </div>
-                            <h3 class="text-xl font-extrabold text-brand-navy tracking-tight">Enterprise Security &amp; Compliance</h3>
-                            <p class="mt-3 text-slate-600 leading-relaxed text-sm">
-                                End-to-end AES-256 and TLS encryption, scoped permissions, full audit logging, and POPIA/SOC2-aligned data architectures built to protect sensitive financial and personal records.
-                            </p>
-                        </div>
-                        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap gap-2">
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">AES-256 &amp; TLS</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">POPIA &amp; SOC2</span>
-                            <span class="bg-slate-50 border border-slate-200/70 text-slate-600 text-xs font-semibold px-2.5 py-1 rounded-lg">Zero-Trust Auth</span>
-                        </div>
-                    </div>
+                <div class="grid-3">
+                <article class="card lift reveal">
+                    <span class="num">01</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+                    <h3>AI &amp; applied intelligence</h3>
+                    <p>From financial OCR in Slip-Scan, forensic underwriting in FinYang AI, and accounting agents in Upbook to meal-vision vitality AI in CraveMatch and offline SMS AI in Rafiki, we engineer practical AI systems that solve real-world problems.</p>
+                    <div class="tags"><span>Document OCR</span><span>AI agents</span><span>Computer vision</span></div>
+                </article>
+                <article class="card lift reveal">
+                    <span class="num">02</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 9.5 5-9.5 5-9.5-5 9.5-5Z"/><path d="m2.5 12 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/></svg></span>
+                    <h3>Cross-platform mobile &amp; web</h3>
+                    <p>Fluid iOS, Android, and web applications built with Flutter, Swift/Kotlin, and modern TypeScript/React architectures, delivering native performance and hardware integrations from maintainable codebases.</p>
+                    <div class="tags"><span>Flutter</span><span>iOS &amp; Android</span><span>Next.js &amp; React</span></div>
+                </article>
+                <article class="card lift reveal">
+                    <span class="num">03</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7.5" rx="2"/><rect x="3" y="13.5" width="18" height="7.5" rx="2"/><path d="M7 6.8h.01M7 17.3h.01"/></svg></span>
+                    <h3>Cloud &amp; backend systems</h3>
+                    <p>Resilient APIs, webhooks, and data pipelines built with Node.js, Python, Go, and PostgreSQL, engineered for low-latency responses, strict ledger integrity, and continuous scalability.</p>
+                    <div class="tags"><span>PostgreSQL</span><span>Node.js &amp; Python</span><span>Realtime APIs</span></div>
+                </article>
+                <article class="card lift reveal">
+                    <span class="num">04</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5 19.5 12l2 2-7.5 7.5-2-2Z"/><path d="m18 13-1.5-7.5L2.5 2.5l3 14L13 18l5-5ZM2.5 2.5l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
+                    <h3>Product design &amp; systems</h3>
+                    <p>Refined visual hierarchy, cohesive component libraries, light/dark ergonomics, and tactile interactions that turn complex financial and operational workflows into clear software.</p>
+                    <div class="tags"><span>Design systems</span><span>Interaction craft</span><span>Light &amp; dark UI</span></div>
+                </article>
+                <article class="card lift reveal">
+                    <span class="num">05</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10H7Z"/></svg></span>
+                    <h3>DevOps &amp; cloud infrastructure</h3>
+                    <p>Automated CI/CD deployment pipelines, container orchestration with Docker, telemetry monitoring, and infrastructure-as-code for rapid releases and zero-downtime reliability.</p>
+                    <div class="tags"><span>CI/CD pipelines</span><span>Docker &amp; cloud</span><span>Zero-downtime</span></div>
+                </article>
+                <article class="card lift reveal">
+                    <span class="num">06</span>
+                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
+                    <h3>Enterprise security &amp; compliance</h3>
+                    <p>End-to-end AES-256 and TLS encryption, scoped permissions, full audit logging, and POPIA/SOC2-aligned data architectures built to protect sensitive financial and personal records.</p>
+                    <div class="tags"><span>AES-256 &amp; TLS</span><span>POPIA &amp; SOC2</span><span>Zero-trust auth</span></div>
+                </article>
                 </div>
             </div>
         </section>
-
-        <!-- Delivery Standards -->
-        <section class="py-24 bg-slate-50 border-t border-b border-slate-200/60">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-12">
-                        <span class="text-sm font-bold uppercase tracking-widest text-brand-primary">Delivery Standards</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mt-2">Built for Production from Day One</h2>
+        <section class="block">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Delivery standards</span>
+                        <h2>Built for production <span class="soft">from day one.</span></h2>
                     </div>
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
-                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">Full Lifecycle Product Ownership</h4>
-                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">From architecture and design systems through App Store, Google Play, and cloud release.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
-                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">SOC2 &amp; Enterprise Data Security</h4>
-                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">End-to-end encryption, scoped OAuth permissions, and automated security auditing.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
-                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                    <polyline points="22 4 12 14.01 9 11.01"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">CI/CD &amp; Automated Testing</h4>
-                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">Zero-downtime rolling deployments backed by automated integration and regression suites.</p>
-                            </div>
-                        </div>
-
-                        <div class="flex items-start bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition-all">
-                            <div class="shrink-0 w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-brand-primary flex items-center justify-center mr-4">
-                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="18" y1="20" x2="18" y2="10"/>
-                                    <line x1="12" y1="20" x2="12" y2="4"/>
-                                    <line x1="6" y1="20" x2="6" y2="14"/>
-                                </svg>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-brand-navy text-base">Post-Launch Performance Analytics</h4>
-                                <p class="text-slate-600 text-sm mt-1 leading-relaxed">Real-time telemetry, crash auditing, and cohort retention metrics across live deployments.</p>
-                            </div>
-                        </div>
-                    </div>
+                </div>
+                <div class="standards">
+                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.2 5.8L8 16l2.2-5.8L16 8Z"/></svg><h4>Full lifecycle product ownership</h4><p>From architecture and design systems through App Store, Google Play, and cloud release.</p></div>
+                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h4>SOC2 &amp; enterprise data security</h4><p>End-to-end encryption, scoped OAuth permissions, and automated security auditing.</p></div>
+                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-15 5.5M3.5 12a8.5 8.5 0 0 1 15-5.5"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg><h4>CI/CD &amp; automated testing</h4><p>Zero-downtime rolling deployments backed by automated integration and regression suites.</p></div>
+                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M7 16.5v-5M12 16.5V7M17 16.5v-8"/></svg><h4>Post-launch performance analytics</h4><p>Real-time telemetry, crash auditing, and cohort retention metrics across live deployments.</p></div>
                 </div>
             </div>
         </section>
-
-        <!-- CTA Section -->
-        <section class="py-20 bg-brand-navy text-white text-center relative overflow-hidden">
-            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38BDF8_1px,transparent_1px)] [background-size:24px_24px]"></div>
-            <div class="container mx-auto px-6 relative z-10">
-                <h2 class="text-3xl md:text-5xl font-extrabold text-white animate-on-scroll fade-in-up">Have a project in mind?</h2>
-                <p class="mt-4 max-w-xl mx-auto text-lg text-slate-300 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                    While our core focus is our flagship product portfolio, we occasionally take on select engineering collaborations.
-                </p>
-                <div class="mt-10 animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
-                    <a href="./contact.html" class="btn-primary font-bold px-10 py-4 rounded-xl text-lg shadow-xl inline-block">Discuss a Project</a>
+        <section class="block">
+            <div class="wrap">
+                <div class="cta reveal">
+                    <canvas data-particles="soft" aria-hidden="true"></canvas>
+                    <div>
+                        <span class="eyebrow">Start a project</span>
+                        <h2>Have a project <span class="soft">in mind?</span></h2>
+                    </div>
+                    <div>
+                        <p>Tell us what you need built. We take on a small number of client projects alongside our own products, so each one gets the same care.</p>
+                        <div class="actions">
+                            <a href="./contact.html" class="btn btn-blue">Discuss a project
+                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#07111E] text-white border-t border-slate-800">
-        <div class="container mx-auto px-6 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-                <div class="md:col-span-2">
-                    <a href="/" class="text-2xl font-extrabold flex items-center text-white tracking-tight">
-                        <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-8 w-8 mr-3 object-contain">
-                        <span>AppCraft Studios</span>
-                    </a>
-                    <p class="mt-4 text-slate-400 max-w-sm leading-relaxed text-sm">
-                        Building the future of digital products with intelligent AI, financial automation, and human-centric engineering.
-                    </p>
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Products</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./slip-scan.html" class="hover:text-blue-400 transition-colors">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition-colors">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition-colors">Rafiki <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Company & Legal</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./services.html" class="hover:text-white transition-colors">Services</a></li>
-                        <li><a href="./contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
-                        <li><a href="./privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="./terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
+                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
+                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
+                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
+                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
-            <hr class="my-10 border-slate-800" />
-            <div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs gap-4">
-                <div>&copy; 2026 AppCraft Studios (Pty) Ltd. All Rights Reserved.</div>
-                <div class="flex space-x-6">
-                    <a href="./privacy-policy.html" class="hover:text-slate-400">Privacy</a>
-                    <a href="./terms-of-service.html" class="hover:text-slate-400">Terms</a>
-                    <a href="./contact.html" class="hover:text-slate-400">Support</a>
-                </div>
+            <div class="foot-word" aria-hidden="true">AppCraft</div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
             </div>
         </div>
     </footer>
 
-    <script>
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => { window.scrollY > 20 ? header.classList.add('scrolled') : header.classList.remove('scrolled'); });
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.contains('opacity-0') ? (mobileMenu.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none'), mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto')) : (mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto'), mobileMenu.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none'));
-        });
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    </script>
-
+    <script src="../assets/site.js"></script>
 </body>
 </html>

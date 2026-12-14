@@ -3,275 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact AppCraft Studios about our products or a custom software, app, CRM, integration, accounting or website project.">
     <title>Contact Us - AppCraft Studios</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
-        :root {
-            --brand-primary: #1D63ED;
-            --brand-primary-hover: #154FC1;
-            --brand-navy: #0B192C;
-            --brand-slate: #1E293B;
-            --brand-light-blue: #F0F5FB;
-            --brand-ice-border: #DCE6F2;
-            --brand-accent-glow: rgba(29, 99, 237, 0.2);
-        }
-        .text-brand-primary { color: var(--brand-primary); }
-        .text-brand-navy { color: var(--brand-navy); }
-        .bg-brand-primary { background-color: var(--brand-primary); }
-        .bg-brand-navy { background-color: var(--brand-navy); }
-        
-        .btn-primary { background-color: var(--brand-primary); color: white; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 18px var(--brand-accent-glow); }
-        .btn-primary:hover { background-color: var(--brand-primary-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35); }
-        
-        .animate-on-scroll { opacity: 0; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .fade-in-up { transform: translateY(30px); }
-        .is-visible { opacity: 1; transform: translate(0, 0); }
-        header { transition: background-color 0.3s, box-shadow 0.3s; }
-        header.scrolled { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06); }
-        .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
-        .form-input { border: 1.5px solid #E2E8F0; transition: all 0.3s ease; }
-        .form-input:focus { border-color: var(--brand-primary); box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.15); outline: none; }
-
-        /* Dynamic Auto-Expanding Textarea & Overhauled Scrollbars */
-        #body {
-            min-height: 140px;
-            field-sizing: content;
-            resize: none;
-            overflow-x: hidden;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            scrollbar-width: thin;
-            scrollbar-color: #CBD5E1 #F8FAFC;
-        }
-
-        #body:focus {
-            scrollbar-color: var(--brand-primary) #F1F5F9;
-        }
-
-        /* Desktop: Never scroll horizontally or vertically; expand freely */
-        @media (min-width: 768px) {
-            #body {
-                max-height: none;
-                overflow-y: hidden;
-            }
-        }
-
-        /* Mobile: Allow vertical scrolling with sleek custom scrollbar if exceeding max height */
-        @media (max-width: 767px) {
-            #body {
-                max-height: 280px;
-                overflow-y: auto;
-            }
-        }
-
-        /* Custom Scrollbar Pseudo-Elements (Chrome, Safari, Edge) */
-        #body::-webkit-scrollbar,
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        #body::-webkit-scrollbar-track,
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #F8FAFC;
-            border-radius: 9999px;
-        }
-        #body::-webkit-scrollbar-thumb,
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #CBD5E1;
-            border-radius: 9999px;
-            border: 1px solid transparent;
-            background-clip: padding-box;
-            transition: background-color 0.2s ease;
-        }
-        #body::-webkit-scrollbar-thumb:hover,
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover,
-        #body:focus::-webkit-scrollbar-thumb {
-            background-color: var(--brand-primary);
-        }
-    </style>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-    <!-- Header -->
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="/" class="text-2xl font-extrabold text-brand-navy flex items-center tracking-tight">
-                    <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-9 w-9 mr-3 object-contain">
-                    <span>AppCraft Studios</span>
-                </a>
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="./products.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
-                    <a href="./services.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Services</a>
-                    <a href="./contact.html" class="text-brand-primary font-bold">Contact</a>
-                </nav>
-                <div class="hidden md:block">
-                    <a href="./contact.html" class="btn-primary font-semibold px-6 py-2.5 rounded-xl">Get in Touch</a>
-                </div>
-                <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-brand-navy hover:bg-gray-100">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html" aria-current="page">Contact</a></nav>
+            <a href="./contact.html" class="btn btn-light">Start a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
         </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md shadow-xl absolute top-full left-0 w-full opacity-0 transform -translate-y-2 pointer-events-none transition-all duration-300">
-            <div class="px-6 py-5 space-y-3">
-                <a href="./products.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Products</a>
-                <a href="./services.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Services</a>
-                <a href="./contact.html" class="block py-2 text-brand-primary font-bold">Contact</a>
-                <a href="./contact.html" class="btn-primary block text-center w-full mt-4 font-semibold px-5 py-3 rounded-xl">Get in Touch</a>
-            </div>
-        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <!-- Main Content -->
-    <main class="flex-grow pt-32 pb-24 bg-gradient-to-b from-[#F0F5FB] via-[#F8FAFC] to-white">
-        <div class="container mx-auto px-6">
-            <div class="text-center max-w-2xl mx-auto">
-                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/60 text-brand-primary text-xs font-bold uppercase tracking-wider mb-4 animate-on-scroll fade-in-up">Direct Inquiries</span>
-                <h1 class="text-4xl md:text-6xl font-extrabold text-brand-navy animate-on-scroll fade-in-up">Let's Get in Touch</h1>
-                <p class="mt-4 text-lg md:text-xl text-slate-600 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                    Have questions about Slip-Scan, FinYang AI, Upbook, CraveMatch, Rafiki, AfriBush, or custom partnerships? We'd love to connect.
-                </p>
-            </div>
-
-            <div class="mt-14 max-w-3xl mx-auto bg-white p-8 md:p-14 rounded-3xl shadow-xl border border-slate-200/70 animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
-                <form action="mailto:support@appcraftstudios.com" method="get" enctype="text/plain">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="name" class="block text-sm font-bold text-slate-700 mb-2">Full Name</label>
-                            <input type="text" name="name" id="name" class="form-input w-full p-3.5 rounded-xl text-sm" placeholder="Jamie Doe" required>
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-bold text-slate-700 mb-2">Email Address</label>
-                            <input type="email" name="email" id="email" class="form-input w-full p-3.5 rounded-xl text-sm" placeholder="you@company.com" required>
-                        </div>
-                    </div>
-                    <div class="mt-6">
-                        <label for="subject" class="block text-sm font-bold text-slate-700 mb-2">Subject / Product of Interest</label>
-                        <select name="subject" id="subject" class="form-input w-full p-3.5 rounded-xl text-sm text-slate-700" required>
-                            <option value="General Inquiry">General Studio Inquiry</option>
-                            <option value="Slip-Scan Business Support">Slip-Scan · Enterprise & Team Support</option>
-                            <option value="FinYang AI Platform Inquiries">FinYang AI · Financial Intelligence & Underwriting</option>
-                            <option value="Upbook AI Accounting">Upbook · Plain-English AI Accounting</option>
-                            <option value="CraveMatch Vitality">CraveMatch · Vitality, Nutrition & Fitness</option>
-                            <option value="Rafiki SMS AI">Rafiki · Offline SMS AI Partnerships</option>
-                            <option value="AfriBush Early Access">AfriBush · Safari OS & Hardware Mesh</option>
-                            <optgroup label="New project">
-                                <option value="Custom Engineering Partnership">Custom Software</option>
-                                <option value="Mobile App Project">Mobile App (iOS / Android)</option>
-                                <option value="CRM Project">CRM System</option>
-                                <option value="Integration Project">Integrations</option>
-                                <option value="Accounting System Project">Accounting System</option>
-                                <option value="Website Build">Website Build</option>
-                            </optgroup>
-                        </select>
-                    </div>
-                    <div class="mt-6">
-                        <div class="flex justify-between items-center mb-2">
-                            <label for="body" class="block text-sm font-bold text-slate-700">Message</label>
-                            <span class="text-xs text-slate-400 font-medium hidden sm:inline">Expands automatically</span>
-                        </div>
-                        <textarea name="body" id="body" rows="5" class="form-input custom-scrollbar w-full p-4 rounded-xl text-sm leading-relaxed text-slate-800 placeholder-slate-400" placeholder="How can our engineering team help you?" required></textarea>
-                    </div>
-                    <div class="mt-8 text-center">
-                        <button type="submit" class="btn-primary font-bold px-12 py-4 rounded-xl text-lg shadow-lg inline-block w-full md:w-auto">Send Message</button>
-                    </div>
-                </form>
-            </div>
+    <section class="page-hero on-dark">
+        <canvas data-particles aria-hidden="true"></canvas>
+        <div class="wrap">
+                <span class="eyebrow">Direct inquiries</span>
+                <h1>Let's get <span class="soft">in touch.</span></h1>
+                <p class="lead">Have questions about Slip-Scan, FinYang AI, Upbook, CraveMatch, Rafiki, AfriBush, or a project you'd like built? We'd love to connect.</p>
         </div>
+    </section>
+    <main class="sheet">
+        <section class="block">
+            <div class="wrap contact-grid">
+                <aside class="info-card reveal">
+                    <canvas data-particles="soft" aria-hidden="true"></canvas>
+                    <span class="eyebrow">Talk to the team</span>
+                    <h2>Tell us what you're working on.</h2>
+                    <p>Product questions, partnerships or a new build: your message goes straight to the people who make the software.</p>
+                    <ul class="info-list">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><div><b>Email</b><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></div></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Based in</b><span>Cape Town, South Africa</span></div></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.4-2.5 4M12 17.5h.01"/></svg><div><b>Using Slip-Scan?</b><a href="./slip-scan-support.html">Visit the Slip-Scan support centre</a></div></li>
+                    </ul>
+                </aside>
+                <div class="form-card reveal">
+                    <form action="mailto:support@appcraftstudios.com" method="get" enctype="text/plain">
+                        <div class="row-2">
+                            <div class="field">
+                                <label for="name">Full name</label>
+                                <input type="text" name="name" id="name" placeholder="Jamie Doe" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email address</label>
+                                <input type="email" name="email" id="email" placeholder="you@company.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="subject">Subject / product of interest</label>
+                            <select name="subject" id="subject" required>
+                                <option value="General Inquiry">General Studio Inquiry</option>
+                                <option value="Slip-Scan Business Support">Slip-Scan · Enterprise &amp; Team Support</option>
+                                <option value="FinYang AI Platform Inquiries">FinYang AI · Financial Intelligence &amp; Underwriting</option>
+                                <option value="Upbook AI Accounting">Upbook · Plain-English AI Accounting</option>
+                                <option value="CraveMatch Vitality">CraveMatch · Vitality, Nutrition &amp; Fitness</option>
+                                <option value="Rafiki SMS AI">Rafiki · Offline SMS AI Partnerships</option>
+                                <option value="AfriBush Early Access">AfriBush · Safari OS &amp; Hardware Mesh</option>
+                                <optgroup label="New project">
+                                    <option value="Custom Engineering Partnership">Custom Software</option>
+                                    <option value="Mobile App Project">Mobile App (iOS / Android)</option>
+                                    <option value="CRM Project">CRM System</option>
+                                    <option value="Integration Project">Integrations</option>
+                                    <option value="Accounting System Project">Accounting System</option>
+                                    <option value="Website Build">Website Build</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="body">Message <small>Expands automatically</small></label>
+                            <textarea name="body" id="body" rows="5" placeholder="How can our engineering team help you?" data-autosize required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <small>Opens your email app with the message ready to send.</small>
+                            <button type="submit" class="btn btn-blue">Send message
+                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#07111E] text-white border-t border-slate-800">
-        <div class="container mx-auto px-6 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-                <div class="md:col-span-2">
-                    <a href="/" class="text-2xl font-extrabold flex items-center text-white tracking-tight">
-                        <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-8 w-8 mr-3 object-contain">
-                        <span>AppCraft Studios</span>
-                    </a>
-                    <p class="mt-4 text-slate-400 max-w-sm leading-relaxed text-sm">
-                        Building the future of digital products with intelligent AI, financial automation, and human-centric engineering.
-                    </p>
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Products</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./slip-scan.html" class="hover:text-blue-400 transition-colors">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition-colors">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition-colors">Rafiki <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Company & Legal</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./services.html" class="hover:text-white transition-colors">Services</a></li>
-                        <li><a href="./contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
-                        <li><a href="./privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="./terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
+                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
+                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
+                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
+                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
-            <hr class="my-10 border-slate-800" />
-            <div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs gap-4">
-                <div>&copy; 2026 AppCraft Studios (Pty) Ltd. All Rights Reserved.</div>
-                <div class="flex space-x-6">
-                    <a href="./privacy-policy.html" class="hover:text-slate-400">Privacy</a>
-                    <a href="./terms-of-service.html" class="hover:text-slate-400">Terms</a>
-                    <a href="./contact.html" class="hover:text-slate-400">Support</a>
-                </div>
+            <div class="foot-word" aria-hidden="true">AppCraft</div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
             </div>
         </div>
     </footer>
 
-    <script>
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => { window.scrollY > 20 ? header.classList.add('scrolled') : header.classList.remove('scrolled'); });
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.contains('opacity-0') ? (mobileMenu.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none'), mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto')) : (mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto'), mobileMenu.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none'));
-        });
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-
-        // Auto-expanding contact form message body
-        const messageInput = document.getElementById('body');
-        if (messageInput) {
-            const adjustHeight = () => {
-                const isDesktop = window.innerWidth >= 768;
-                messageInput.style.height = 'auto';
-                const scrollHeight = messageInput.scrollHeight;
-                const minHeight = 140;
-
-                if (isDesktop) {
-                    messageInput.style.height = Math.max(minHeight, scrollHeight) + 'px';
-                    messageInput.style.overflowY = 'hidden';
-                } else {
-                    const maxMobileHeight = 280;
-                    if (scrollHeight > maxMobileHeight) {
-                        messageInput.style.height = maxMobileHeight + 'px';
-                        messageInput.style.overflowY = 'auto';
-                    } else {
-                        messageInput.style.height = Math.max(minHeight, scrollHeight) + 'px';
-                        messageInput.style.overflowY = 'hidden';
-                    }
-                }
-            };
-
-            messageInput.addEventListener('input', adjustHeight);
-            window.addEventListener('resize', adjustHeight);
-            adjustHeight();
-        }
-    </script>
+    <script src="../assets/site.js"></script>
 </body>
 </html>

@@ -3,213 +3,123 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Slip-Scan captures every receipt line item with AI, runs team expense approvals and syncs to Xero and Sage.">
     <title>Slip-Scan - AppCraft Studios</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; background-color: #F8FAFC; color: #0F172A; overflow-x: hidden; }
-        :root {
-            --brand-primary: #1D63ED;
-            --brand-primary-hover: #154FC1;
-            --brand-navy: #0B192C;
-            --brand-slate: #1E293B;
-            --brand-light-blue: #F0F5FB;
-            --brand-ice-border: #DCE6F2;
-            --brand-accent-glow: rgba(29, 99, 237, 0.2);
-
-            --product-slipscan: #0260C0;
-            --product-slipscan-hover: #014A96;
-        }
-        .text-brand-primary { color: var(--brand-primary); }
-        .text-brand-navy { color: var(--brand-navy); }
-        .bg-brand-primary { background-color: var(--brand-primary); }
-        .bg-brand-navy { background-color: var(--brand-navy); }
-        
-        .btn-primary { background-color: var(--brand-primary); color: white; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 18px var(--brand-accent-glow); }
-        .btn-primary:hover { background-color: var(--brand-primary-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35); }
-        
-        .btn-slipscan { background-color: var(--product-slipscan); color: white; transition: all 0.3s ease; box-shadow: 0 4px 18px rgba(2, 96, 192, 0.25); }
-        .btn-slipscan:hover { background-color: var(--product-slipscan-hover); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(2, 96, 192, 0.35); }
-        
-        .btn-secondary { background-color: #FFFFFF; color: var(--brand-navy); border: 1.5px solid var(--brand-ice-border); transition: all 0.3s ease; }
-        .btn-secondary:hover { background-color: var(--brand-light-blue); color: var(--brand-primary); border-color: var(--brand-primary); transform: translateY(-2px); }
-        
-        .animate-on-scroll { opacity: 0; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .fade-in-up { transform: translateY(30px); }
-        .is-visible { opacity: 1; transform: translate(0, 0); }
-        header { transition: background-color 0.3s, box-shadow 0.3s; }
-        header.scrolled { background-color: rgba(255, 255, 255, 0.88); backdrop-filter: blur(14px); box-shadow: 0 4px 20px rgba(11, 25, 44, 0.06); }
-        .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
-    </style>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 
-    <!-- Header -->
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="/" class="text-2xl font-extrabold text-brand-navy flex items-center tracking-tight">
-                    <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-9 w-9 mr-3 object-contain">
-                    <span>AppCraft Studios</span>
-                </a>
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="./products.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
-                    <a href="./services.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Services</a>
-                    <a href="./contact.html" class="text-gray-700 font-medium hover:text-brand-primary transition-colors">Contact</a>
-                </nav>
-                <div class="hidden md:block">
-                    <a href="./contact.html" class="btn-primary font-semibold px-6 py-2.5 rounded-xl">Get in Touch</a>
-                </div>
-                <button id="menu-toggle" class="md:hidden p-2 rounded-lg text-brand-navy hover:bg-gray-100">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">Services</a><a href="./products.html" aria-current="page">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+            <a href="./contact.html" class="btn btn-light">Start a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
         </div>
-        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-md shadow-xl absolute top-full left-0 w-full opacity-0 transform -translate-y-2 pointer-events-none transition-all duration-300">
-            <div class="px-6 py-5 space-y-3">
-                <a href="./products.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Products</a>
-                <a href="./services.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Services</a>
-                <a href="./contact.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Contact</a>
-                <a href="./contact.html" class="btn-primary block text-center w-full mt-4 font-semibold px-5 py-3 rounded-xl">Get in Touch</a>
-            </div>
-        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <main class="pt-24">
-        <section class="py-20 bg-white border-b border-slate-200/60">
-            <div class="container mx-auto px-6">
-                <div class="grid lg:grid-cols-2 gap-12 items-center">
-                    <div class="animate-on-scroll fade-in-up">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200/60 text-[#0260C0] text-xs font-bold uppercase tracking-wider mb-4">Financial Automation & OCR</span>
-                        <h1 class="text-4xl md:text-6xl font-extrabold text-brand-navy flex items-center gap-3.5">Slip-Scan <img src="../Slip-Scan-Icon.png" alt="Slip-Scan Logo" class="w-10 h-10 md:w-14 md:h-14 rounded-2xl shadow-md inline-block object-contain"></h1>
-                        <p class="mt-4 text-lg md:text-xl text-slate-600 leading-relaxed">
-                            Say goodbye to paperwork guesswork and hello to automated financial clarity. Slip-Scan captures every line item with AI accuracy, streamlines corporate team expense approvals, and connects directly to Xero and Sage.
-                        </p>
-                        <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0260C0] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Team Management:</strong> Multi-tier expense approval workflows.</span>
-                            </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0260C0] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Accounting Sync:</strong> Export directly to Xero & Sage.</span>
-                            </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0260C0] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>Line-Item Precision:</strong> Subtotals, taxes, dates, and categories.</span>
-                            </div>
-                            <div class="flex items-start bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                                <span class="text-[#0260C0] font-bold mr-3">✓</span>
-                                <span class="text-sm text-slate-700"><strong>P&L & Analytics:</strong> Instant spending dashboards and reports.</span>
-                            </div>
-                        </div>
-                        <div class="mt-10 flex flex-wrap gap-4">
-                            <a href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&hl=en-ZA" target="_blank" class="btn-slipscan font-semibold px-8 py-3.5 rounded-xl text-base shadow-lg">View on Google Play</a>
-                            <a href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" class="btn-secondary font-semibold px-8 py-3.5 rounded-xl text-base">View on App Store</a>
-                        </div>
+    <section class="page-hero on-dark">
+        <canvas data-particles aria-hidden="true"></canvas>
+        <div class="wrap">
+                <img class="hero-icon" src="../Slip-Scan-Icon.png" alt="" width="64" height="64">
+                <span class="eyebrow">Financial automation &amp; OCR</span>
+                <h1>Slip-Scan</h1>
+                <p class="lead">Say goodbye to paperwork guesswork and hello to automated financial clarity. Slip-Scan captures every line item with AI accuracy, streamlines corporate team expense approvals, and connects directly to Xero and Sage.</p>
+                <div class="actions">
+                    <a class="store" href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4.1ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&amp;hl=en-ZA" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
+        </div>
+    </section>
+    <main class="sheet">
+        <section class="block">
+            <div class="wrap">
+                <article class="product p-slip reveal">
+                    <div class="product-copy">
+                        <div class="product-top"><img src="../Slip-Scan-Icon.png" alt="Slip-Scan logo" width="52" height="52"><span class="status status-live">Live on iOS &amp; Android</span></div>
+                        <div class="product-cat">What it does</div>
+                        <h2>Every receipt, captured and filed.</h2>
+                        <ul class="feats"><li><span class="n">01</span><span><b>Team management.</b> Multi-tier expense approval workflows.</span></li><li><span class="n">02</span><span><b>Accounting sync.</b> Export directly to Xero &amp; Sage.</span></li><li><span class="n">03</span><span><b>Line-item precision.</b> Subtotals, taxes, dates, and categories.</span></li><li><span class="n">04</span><span><b>P&amp;L &amp; analytics.</b> Instant spending dashboards and reports.</span></li></ul>
                     </div>
-                    <div class="animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <img src="../slip-scan-banner.png" alt="Slip-Scan App Interface" class="rounded-3xl shadow-xl w-full border border-slate-200">
-                    </div>
-                </div>
+                    <div class="product-media"><img src="../slip-scan-banner.png" alt="Slip-Scan app interface" width="1200" height="600" loading="lazy" decoding="async"></div>
+                </article>
             </div>
         </section>
-
-        <!-- Support & Resources Section -->
-        <section id="support" class="py-24 bg-[#F0F5FB]">
-            <div class="container mx-auto px-6">
-                <div class="text-center max-w-xl mx-auto mb-14">
-                    <span class="text-xs font-bold uppercase tracking-widest text-[#0260C0]">Resources & Compliance</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mt-1">Slip-Scan Support & Policies</h2>
+        <section class="block" id="support">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Resources &amp; compliance</span>
+                        <h2>Slip-Scan support <span class="soft">&amp; policies.</span></h2>
+                    </div>
                 </div>
-                <div class="grid md:grid-cols-3 gap-8 items-stretch">
-                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/70 text-center animate-on-scroll fade-in-up flex flex-col justify-between">
-                        <div>
-                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-[#0260C0] flex items-center justify-center text-xl font-bold mb-4">💬</div>
-                            <h3 class="text-xl font-bold text-brand-navy">Need Support?</h3>
-                            <p class="mt-2 text-slate-600 text-sm leading-relaxed">Have a question or need onboarding assistance? Our dedicated product support team is here to assist.</p>
-                        </div>
-                        <a href="./slip-scan-support.html" class="btn-slipscan inline-block mt-6 font-semibold px-6 py-3 rounded-xl text-sm">Get Support</a>
-                    </div>
-                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/70 text-center animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.2s;">
-                        <div>
-                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-[#0260C0] flex items-center justify-center text-xl font-bold mb-4">🔒</div>
-                            <h3 class="text-xl font-bold text-brand-navy">App Privacy</h3>
-                            <p class="mt-2 text-slate-600 text-sm leading-relaxed">Understand our strict data encryption and receipt privacy standards under POPIA and GDPR.</p>
-                        </div>
-                        <a href="./slip-scan-privacy.html" class="btn-secondary inline-block mt-6 font-semibold px-6 py-3 rounded-xl text-sm">View Privacy Policy</a>
-                    </div>
-                    <div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-200/70 text-center animate-on-scroll fade-in-up flex flex-col justify-between" style="animation-delay: 0.3s;">
-                        <div>
-                            <div class="w-12 h-12 mx-auto rounded-2xl bg-blue-50 text-[#0260C0] flex items-center justify-center text-xl font-bold mb-4">🗑️</div>
-                            <h3 class="text-xl font-bold text-brand-navy">Account & Data</h3>
-                            <p class="mt-2 text-slate-600 text-sm leading-relaxed">You maintain full control over your business data and can request complete account deletion anytime.</p>
-                        </div>
-                        <a href="./slip-scan-account-deletion.html" class="btn-secondary inline-block mt-6 font-semibold px-6 py-3 rounded-xl text-sm">Manage Account Deletion</a>
-                    </div>
+                <div class="grid-3">
+                    <a class="card reveal" href="./slip-scan-support.html"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 21l1.5-4.4A8.5 8.5 0 1 1 20.5 12Z"/></svg></span><h3>Need support?</h3><p>Have a question or need onboarding assistance? Our dedicated product support team is here to assist.</p><span class="link">Get support &rarr;</span></a>
+                    <a class="card reveal" href="./slip-scan-privacy.html"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><h3>App privacy</h3><p>Understand our strict data encryption and receipt privacy standards under POPIA and GDPR.</p><span class="link">View privacy policy &rarr;</span></a>
+                    <a class="card reveal" href="./slip-scan-account-deletion.html"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M9.5 6.5V4h5v2.5M6 6.5l1 14h10l1-14M10 10.5v6M14 10.5v6"/></svg></span><h3>Account &amp; data</h3><p>You maintain full control over your business data and can request complete account deletion anytime.</p><span class="link">Manage account deletion &rarr;</span></a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#07111E] text-white border-t border-slate-800">
-        <div class="container mx-auto px-6 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-                <div class="md:col-span-2">
-                    <a href="/" class="text-2xl font-extrabold flex items-center text-white tracking-tight">
-                        <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-8 w-8 mr-3 object-contain">
-                        <span>AppCraft Studios</span>
-                    </a>
-                    <p class="mt-4 text-slate-400 max-w-sm leading-relaxed text-sm">
-                        Building the future of digital products with intelligent AI, financial automation, and human-centric engineering.
-                    </p>
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Products</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./slip-scan.html" class="hover:text-blue-400 transition-colors">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition-colors">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition-colors">Rafiki <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Company & Legal</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./services.html" class="hover:text-white transition-colors">Services</a></li>
-                        <li><a href="./contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
-                        <li><a href="./privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="./terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
+                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
+                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
+                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
+                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
-            <hr class="my-10 border-slate-800" />
-            <div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs gap-4">
-                <div>&copy; 2026 AppCraft Studios (Pty) Ltd. All Rights Reserved.</div>
-                <div class="flex space-x-6">
-                    <a href="./privacy-policy.html" class="hover:text-slate-400">Privacy</a>
-                    <a href="./terms-of-service.html" class="hover:text-slate-400">Terms</a>
-                    <a href="./contact.html" class="hover:text-slate-400">Support</a>
-                </div>
+            <div class="foot-word" aria-hidden="true">AppCraft</div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
             </div>
         </div>
     </footer>
 
-    <script>
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => { window.scrollY > 20 ? header.classList.add('scrolled') : header.classList.remove('scrolled'); });
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuToggle.addEventListener('click', () => {
-            mobileMenu.classList.contains('opacity-0') ? (mobileMenu.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none'), mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto')) : (mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto'), mobileMenu.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none'));
-        });
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
-    </script>
+    <script src="../assets/site.js"></script>
 </body>
 </html>

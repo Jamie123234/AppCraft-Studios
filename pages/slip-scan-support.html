@@ -3,868 +3,263 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Slip-Scan help centre: FAQs, support requests and resources.">
     <title>Slip-Scan Support - AppCraft Studios</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #F8FAFC;
-            overflow-x: hidden;
-        }
-        :root { 
-            --brand-primary: #1D63ED;
-            --brand-primary-hover: #154FC1;
-            --brand-navy: #0B192C;
-            --brand-light-blue: #F0F5FB;
-            --product-slipscan: #0260C0;
-            --product-slipscan-hover: #014A96;
-            
-            /* Support page & palette compatibility */
-            --brand-blue: #0B192C;
-            --brand-baby-blue: #0260C0;
-            --brand-orange: #0260C0;
-        }
-        .text-brand-primary { color: var(--brand-primary); }
-        .text-brand-navy { color: var(--brand-navy); }
-        .text-brand-blue { color: var(--brand-navy); }
-        .text-brand-baby-blue { color: var(--product-slipscan); }
-        .text-brand-orange { color: var(--product-slipscan); }
-        .bg-brand-primary { background-color: var(--brand-primary); }
-        .bg-brand-navy { background-color: var(--brand-navy); }
-        .bg-brand-light-blue { background-color: var(--brand-light-blue); }
-        .border-brand-orange { border-color: var(--product-slipscan); }
-        
-        .btn-primary { 
-            background-color: var(--brand-primary); 
-            color: white; 
-            transition: all 0.3s;
-            box-shadow: 0 4px 15px rgba(29, 99, 237, 0.2);
-        }
-        .btn-primary:hover { 
-            background-color: var(--brand-primary-hover); 
-            transform: translateY(-2px); 
-            box-shadow: 0 8px 24px rgba(29, 99, 237, 0.35);
-        }
-        
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--brand-navy);
-            border: 2px solid #D6D9E0;
-            transition: all 0.3s;
-        }
-        .btn-secondary:hover {
-            background-color: var(--brand-light-blue);
-            border-color: var(--product-slipscan);
-            color: var(--product-slipscan);
-            transform: translateY(-2px);
-        }
-        
-        .animate-on-scroll { opacity: 0; transition: opacity 0.8s ease-out, transform 0.8s ease-out; }
-        .fade-in-up { transform: translateY(30px); }
-        .fade-in-left { transform: translateX(-30px); }
-        .fade-in-right { transform: translateX(30px); }
-        .is-visible { opacity: 1; transform: translate(0, 0); }
-        
-        header { transition: background-color 0.3s, box-shadow 0.3s; }
-        header.scrolled { 
-            background-color: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(10px); 
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
-        }
-        
-        .mobile-menu { transition: opacity 0.3s ease, transform 0.3s ease; }
-        
-        .form-input { 
-            border: 2px solid #E5E7EB; 
-            transition: all 0.3s;
-            background-color: white;
-        }
-        .form-input:focus { 
-            border-color: var(--brand-primary); 
-            box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.15); 
-            outline: none; 
-        }
-
-        /* Dynamic Auto-Expanding Textarea & Overhauled Scrollbars */
-        #body {
-            min-height: 140px;
-            field-sizing: content;
-            resize: none;
-            overflow-x: hidden;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            overflow-wrap: break-word;
-            scrollbar-width: thin;
-            scrollbar-color: #CBD5E1 #F8FAFC;
-        }
-
-        #body:focus {
-            scrollbar-color: var(--brand-primary) #F1F5F9;
-        }
-
-        /* Desktop: Never scroll horizontally or vertically; expand freely */
-        @media (min-width: 768px) {
-            #body {
-                max-height: none;
-                overflow-y: hidden;
-            }
-        }
-
-        /* Mobile: Allow vertical scrolling with sleek custom scrollbar if exceeding max height */
-        @media (max-width: 767px) {
-            #body {
-                max-height: 280px;
-                overflow-y: auto;
-            }
-        }
-
-        /* Custom Scrollbar Pseudo-Elements (Chrome, Safari, Edge) */
-        #body::-webkit-scrollbar,
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        #body::-webkit-scrollbar-track,
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #F8FAFC;
-            border-radius: 9999px;
-        }
-        #body::-webkit-scrollbar-thumb,
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: #CBD5E1;
-            border-radius: 9999px;
-            border: 1px solid transparent;
-            background-clip: padding-box;
-            transition: background-color 0.2s ease;
-        }
-        #body::-webkit-scrollbar-thumb:hover,
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover,
-        #body:focus::-webkit-scrollbar-thumb {
-            background-color: var(--brand-primary);
-        }
-        
-        .faq-item {
-            transition: all 0.3s;
-            border: 2px solid transparent;
-        }
-        .faq-item:hover {
-            border-color: var(--product-slipscan);
-            transform: translateX(5px);
-        }
-        
-        details > summary { 
-            list-style: none; 
-            cursor: pointer;
-            user-select: none;
-        }
-        details > summary::-webkit-details-marker { display: none; }
-        details[open] summary .arrow { transform: rotate(180deg); }
-        details[open] .faq-item { border-color: var(--product-slipscan); }
-        
-        .support-card {
-            transition: all 0.4s;
-            border: 2px solid transparent;
-        }
-        .support-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(2, 96, 192, 0.12);
-            border-color: var(--product-slipscan);
-        }
-        
-        .hero-gradient {
-            background: linear-gradient(135deg, #F0F4F9 0%, #FFFFFF 50%, #E6EFFF 100%);
-        }
-        
-        .icon-circle {
-            background: linear-gradient(135deg, var(--brand-light-blue) 0%, #E6EFFF 100%);
-            transition: all 0.3s;
-        }
-        .support-card:hover .icon-circle {
-            transform: scale(1.1) rotate(5deg);
-        }
-        
-        .category-badge {
-            background-color: #EFF6FB;
-            border: 1px solid #BFDBFE;
-            color: var(--product-slipscan);
-            box-shadow: 0 1px 3px rgba(2, 96, 192, 0.08);
-        }
-        
-        .nav-link {
-            position: relative;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -5px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: var(--brand-primary);
-            transition: width 0.3s ease-in-out;
-        }
-        .nav-link:hover::after {
-            width: 100%;
-        }
-        
-        /* Modal Styles */
-        #coming-soon-modal.show {
-            opacity: 1;
-            pointer-events: auto;
-        }
-        #coming-soon-modal.show > div {
-            transform: scale(1);
-        }
-    </style>
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body class="flex flex-col min-h-screen">
+<body>
 
-    <!-- Header -->
-    <header id="main-header" class="fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4">
-            <div class="flex justify-between items-center">
-                <a href="/" class="text-2xl font-bold text-brand-navy flex items-center">
-                    <img src="../appcraft_studios.png" alt="AppCraft Logo" class="h-8 w-8 mr-2 object-contain">
-                    <span>AppCraft Studios</span>
-                </a>
-                <nav class="hidden md:flex items-center space-x-8">
-                    <a href="./products.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Products</a>
-                    <a href="./services.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Services</a>
-                    <a href="./contact.html" class="nav-link text-gray-700 font-medium hover:text-brand-primary transition-colors">Contact</a>
-                </nav>
-                <div class="hidden md:block">
-                    <a href="./contact.html" class="btn-primary font-semibold px-5 py-2 rounded-lg">Get in Touch</a>
-                </div>
-                <button id="menu-toggle" class="md:hidden p-2 rounded text-brand-navy hover:bg-gray-100">
-                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" /></svg>
-                </button>
-            </div>
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">Services</a><a href="./products.html" aria-current="page">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+            <a href="./contact.html" class="btn btn-light">Start a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
         </div>
-        <div id="mobile-menu" class="md:hidden bg-white shadow-lg absolute top-full left-0 w-full opacity-0 transform -translate-y-2 pointer-events-none">
-            <div class="px-6 py-4">
-                <a href="./products.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Products</a>
-                <a href="./services.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Services</a>
-                <a href="./contact.html" class="block py-2 text-gray-700 font-medium hover:text-brand-primary">Contact</a>
-                <a href="./contact.html" class="btn-primary block text-center w-full mt-4 font-semibold px-5 py-2 rounded-lg">Get in Touch</a>
-            </div>
-        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">Services</a><a href="./products.html">Products</a><a href="/#process">How we work</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <main class="flex-grow pt-24">
-        <section class="hero-gradient py-20">
-            <div class="container mx-auto px-6">
-                <div class="text-center max-w-3xl mx-auto">
-                    <div class="inline-block category-badge bg-blue-50 border border-blue-200/70 text-[#0260C0] text-xs md:text-sm font-bold uppercase tracking-wider px-4 py-1.5 rounded-full mb-6 animate-on-scroll fade-in-up">
-                        Support Center
-                    </div>
-                    <h1 class="text-5xl md:text-6xl font-extrabold text-brand-blue animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">
-                        How Can We Help You?
-                    </h1>
-                    <p class="mt-6 text-xl text-gray-600 animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        Find answers to common questions or reach out to our dedicated support team. We're here to ensure your Slip-Scan experience is seamless.
-                    </p>
-                    
-                    <div class="mt-12 grid md:grid-cols-3 gap-6 animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
-                        <a href="#faqs" class="support-card bg-white p-6 rounded-2xl shadow-lg text-center">
-                            <div class="icon-circle w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-bold text-brand-blue text-lg">FAQs</h3>
-                            <p class="text-gray-600 text-sm mt-2">Browse common questions</p>
-                        </a>
-                        
-                        <a href="#contact-form" class="support-card bg-white p-6 rounded-2xl shadow-lg text-center">
-                            <div class="icon-circle w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-bold text-brand-blue text-lg">Submit Ticket</h3>
-                            <p class="text-gray-600 text-sm mt-2">Get personalized support</p>
-                        </a>
-                        
-                        <a href="mailto:support@appcraftstudios.com" class="support-card bg-white p-6 rounded-2xl shadow-lg text-center">
-                            <div class="icon-circle w-16 h-16 mx-auto rounded-full flex items-center justify-center mb-4">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="font-bold text-brand-blue text-lg">Email Us</h3>
-                            <p class="text-gray-600 text-sm mt-2">Direct email support</p>
-                        </a>
-                    </div>
+    <section class="page-hero on-dark">
+        <canvas data-particles aria-hidden="true"></canvas>
+        <div class="wrap">
+                <span class="eyebrow">Slip-Scan support centre</span>
+                <h1>How can we <span class="soft">help you?</span></h1>
+                <p class="lead">Find answers to common questions or reach out to our dedicated support team. We're here to ensure your Slip-Scan experience is seamless.</p>
+                <div class="quick">
+                    <a href="#faqs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.4-2.5 4M12 17.5h.01"/></svg><span><b>FAQs</b><small>Browse common questions</small></span></a>
+                    <a href="#contact-form"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 6v2.5a3.5 3.5 0 0 0 0 7V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-2.5a3.5 3.5 0 0 0 0-7Z"/><path d="M14 4.5v15" stroke-dasharray="2 2.5"/></svg><span><b>Submit ticket</b><small>Get personalized support</small></span></a>
+                    <a href="mailto:support@appcraftstudios.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><span><b>Email us</b><small>Direct email support</small></span></a>
                 </div>
-            </div>
-        </section>
-
-        <section id="faqs" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-12">
-                        <h2 class="text-4xl font-bold text-brand-blue animate-on-scroll fade-in-up">Frequently Asked Questions</h2>
-                        <p class="mt-4 text-gray-600 text-lg animate-on-scroll fade-in-up" style="animation-delay: 0.1s;">Quick answers to questions you may have</p>
+        </div>
+    </section>
+    <main class="sheet">
+        <section class="block" id="faqs">
+            <div class="narrow">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">FAQs</span>
+                        <h2>Frequently asked <span class="soft">questions.</span></h2>
                     </div>
-                    
-                    <div class="space-y-4">
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">1</span>
-                                    How do I connect Slip-Scan to Xero or Sage?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4">Connecting your accounting software is quick and secure. Follow these steps:</p>
-                                <ol class="list-decimal pl-5 space-y-2">
-                                    <li>Navigate to the <strong>Settings</strong> menu in the app</li>
-                                    <li>Select <strong>Integrations</strong></li>
-                                    <li>Choose either Xero or Sage</li>
-                                    <li>Log in with your accounting software credentials</li>
-                                    <li>Authorize Slip-Scan to access your account</li>
-                                </ol>
-                                <p class="mt-4">Once connected, you can push approved expenses directly to your ledger with a single tap!</p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">2</span>
-                                    How do I generate reports?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4">Slip-Scan offers powerful reporting capabilities:</p>
-                                <div class="bg-brand-light-blue p-4 rounded-lg mb-4">
-                                    <p class="font-semibold text-brand-blue mb-2">Available Report Types:</p>
-                                    <ul class="space-y-1 text-sm">
-                                        <li>• <strong>PDF Summaries</strong> - Professional expense reports</li>
-                                        <li>• <strong>CSV Exports</strong> - Detailed data for Excel analysis</li>
-                                        <li>• <strong>P&L Statements</strong> - Based on categorized scans</li>
-                                        <li>• <strong>Custom Reports</strong> - Filter by date, category, or team member</li>
-                                    </ul>
-                                </div>
-                                <p>Simply navigate to the <strong>Reporting</strong> tab, select your date range (last 30 days, custom range, etc.), and choose your format.</p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">3</span>
-                                    What can the AI chat integration do?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4">Our AI Chat assistant is your personal finance helper, understanding natural language queries:</p>
-                                <div class="grid md:grid-cols-2 gap-4 mb-4">
-                                    <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-lg">
-                                        <p class="font-semibold text-brand-blue mb-2">Example Questions:</p>
-                                        <ul class="text-sm space-y-1">
-                                            <li>💬 "How much did I spend on fuel last month?"</li>
-                                            <li>💬 "Show me all Woolworths transactions"</li>
-                                            <li>💬 "What's my biggest expense category?"</li>
-                                        </ul>
-                                    </div>
-                                    <div class="bg-gradient-to-br from-orange-50 to-red-50 p-4 rounded-lg">
-                                        <p class="font-semibold text-brand-blue mb-2">AI Capabilities:</p>
-                                        <ul class="text-sm space-y-1">
-                                            <li>✓ Find specific transactions</li>
-                                            <li>✓ Analyze spending patterns</li>
-                                            <li>✓ Auto-categorize expenses</li>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </details>
-
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.5s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">4</span>
-                                    Is my financial data safe?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4"><strong>Absolutely.</strong> Your data security is our top priority. Here's how we protect you:</p>
-                                <div class="space-y-3">
-                                    <div class="flex items-start">
-                                        <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                        </svg>
-                                        <div>
-                                            <p class="font-semibold text-brand-blue">End-to-End Encryption</p>
-                                            <p class="text-sm">All scanned images and data are encrypted both in transit and at rest</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start">
-                                        <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
-                                        </svg>
-                                        <div>
-                                            <p class="font-semibold text-brand-blue">Row Level Security (RLS)</p>
-                                            <p class="text-sm">Only you can access your financial information - even our team can't see it</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start">
-                                        <svg class="w-6 h-6 text-green-500 mr-3 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
-                                        </svg>
-                                        <div>
-                                            <p class="font-semibold text-brand-blue">Secure Cloud Storage</p>
-                                            <p class="text-sm">Stored in enterprise-grade Supabase infrastructure with automatic backups</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </details>
-
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.6s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">5</span>
-                                    Can I share my scans?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4">Yes! Sharing receipts is easy and flexible:</p>
-                                <ol class="list-decimal pl-5 space-y-2">
-                                    <li>Open the expense details screen</li>
-                                    <li>Tap the <strong>Share</strong> icon</li>
-                                    <li>Choose your format: <span class="px-2 py-1 bg-blue-100 text-blue-800 rounded text-sm font-medium">PDF</span> or <span class="px-2 py-1 bg-green-100 text-green-800 rounded text-sm font-medium">JPEG</span></li>
-                                    <li>Select your sharing method (Email, WhatsApp, etc.)</li>
-                                </ol>
-                                <p class="mt-4 bg-orange-50 border-l-4 border-brand-orange p-4 rounded">
-                                    <strong>Perfect for:</strong> Expense reimbursements, sharing with your accountant, or keeping records for your team.
-                                </p>
-                            </div>
-                        </details>
-
-                        <details class="faq-item bg-white p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.7s;">
-                            <summary class="font-bold text-xl text-brand-blue flex justify-between items-center">
-                                <span class="flex items-center">
-                                    <span class="w-8 h-8 bg-brand-light-blue rounded-full flex items-center justify-center mr-4 text-brand-orange text-sm">6</span>
-                                    How does Team Management work?
-                                </span>
-                                <svg class="arrow w-6 h-6 text-brand-orange transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </summary>
-                            <div class="mt-6 pl-12 text-gray-700 leading-relaxed">
-                                <p class="mb-4">Team Management provides a seamless approval workflow for businesses:</p>
-                                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-xl mb-4">
-                                    <p class="font-bold text-brand-blue mb-3">For Admins:</p>
-                                    <ul class="space-y-2">
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Invite team members from the <strong>Team</strong> tab</span>
-                                        </li>
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Review submissions in your <strong>Approval</strong> queue</span>
-                                        </li>
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Approve or reject expenses with notes</span>
-                                        </li>
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Sync approved expenses to accounting software</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                                <div class="bg-gradient-to-r from-orange-50 to-red-50 p-6 rounded-xl">
-                                    <p class="font-bold text-brand-blue mb-3">For Team Members:</p>
-                                    <ul class="space-y-2">
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Scan and submit expenses instantly</span>
-                                        </li>
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Track submission status in real-time</span>
-                                        </li>
-                                        <li class="flex items-start">
-                                            <span class="text-brand-orange mr-2">→</span>
-                                            <span>Receive instant approval notifications</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </details>
-                    </div>
+                    <p class="side">Quick answers to questions you may have.</p>
                 </div>
-            </div>
-        </section>
-
-        <section id="contact-form" class="py-20 bg-brand-light-blue">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto">
-                    <div class="text-center mb-12 animate-on-scroll fade-in-up">
-                        <h2 class="text-4xl font-bold text-brand-blue">Still Need Help?</h2>
-                        <p class="mt-4 text-gray-600 text-lg">Submit a support request and our team will get back to you within 24 hours</p>
-                    </div>
-                    
-                    <div class="bg-white p-10 md:p-14 rounded-3xl shadow-2xl animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                        <form id="support-form">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label for="name" class="block text-sm font-bold text-brand-blue mb-3">Full Name *</label>
-                                    <input type="text" name="name" id="name" class="form-input w-full p-4 rounded-xl font-medium" placeholder="John Doe" required>
-                                </div>
-                                <div>
-                                    <label for="email" class="block text-sm font-bold text-brand-blue mb-3">Email Address *</label>
-                                    <input type="email" name="email" id="email" class="form-input w-full p-4 rounded-xl font-medium" placeholder="you@example.com" required>
-                                </div>
-                            </div>
-                            
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-                                <div>
-                                    <label for="topic" class="block text-sm font-bold text-brand-blue mb-3">Support Topic *</label>
-                                    <div class="relative">
-                                        <select id="topic" name="subject" class="form-input w-full p-4 rounded-xl bg-white font-medium appearance-none cursor-pointer" required>
-                                            <option value="">Select a topic...</option>
-                                            <option value="Integration Help (Xero/Sage)">🔗 Integration Help (Xero/Sage)</option>
-                                            <option value="Reporting Issue">📊 Reporting Issue</option>
-                                            <option value="AI Chat Question">🤖 AI Chat Question</option>
-                                            <option value="Team Management">👥 Team Management</option>
-                                            <option value="Billing Question">💳 Billing Question</option>
-                                            <option value="Data Privacy">🔒 Data Privacy</option>
-                                            <option value="Technical Issue">⚙️ Technical Issue</option>
-                                            <option value="Feature Request">💡 Feature Request</option>
-                                            <option value="Other">📝 Other</option>
-                                        </select>
-                                        <svg class="absolute right-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                        </svg>
-                                    </div>
-                                </div>
-                                <div>
-                                    <label for="device" class="block text-sm font-bold text-brand-blue mb-3">Device & App Version</label>
-                                    <input type="text" name="device" id="device" class="form-input w-full p-4 rounded-xl font-medium" placeholder="e.g. iPhone 15, v1.0.2">
-                                    <p class="text-xs text-gray-500 mt-2">Find version in Settings → About</p>
-                                </div>
-                            </div>
-                            
-                            <div class="mt-6">
-                                <div class="flex justify-between items-center mb-3">
-                                    <label for="body" class="block text-sm font-bold text-brand-blue">Describe Your Issue *</label>
-                                    <span class="text-xs text-gray-400 font-medium hidden sm:inline">Expands automatically</span>
-                                </div>
-                                <textarea name="body" id="body" rows="6" class="form-input custom-scrollbar w-full p-4 rounded-xl font-medium leading-relaxed" placeholder="Please provide as much detail as possible so we can help you effectively..." required></textarea>
-                                <p class="text-xs text-gray-500 mt-2">💡 Tip: Include screenshots or error messages if applicable</p>
-                            </div>
-                            
-                            <div class="mt-10 text-center">
-                                <button type="submit" class="btn-primary font-bold px-12 py-5 rounded-xl text-lg inline-flex items-center">
-                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
-                                    </svg>
-                                    Send Support Request
-                                </button>
-                                <p class="text-sm text-gray-500 mt-4">We typically respond within 24 hours on business days</p>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <div class="max-w-5xl mx-auto">
-                    <div class="text-center mb-12 animate-on-scroll fade-in-up">
-                        <h2 class="text-4xl font-bold text-brand-blue">Additional Resources</h2>
-                        <p class="mt-4 text-gray-600 text-lg">Everything you need to get the most out of Slip-Scan</p>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-3 gap-8">
-                        <div class="support-card bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.2s;">
-                            <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-brand-blue mb-3">User Guide</h3>
-                            <p class="text-gray-600 mb-6">Comprehensive documentation on every feature</p>
-                            <a href="#" class="open-coming-soon-modal text-gray-500 font-medium cursor-pointer">
-                                Coming Soon
-                            </a>
+                <div class="faq">
+                    <details class="reveal" open>
+                        <summary><span class="n">01</span><span>How do I connect Slip-Scan to Xero or Sage?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p>Connecting your accounting software is quick and secure. Follow these steps:</p>
+                            <ol><li>Navigate to the <strong>Settings</strong> menu in the app</li><li>Select <strong>Integrations</strong></li><li>Choose either Xero or Sage</li><li>Log in with your accounting software credentials</li><li>Authorize Slip-Scan to access your account</li></ol>
+                            <p>Once connected, you can push approved expenses directly to your ledger with a single tap!</p>
                         </div>
-                        
-                        <div class="support-card bg-gradient-to-br from-orange-50 to-red-50 p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.3s;">
-                            <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-brand-blue mb-3">Privacy Policy</h3>
-                            <p class="text-gray-600 mb-6">Learn how we protect your financial data</p>
-                            <a href="./slip-scan-privacy.html" class="text-brand-orange font-semibold hover:underline inline-flex items-center">
-                                View Policy
-                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                                </svg>
-                            </a>
+                    </details>
+                    <details class="reveal">
+                        <summary><span class="n">02</span><span>How do I generate reports?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p>Slip-Scan offers powerful reporting capabilities:</p>
+                            <p class="sub">Available report types</p>
+                            <ul><li><strong>PDF Summaries</strong> - Professional expense reports</li><li><strong>CSV Exports</strong> - Detailed data for Excel analysis</li><li><strong>P&amp;L Statements</strong> - Based on categorized scans</li><li><strong>Custom Reports</strong> - Filter by date, category, or team member</li></ul>
+                            <p>Simply navigate to the <strong>Reporting</strong> tab, select your date range (last 30 days, custom range, etc.), and choose your format.</p>
                         </div>
-                        
-                        <div class="support-card bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-2xl shadow-lg animate-on-scroll fade-in-up" style="animation-delay: 0.4s;">
-                            <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                                <svg class="w-8 h-8 text-brand-baby-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-                                </svg>
-                            </div>
-                            <h3 class="text-xl font-bold text-brand-blue mb-3">Community Forum</h3>
-                            <p class="text-gray-600 mb-6">Connect with other Slip-Scan users</p>
-                            <a href="#" class="open-coming-soon-modal text-gray-500 font-medium cursor-pointer">
-                                Coming Soon
-                            </a>
+                    </details>
+                    <details class="reveal">
+                        <summary><span class="n">03</span><span>What can the AI chat integration do?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p>Our AI Chat assistant is your personal finance helper, understanding natural language queries:</p>
+                            <p class="sub">Example questions</p>
+                            <ul><li>"How much did I spend on fuel last month?"</li><li>"Show me all Woolworths transactions"</li><li>"What's my biggest expense category?"</li></ul>
+                            <p class="sub">AI capabilities</p>
+                            <ul><li>Find specific transactions</li><li>Analyze spending patterns</li><li>Auto-categorize expenses</li></ul>
                         </div>
-                    </div>
+                    </details>
+                    <details class="reveal">
+                        <summary><span class="n">04</span><span>Is my financial data safe?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p><strong>Absolutely.</strong> Your data security is our top priority. Here's how we protect you:</p>
+                            <div class="sec"><div><b>End-to-End Encryption</b>All scanned images and data are encrypted both in transit and at rest</div><div><b>Row Level Security (RLS)</b>Only you can access your financial information - even our team can't see it</div><div><b>Secure Cloud Storage</b>Stored in enterprise-grade Supabase infrastructure with automatic backups</div></div>
+                        </div>
+                    </details>
+                    <details class="reveal">
+                        <summary><span class="n">05</span><span>Can I share my scans?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p>Yes! Sharing receipts is easy and flexible:</p>
+                            <ol><li>Open the expense details screen</li><li>Tap the <strong>Share</strong> icon</li><li>Choose your format: <span class="pill">PDF</span> or <span class="pill">JPEG</span></li><li>Select your sharing method (Email, WhatsApp, etc.)</li></ol>
+                            <p><strong>Perfect for:</strong> Expense reimbursements, sharing with your accountant, or keeping records for your team.</p>
+                        </div>
+                    </details>
+                    <details class="reveal">
+                        <summary><span class="n">06</span><span>How does Team Management work?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+                        <div class="answer">
+                            <p>Team Management provides a seamless approval workflow for businesses:</p>
+                            <p class="sub">For admins</p>
+                            <ul><li>Invite team members from the <strong>Team</strong> tab</li><li>Review submissions in your <strong>Approval</strong> queue</li><li>Approve or reject expenses with notes</li><li>Sync approved expenses to accounting software</li></ul>
+                            <p class="sub">For team members</p>
+                            <ul><li>Scan and submit expenses instantly</li><li>Track submission status in real-time</li><li>Receive instant approval notifications</li></ul>
+                        </div>
+                    </details>
                 </div>
             </div>
         </section>
-
-        <section class="py-20" style="background-color: #F0F4F9;">
-            <div class="container mx-auto px-6">
-                <div class="max-w-4xl mx-auto text-center animate-on-scroll fade-in-up">
-                    <h2 class="text-4xl md:text-5xl font-bold" style="color: #0A2540;">Ready to Transform Your Finances?</h2>
-                    <p class="mt-6 text-xl" style="color: #4B5563;">Download Slip-Scan today and experience automated financial clarity</p>
-                    <div class="mt-10 flex flex-wrap justify-center gap-4">
-                        <a href="#" class="open-coming-soon-modal bg-white text-brand-blue font-bold px-8 py-4 rounded-xl text-lg shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-1 inline-flex items-center border-2 border-gray-200 hover:border-brand-orange">
-                            <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/>
-                            </svg>
-                            App Store
-                        </a>
-                        <a href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&hl=en-ZA" target="_blank" class="bg-white text-brand-blue font-bold px-8 py-4 rounded-xl text-lg shadow-lg hover:shadow-2xl transition-all transform hover:-translate-y-1 inline-flex items-center border-2 border-gray-200 hover:border-brand-orange">
-                            <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
-                            </svg>
-                            Google Play
-                        </a>
+        <section class="block" id="contact-form">
+            <div class="wrap contact-grid">
+                <aside class="info-card reveal">
+                    <canvas data-particles="soft" aria-hidden="true"></canvas>
+                    <span class="eyebrow">Still need help?</span>
+                    <h2>Send us a support request.</h2>
+                    <p>Our team will get back to you within 24 hours.</p>
+                    <ul class="info-list">
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><div><b>Email</b><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></div></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><div><b>App version</b><span>Find it in Settings → About</span></div></li>
+                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div><b>Tip</b><span>Include screenshots or error messages if applicable</span></div></li>
+                    </ul>
+                </aside>
+                <div class="form-card reveal">
+                    <form id="support-form">
+                        <div class="row-2">
+                            <div class="field">
+                                <label for="name">Full name *</label>
+                                <input type="text" name="name" id="name" placeholder="John Doe" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email address *</label>
+                                <input type="email" name="email" id="email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="row-2">
+                            <div class="field">
+                                <label for="topic">Support topic *</label>
+                                <select id="topic" name="subject" required>
+                                    <option value="">Select a topic...</option>
+                                    <option value="Integration Help (Xero/Sage)">Integration Help (Xero/Sage)</option>
+                                    <option value="Reporting Issue">Reporting Issue</option>
+                                    <option value="AI Chat Question">AI Chat Question</option>
+                                    <option value="Team Management">Team Management</option>
+                                    <option value="Billing Question">Billing Question</option>
+                                    <option value="Data Privacy">Data Privacy</option>
+                                    <option value="Technical Issue">Technical Issue</option>
+                                    <option value="Feature Request">Feature Request</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="device">Device &amp; app version</label>
+                                <input type="text" name="device" id="device" placeholder="e.g. iPhone 15, v1.0.2">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="body">Describe your issue * <small>Expands automatically</small></label>
+                            <textarea name="body" id="body" rows="6" placeholder="Please provide as much detail as possible so we can help you effectively..." data-autosize required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <small>We typically respond within 24 hours on business days.</small>
+                            <button type="submit" class="btn btn-blue">Send support request
+                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section class="block">
+            <div class="wrap">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">Additional resources</span>
+                        <h2>Everything you need <span class="soft">to get the most out of Slip-Scan.</span></h2>
                     </div>
-                    <p class="mt-8 text-gray-500 text-sm">Available for iOS and Android • Free to download</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card reveal"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2 2 0 0 1 6 2.5h14v16H6a2 2 0 0 0-2 2v-16Z"/><path d="M4 20.5a2 2 0 0 0 2 2h14v-4"/></svg></span><h3>User guide</h3><p>Comprehensive documentation on every feature.</p><span class="link" style="color:var(--muted)"><span class="status status-soon">Coming soon</span></span></div>
+                    <a class="card reveal" href="./slip-scan-privacy.html"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><h3>Privacy policy</h3><p>Learn how we protect your financial data.</p><span class="link">View policy &rarr;</span></a>
+                    <div class="card reveal"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></span><h3>Community forum</h3><p>Connect with other Slip-Scan users.</p><span class="link" style="color:var(--muted)"><span class="status status-soon">Coming soon</span></span></div>
+                </div>
+            </div>
+        </section>
+        <section class="block">
+            <div class="wrap">
+                <div class="cta reveal">
+                    <canvas data-particles="soft" aria-hidden="true"></canvas>
+                    <div>
+                        <span class="eyebrow">Get the app</span>
+                        <h2>Ready to transform <span class="soft">your finances?</span></h2>
+                    </div>
+                    <div>
+                        <p>Download Slip-Scan today and experience automated financial clarity. Available for iOS and Android, free to download.</p>
+                        <div class="actions"><div class="stores">
+                    <a class="store" href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4.1ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&amp;hl=en-ZA" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+                </div></div>
+                    </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#07111E] text-white border-t border-slate-800">
-        <div class="container mx-auto px-6 py-14">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-                <div class="md:col-span-2">
-                    <a href="/" class="text-2xl font-extrabold flex items-center text-white tracking-tight">
-                        <img src="../appcraft_studios.png" alt="AppCraft Studios Logo" class="h-8 w-8 mr-3 object-contain">
-                        <span>AppCraft Studios</span>
-                    </a>
-                    <p class="mt-4 text-slate-400 max-w-sm leading-relaxed text-sm">
-                        Building the future of digital products with intelligent AI, financial automation, and human-centric engineering.
-                    </p>
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Products</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./slip-scan.html" class="hover:text-blue-400 transition-colors">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-rose-400 transition-colors">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-orange-400 transition-colors">Rafiki <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">AfriBush <span class="text-xs text-amber-400">(Upcoming)</span></a></li>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-slate-300">Company & Legal</h3>
-                    <ul class="text-slate-400 space-y-2.5 text-sm">
-                        <li><a href="./services.html" class="hover:text-white transition-colors">Services</a></li>
-                        <li><a href="./contact.html" class="hover:text-white transition-colors">Contact Us</a></li>
-                        <li><a href="./privacy-policy.html" class="hover:text-white transition-colors">Privacy Policy</a></li>
-                        <li><a href="./terms-of-service.html" class="hover:text-white transition-colors">Terms of Service</a></li>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
+                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
+                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
+                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
+                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
                     </ul>
                 </div>
             </div>
-            <hr class="my-10 border-slate-800" />
-            <div class="flex flex-col md:flex-row justify-between items-center text-slate-500 text-xs gap-4">
-                <div>&copy; 2026 AppCraft Studios (Pty) Ltd. All Rights Reserved.</div>
-                <div class="flex space-x-6">
-                    <a href="./privacy-policy.html" class="hover:text-slate-400">Privacy</a>
-                    <a href="./terms-of-service.html" class="hover:text-slate-400">Terms</a>
-                    <a href="./contact.html" class="hover:text-slate-400">Support</a>
-                </div>
+            <div class="foot-word" aria-hidden="true">AppCraft</div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
             </div>
         </div>
     </footer>
 
-    <div id="coming-soon-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 transition-opacity duration-300 opacity-0 pointer-events-none">
-        <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-sm mx-auto text-center transform scale-95 transition-all duration-300">
-            <h2 class="text-2xl font-bold text-brand-blue mb-4">Coming Soon!</h2>
-            <p class="text-gray-600 mb-6">This feature is under construction. We're working hard to bring it to you!</p>
-            <button id="close-modal-btn" class="btn-primary font-semibold px-6 py-2 rounded-lg">
-                Got it!
-            </button>
-        </div>
-    </div>
-
+    <script src="../assets/site.js"></script>
     <script>
-        // Header scroll effect
-        const header = document.getElementById('main-header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) { header.classList.add('scrolled'); } 
-            else { header.classList.remove('scrolled'); }
+        // Builds a pre-filled support email from the form.
+        document.getElementById('support-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const v = id => document.getElementById(id).value;
+            const body = ['Name: ' + v('name'), 'Email: ' + v('email'), 'Device: ' + v('device'), '\n-----------------\n\n' + v('body')].join('\n');
+            window.location.href = `mailto:support@appcraftstudios.com?subject=${encodeURIComponent(v('topic'))}&body=${encodeURIComponent(body)}`;
         });
-        
-        // Mobile menu toggle
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        menuToggle.addEventListener('click', () => {
-            if (mobileMenu.classList.contains('opacity-0')) {
-                mobileMenu.classList.remove('opacity-0', '-translate-y-2', 'pointer-events-none');
-                mobileMenu.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
-            } else {
-                mobileMenu.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
-                mobileMenu.classList.add('opacity-0', '-translate-y-2', 'pointer-events-none');
-            }
-        });
-        
-        // Scroll animations
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) { entry.target.classList.add('is-visible'); }
-            });
-        }, { threshold: 0.1 });
-        
-        const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
-        elementsToAnimate.forEach(el => observer.observe(el));
-        
-        // Smooth scroll for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                // Check if it's a modal trigger, if so, don't smooth scroll
-                if (this.classList.contains('open-coming-soon-modal')) {
-                    e.preventDefault();
-                    return;
-                }
-                
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // --- Modal Logic ---
-        const modal = document.getElementById('coming-soon-modal');
-        const openModalBtns = document.querySelectorAll('.open-coming-soon-modal');
-        const closeModalBtn = document.getElementById('close-modal-btn');
-        
-        if (modal && openModalBtns.length > 0 && closeModalBtn) {
-            // Function to open the modal
-            const openModal = (e) => {
-                e.preventDefault(); // Stop the <a> tag from navigating
-                modal.classList.add('show');
-            };
-
-            // Function to close the modal
-            const closeModal = () => {
-                modal.classList.remove('show');
-            };
-
-            // Event Listeners for all open buttons
-            openModalBtns.forEach(btn => {
-                btn.addEventListener('click', openModal);
-            });
-            
-            closeModalBtn.addEventListener('click', closeModal);
-
-            // Close modal when clicking on the background overlay
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) {
-                    closeModal();
-                }
-            });
-        }
-        
-        // --- Mailto Form Handler ---
-        const supportForm = document.getElementById('support-form');
-        if (supportForm) {
-            supportForm.addEventListener('submit', function (e) {
-                e.preventDefault();
-                
-                const name = document.getElementById('name').value;
-                const email = document.getElementById('email').value;
-                const topic = document.getElementById('topic').value;
-                const device = document.getElementById('device').value;
-                const issue = document.getElementById('body').value;
-
-                // Build the body string with newlines
-                const bodyParts = [
-                    "Name: " + name,
-                    "Email: " + email,
-                    "Device: " + device,
-                    "\n-----------------\n\n" + issue
-                ];
-
-                const subject = encodeURIComponent(topic);
-                // encodeURIComponent correctly handles spaces as %20 and newlines as %0A
-                const body = encodeURIComponent(bodyParts.join('\n'));
-
-                // *** THIS IS THE FIXED LINE ***
-                window.location.href = `mailto:support@appcraftstudios.com?subject=${subject}&body=${body}`;
-                
-                // Optional: Clear the form after submission
-                // supportForm.reset();
-            });
-        }
-
-        // Auto-expanding support form message body
-        const supportBodyInput = document.getElementById('body');
-        if (supportBodyInput) {
-            const adjustSupportHeight = () => {
-                const isDesktop = window.innerWidth >= 768;
-                supportBodyInput.style.height = 'auto';
-                const scrollHeight = supportBodyInput.scrollHeight;
-                const minHeight = 140;
-
-                if (isDesktop) {
-                    supportBodyInput.style.height = Math.max(minHeight, scrollHeight) + 'px';
-                    supportBodyInput.style.overflowY = 'hidden';
-                } else {
-                    const maxMobileHeight = 280;
-                    if (scrollHeight > maxMobileHeight) {
-                        supportBodyInput.style.height = maxMobileHeight + 'px';
-                        supportBodyInput.style.overflowY = 'auto';
-                    } else {
-                        supportBodyInput.style.height = Math.max(minHeight, scrollHeight) + 'px';
-                        supportBodyInput.style.overflowY = 'hidden';
-                    }
-                }
-            };
-
-            supportBodyInput.addEventListener('input', adjustSupportHeight);
-            window.addEventListener('resize', adjustSupportHeight);
-            adjustSupportHeight();
-        }
     </script>
 </body>
 </html>
