@@ -204,13 +204,15 @@ a.card:hover, .card.lift:hover { transform: translateY(-6px); box-shadow: 0 30px
 
 /* ---------- Forms ---------- */
 .form-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 44px; box-shadow: 0 40px 80px -50px rgba(8,12,36,0.35); }
-.field { display: grid; gap: 8px; }
+.field { display: grid; gap: 8px; align-content: start; }
 .field + .field, .row-2 + .field, .field + .row-2 { margin-top: 20px; }
-.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.field label { font-size: 14px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 10px; }
+.row-2 > .field { margin-top: 0; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.field label { font-size: 14px; font-weight: 600; line-height: 20px; min-height: 20px; color: var(--ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 0; }
 .field label small { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: #8A96AB; }
 .field input, .field select, .field textarea { width: 100%; font: 400 15.5px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid transparent; border-radius: 14px; padding: 14px 16px; outline: none; transition: border-color 0.2s, background 0.2s, box-shadow 0.2s; }
-.field textarea { resize: vertical; min-height: 140px; line-height: 1.6; }
+.field input, .field select { box-sizing: border-box; height: 54px; line-height: 24px; margin: 0; }
+.field textarea { box-sizing: border-box; display: block; margin: 0; resize: vertical; min-height: 140px; line-height: 1.6; overflow-x: hidden; overflow-wrap: anywhere; scrollbar-width: thin; }
 .field select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2355627A' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 42px; }
 .field input:focus, .field select:focus, .field textarea:focus { background: var(--card); border-color: var(--blue); box-shadow: 0 0 0 4px rgba(24,96,216,0.12); }
 .field .hint { font-size: 13px; color: #8A96AB; }

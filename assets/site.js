@@ -55,6 +55,7 @@
             const max = window.innerWidth < 768 ? 280 : Infinity;
             const h = Math.max(140, t.scrollHeight + 2);
             t.style.height = Math.min(h, max) + 'px';
+            t.style.overflowX = 'hidden';
             t.style.overflowY = h > max ? 'auto' : 'hidden';
         };
         t.addEventListener('input', fit);
