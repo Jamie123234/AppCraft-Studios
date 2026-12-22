@@ -10,73 +10,60 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html" aria-current="page">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <span class="eyebrow">Account privacy</span>
-                <h1>Delete your <span class="soft">Slip-Scan account.</span></h1>
-                <p class="lead">You have complete ownership over your data. You can delete your account and all associated scanned receipts and financial records using one of the methods below.</p>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block">
-            <div class="wrap grid-2">
-                <article class="card reveal">
-                    <span class="num">01</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
-                    <h3>Delete from within the app <span class="status status-live" style="vertical-align:middle;margin-left:6px">Instant</span></h3>
-                    <p>The fastest and most direct way to delete your account is within the Slip-Scan mobile app:</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span>Open the <b>Slip-Scan</b> app on your device.</span></li>
-                        <li><span class="n">02</span><span>Go to <b>Settings</b> or <b>Account Profile</b>.</span></li>
-                        <li><span class="n">03</span><span>Tap the <b>"Delete Account"</b> button.</span></li>
-                        <li><span class="n">04</span><span>Confirm the prompt to permanently purge all data.</span></li>
-                    </ul>
-                    <p style="margin-top:22px;background:#FFF7E6;color:#7A4A0B;border-radius:14px;padding:14px 16px;font-size:14.5px"><b>Note:</b> Deletion is permanent and immediately removes all scans, business categories, team linkages, and cached records.</p>
-                </article>
-                <article class="card reveal">
-                    <span class="num">02</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg></span>
-                    <h3>Request deletion via support</h3>
-                    <p>If you cannot access the app, you can submit an official request. Please provide the email address associated with your Slip-Scan account:</p>
-                    <form id="deletion-form" style="margin-top:26px">
-                        <div class="field">
-                            <label for="email">Your Slip-Scan account email</label>
-                            <input type="email" name="email" id="email" placeholder="you@company.com" autocomplete="email" required>
-                        </div>
-                        <div class="form-actions">
-                            <button type="submit" class="btn btn-blue">Send account deletion request
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </button>
-                        </div>
-                    </form>
-                    <p style="margin-top:22px">Our compliance support team will verify your identity and process the deletion within 48 hours.</p>
-                </article>
+    <main id="main">
+        <section class="page-hero">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in">
+                <img class="top-icon" src="../assets/img/icon-slip-scan.webp" alt="" width="64" height="64">
+                <h1>Delete your <span><span class="nb">Slip-Scan</span> account.</span></h1>
+                <p>You have complete ownership over your data. You can delete your account and all associated scanned receipts and financial records using one of the methods below.</p>
             </div>
+        </section>
+        <section class="sec two">
+            <article>
+                <h2>Delete from within the app</h2>
+                <p>The fastest and most direct way to delete your account is within the Slip-Scan mobile app:</p>
+                <ol class="numbered"><li><span>Open the <b>Slip-Scan</b> app on your device.</span></li><li><span>Go to <b>Settings</b> or <b>Account Profile</b>.</span></li><li><span>Tap the <b>"Delete Account"</b> button.</span></li><li><span>Confirm the prompt to permanently purge all data.</span></li></ol>
+                <p class="notice"><b>Note:</b> Deletion is permanent and immediately removes all scans, business categories, team linkages, and cached records.</p>
+            </article>
+            <article>
+                <h2>Request deletion via support</h2>
+                <p>If you cannot access the app, you can submit an official request. Please provide the email address associated with your Slip-Scan account:</p>
+                <form id="deletion-form" class="form-card">
+                    <div class="field">
+                        <label for="email">Your Slip-Scan account email</label>
+                        <input type="email" name="email" id="email" placeholder="you@company.com" autocomplete="email" required>
+                    </div>
+                    <button type="submit" class="pill pill-blue">Send account deletion request</button>
+                </form>
+                <p>Our compliance support team will verify your identity and process the deletion within 48 hours.</p>
+            </article>
         </section>
     </main>
 

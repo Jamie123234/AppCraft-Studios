@@ -10,49 +10,49 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html" aria-current="page">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <img class="hero-icon" src="../Slip-Scan-Icon.png" alt="" width="64" height="64">
-                <span class="eyebrow">Slip-Scan mobile application</span>
-                <h1>Privacy <span class="soft">Policy</span></h1>
+    <main id="main">
+        <section class="page-hero">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in">
+                <img class="top-icon" src="../assets/img/icon-slip-scan.webp" alt="" width="64" height="64">
+                <h1>Slip-Scan <span>Privacy Policy</span></h1>
                 <div class="hero-meta"><span>Effective date: November 5, 2025</span><span>Last updated: November 5, 2025</span></div>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block">
-            <div class="wrap doc-layout">
-                <aside class="toc">
+            </div>
+        </section>
+        <section class="sec doc-with-toc">
+            <aside class="toc">
                     <nav aria-label="On this page">
                         <h3>On this page</h3>
                         <ul><li><a href="#introduction">Introduction</a></li><li><a href="#information">Information We Collect</a></li><li><a href="#permissions">App Permissions</a></li><li><a href="#usage">How We Use Data</a></li><li><a href="#sharing">Data Sharing</a></li><li><a href="#security">Data Security</a></li><li><a href="#retention">Data Retention</a></li><li><a href="#rights">Your Rights</a></li><li><a href="#children">Children's Privacy</a></li><li><a href="#international">International Users</a></li><li><a href="#changes">Policy Changes</a></li><li><a href="#contact">Contact Us</a></li></ul>
                     </nav>
                 </aside>
-                <div class="doc">
+            <article class="doc">
                     <section id="introduction">
                     <h2>1. Introduction</h2>
                     <p>
@@ -268,8 +268,7 @@
                     </p>
                     </section>
                     <div class="doc-foot"><span>Thank you for trusting Slip-Scan with your expense management needs.</span><a href="./contact.html" class="btn btn-outline">Contact us with questions</a></div>
-                </div>
-            </div>
+                </article>
         </section>
     </main>
 

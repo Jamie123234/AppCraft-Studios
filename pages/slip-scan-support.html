@@ -10,124 +10,111 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html" aria-current="page">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <span class="eyebrow">Slip-Scan support centre</span>
-                <h1>How can we <span class="soft">help you?</span></h1>
-                <p class="lead">Find answers to common questions or reach out to our dedicated support team. We're here to ensure your Slip-Scan experience is seamless.</p>
-                <div class="quick">
-                    <a href="#faqs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.4-2.5 4M12 17.5h.01"/></svg><span><b>FAQs</b><small>Browse common questions</small></span></a>
-                    <a href="#contact-form"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5V6a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 6v2.5a3.5 3.5 0 0 0 0 7V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-2.5a3.5 3.5 0 0 0 0-7Z"/><path d="M14 4.5v15" stroke-dasharray="2 2.5"/></svg><span><b>Submit ticket</b><small>Get personalized support</small></span></a>
-                    <a href="mailto:support@appcraftstudios.com"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><span><b>Email us</b><small>Direct email support</small></span></a>
-                </div>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block" id="faqs">
-            <div class="narrow">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow">FAQs</span>
-                        <h2>Frequently asked <span class="soft">questions.</span></h2>
-                    </div>
-                    <p class="side">Quick answers to questions you may have.</p>
-                </div>
-                <div class="faq">
-                    <details class="reveal" open>
-                        <summary><span class="n">01</span><span>How do I connect Slip-Scan to Xero or Sage?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+    <main id="main">
+        <section class="page-hero">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in">
+                <img class="top-icon" src="../assets/img/icon-slip-scan.webp" alt="" width="64" height="64">
+                <h1>How can we <span>help you?</span></h1>
+                <p>Find answers to common questions about Slip-Scan, or send our support team a message.</p>
+                <nav class="jumps" aria-label="On this page"><a href="#faqs">Common questions</a><a href="#request">Send a request</a><a href="mailto:support@appcraftstudios.com">Email us</a></nav>
+            </div>
+        </section>
+        <section class="sec" id="faqs">
+            <h2>Common questions</h2>
+            <div class="qa">
+                <details name="faq" open>
+                    <summary><span>How do I connect Slip-Scan to Xero or Sage?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p>Connecting your accounting software is quick and secure. Follow these steps:</p>
                             <ol><li>Navigate to the <strong>Settings</strong> menu in the app</li><li>Select <strong>Integrations</strong></li><li>Choose either Xero or Sage</li><li>Log in with your accounting software credentials</li><li>Authorize Slip-Scan to access your account</li></ol>
                             <p>Once connected, you can push approved expenses directly to your ledger with a single tap!</p>
-                        </div>
-                    </details>
-                    <details class="reveal">
-                        <summary><span class="n">02</span><span>How do I generate reports?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+                    </div>
+                </details>
+                <details name="faq">
+                    <summary><span>How do I generate reports?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p>Slip-Scan offers powerful reporting capabilities:</p>
                             <p class="sub">Available report types</p>
                             <ul><li><strong>PDF Summaries</strong> - Professional expense reports</li><li><strong>CSV Exports</strong> - Detailed data for Excel analysis</li><li><strong>P&amp;L Statements</strong> - Based on categorized scans</li><li><strong>Custom Reports</strong> - Filter by date, category, or team member</li></ul>
                             <p>Simply navigate to the <strong>Reporting</strong> tab, select your date range (last 30 days, custom range, etc.), and choose your format.</p>
-                        </div>
-                    </details>
-                    <details class="reveal">
-                        <summary><span class="n">03</span><span>What can the AI chat integration do?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+                    </div>
+                </details>
+                <details name="faq">
+                    <summary><span>What can the AI chat integration do?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p>Our AI Chat assistant is your personal finance helper, understanding natural language queries:</p>
                             <p class="sub">Example questions</p>
-                            <ul><li>"How much did I spend on fuel last month?"</li><li>"Show me all Woolworths transactions"</li><li>"What's my biggest expense category?"</li></ul>
+                            <ul><li>"How much did I spend on fuel last month?"</li><li>"Show me all Amazon transactions"</li><li>"What's my biggest expense category?"</li></ul>
                             <p class="sub">AI capabilities</p>
                             <ul><li>Find specific transactions</li><li>Analyze spending patterns</li><li>Auto-categorize expenses</li></ul>
-                        </div>
-                    </details>
-                    <details class="reveal">
-                        <summary><span class="n">04</span><span>Is my financial data safe?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+                    </div>
+                </details>
+                <details name="faq">
+                    <summary><span>Is my financial data safe?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p><strong>Absolutely.</strong> Your data security is our top priority. Here's how we protect you:</p>
-                            <div class="sec"><div><b>End-to-End Encryption</b>All scanned images and data are encrypted both in transit and at rest</div><div><b>Row Level Security (RLS)</b>Only you can access your financial information - even our team can't see it</div><div><b>Secure Cloud Storage</b>Stored in enterprise-grade Supabase infrastructure with automatic backups</div></div>
-                        </div>
-                    </details>
-                    <details class="reveal">
-                        <summary><span class="n">05</span><span>Can I share my scans?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+                            <div class="safe"><div><b>End-to-End Encryption</b>All scanned images and data are encrypted both in transit and at rest</div><div><b>Row Level Security (RLS)</b>Only you can access your financial information - even our team can't see it</div><div><b>Secure Cloud Storage</b>Stored in enterprise-grade Supabase infrastructure with automatic backups</div></div>
+                    </div>
+                </details>
+                <details name="faq">
+                    <summary><span>Can I share my scans?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p>Yes! Sharing receipts is easy and flexible:</p>
-                            <ol><li>Open the expense details screen</li><li>Tap the <strong>Share</strong> icon</li><li>Choose your format: <span class="pill">PDF</span> or <span class="pill">JPEG</span></li><li>Select your sharing method (Email, WhatsApp, etc.)</li></ol>
+                            <ol><li>Open the expense details screen</li><li>Tap the <strong>Share</strong> icon</li><li>Choose your format: <span class="fmt">PDF</span> or <span class="fmt">JPEG</span></li><li>Select your sharing method (Email, WhatsApp, etc.)</li></ol>
                             <p><strong>Perfect for:</strong> Expense reimbursements, sharing with your accountant, or keeping records for your team.</p>
-                        </div>
-                    </details>
-                    <details class="reveal">
-                        <summary><span class="n">06</span><span>How does Team Management work?</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-                        <div class="answer">
+                    </div>
+                </details>
+                <details name="faq">
+                    <summary><span>How does Team Management work?</span><i aria-hidden="true"></i></summary>
+                    <div class="qa-a">
                             <p>Team Management provides a seamless approval workflow for businesses:</p>
                             <p class="sub">For admins</p>
                             <ul><li>Invite team members from the <strong>Team</strong> tab</li><li>Review submissions in your <strong>Approval</strong> queue</li><li>Approve or reject expenses with notes</li><li>Sync approved expenses to accounting software</li></ul>
                             <p class="sub">For team members</p>
                             <ul><li>Scan and submit expenses instantly</li><li>Track submission status in real-time</li><li>Receive instant approval notifications</li></ul>
-                        </div>
-                    </details>
-                </div>
+                    </div>
+                </details>
             </div>
         </section>
-        <section class="block" id="contact-form">
-            <div class="wrap contact-grid">
-                <aside class="info-card reveal">
-                    <canvas data-particles="soft" aria-hidden="true"></canvas>
-                    <span class="eyebrow">Still need help?</span>
-                    <h2>Send us a support request.</h2>
-                    <p>Our team will get back to you within 24 hours.</p>
-                    <ul class="info-list">
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><div><b>Email</b><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></div></li>
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><div><b>App version</b><span>Find it in Settings → About</span></div></li>
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg><div><b>Tip</b><span>Include screenshots or error messages if applicable</span></div></li>
-                    </ul>
-                </aside>
-                <div class="form-card reveal">
-                    <form id="support-form">
+        <section class="sec sec-pale request" id="request">
+            <div>
+                <h2>Still need help?</h2>
+                <p>Our team will get back to you within 24 hours on business days. Screenshots and error messages help us find the problem faster.</p>
+                <dl class="ways">
+                    <div><dt>Email</dt><dd><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></dd></div>
+                    <div><dt>App version</dt><dd>Settings → About</dd></div>
+                    <div><dt>Your data</dt><dd><a href="./slip-scan-privacy.html">Slip-Scan privacy policy</a></dd></div>
+                </dl>
+            </div>
+            <div class="form-card">
+                <form id="support-form">
                         <div class="row-2">
                             <div class="field">
                                 <label for="name">Full name *</label>
@@ -160,51 +147,23 @@
                             </div>
                         </div>
                         <div class="field">
-                            <label for="body">Describe your issue * <small>Expands automatically</small></label>
+                            <label for="body">Describe your issue *</label>
                             <textarea name="body" id="body" rows="6" placeholder="Please provide as much detail as possible so we can help you effectively..." data-autosize required></textarea>
                         </div>
                         <div class="form-actions">
                             <small>We typically respond within 24 hours on business days.</small>
-                            <button type="submit" class="btn btn-blue">Send support request
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </button>
+                            <button type="submit" class="pill pill-blue">Send support request</button>
                         </div>
                     </form>
-                </div>
             </div>
         </section>
-        <section class="block">
-            <div class="wrap">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow">Additional resources</span>
-                        <h2>Everything you need <span class="soft">to get the most out of Slip-Scan.</span></h2>
-                    </div>
-                </div>
-                <div class="grid-3">
-                    <div class="card reveal"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A2 2 0 0 1 6 2.5h14v16H6a2 2 0 0 0-2 2v-16Z"/><path d="M4 20.5a2 2 0 0 0 2 2h14v-4"/></svg></span><h3>User guide</h3><p>Comprehensive documentation on every feature.</p><span class="link" style="color:var(--muted)"><span class="status status-soon">Coming soon</span></span></div>
-                    <a class="card reveal" href="./slip-scan-privacy.html"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="11" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></span><h3>Privacy policy</h3><p>Learn how we protect your financial data.</p><span class="link">View policy &rarr;</span></a>
-                    <div class="card reveal"><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></span><h3>Community forum</h3><p>Connect with other Slip-Scan users.</p><span class="link" style="color:var(--muted)"><span class="status status-soon">Coming soon</span></span></div>
-                </div>
-            </div>
-        </section>
-        <section class="block">
-            <div class="wrap">
-                <div class="cta reveal">
-                    <canvas data-particles="soft" aria-hidden="true"></canvas>
-                    <div>
-                        <span class="eyebrow">Get the app</span>
-                        <h2>Ready to transform <span class="soft">your finances?</span></h2>
-                    </div>
-                    <div>
-                        <p>Download Slip-Scan today and experience automated financial clarity. Available for iOS and Android, free to download.</p>
-                        <div class="actions"><div class="stores">
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Don’t have the app yet?</h2>
+            <div><p>Slip-Scan is free to download on iOS and Android.</p><div class="row-links"><div class="stores">
                     <a class="store" href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4.1ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-                    <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&amp;hl=en-ZA" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
-                </div></div>
-                    </div>
-                </div>
-            </div>
+                    <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+                </div></div></div>
         </section>
     </main>
 
