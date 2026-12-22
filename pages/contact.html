@@ -12,8 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
@@ -40,7 +42,7 @@
                 <p class="lead">Have questions about Slip-Scan, FinYang AI, Upbook, CraveMatch, Rafiki, AfriBush, or a project you'd like built? We'd love to connect.</p>
         </div>
     </section>
-    <main class="sheet">
+    <main class="sheet" id="main">
         <section class="block">
             <div class="wrap contact-grid">
                 <aside class="info-card reveal">
@@ -55,7 +57,7 @@
                     </ul>
                 </aside>
                 <div class="form-card reveal">
-                    <form action="mailto:support@appcraftstudios.com" method="get" enctype="text/plain">
+                    <form id="contact-form" action="mailto:support@appcraftstudios.com" method="get" enctype="text/plain">
                         <div class="row-2">
                             <div class="field">
                                 <label for="name">Full name</label>
@@ -77,12 +79,12 @@
                                 <option value="Rafiki SMS AI">Rafiki · Offline SMS AI Partnerships</option>
                                 <option value="AfriBush Early Access">AfriBush · Safari OS &amp; Hardware Mesh</option>
                                 <optgroup label="New project">
-                                    <option value="Custom Engineering Partnership">Custom Software</option>
-                                    <option value="Mobile App Project">Mobile App (iOS / Android)</option>
-                                    <option value="CRM Project">CRM System</option>
-                                    <option value="Integration Project">Integrations</option>
-                                    <option value="Accounting System Project">Accounting System</option>
-                                    <option value="Website Build">Website Build</option>
+                                    <option value="Custom Engineering Partnership" data-service="custom-software">Custom Software</option>
+                                    <option value="Mobile App Project" data-service="apps">Mobile App (iOS / Android)</option>
+                                    <option value="CRM Project" data-service="crm">CRM System</option>
+                                    <option value="Integration Project" data-service="integrations">Integrations</option>
+                                    <option value="Accounting System Project" data-service="accounting">Accounting System</option>
+                                    <option value="Website Build" data-service="websites">Website Build</option>
                                 </optgroup>
                             </select>
                         </div>

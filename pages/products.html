@@ -12,8 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
@@ -38,10 +40,10 @@
                 <span class="eyebrow">Software portfolio</span>
                 <h1>Our digital <span class="soft">products.</span></h1>
                 <p class="lead">Explore our suite of platforms engineered to automate complex workflows and elevate everyday user experiences.</p>
-                <div class="chips"><span>4 live products</span><span>2 launching soon</span><span>Built and supported in-house</span></div>
+                <nav class="jump" aria-label="Jump to a product"><a href="#slip-scan"><img src="../Slip-Scan-Icon.png" alt="" width="30" height="30">Slip-Scan</a><a href="#finyang"><img src="../finyang-logo.svg" alt="" width="30" height="30">FinYang AI</a><a href="#upbook"><img src="../upbook-icon.svg" alt="" width="30" height="30">Upbook</a><a href="#crave-match"><img src="../crave-match.png" alt="" width="30" height="30">CraveMatch</a><a href="#rafiki"><img src="../rafiki-icon.svg" alt="" width="30" height="30">Rafiki<small>Soon</small></a><a href="#afribush"><img src="../afribush-icon.png" alt="" width="30" height="30">AfriBush<small>2026</small></a></nav>
         </div>
     </section>
-    <main class="sheet">
+    <main class="sheet" id="main">
         <section class="block">
             <div class="wrap">
                 <article class="product p-slip reveal" id="slip-scan">
@@ -57,7 +59,7 @@
                             </a>
                         </div>
                     </div>
-                    <div class="product-media"><img src="../slip-scan-banner.png" alt="Slip-Scan app interface" width="1200" height="600" loading="lazy" decoding="async"></div>
+                    <div class="product-media product-tall" style="--poster:url(../videos/slip-scan-side-poster.jpg)"><video src="../videos/slip-scan-side.mp4" muted loop playsinline preload="none" poster="../videos/slip-scan-side-poster.jpg" aria-label="Slip-Scan promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
                 <article class="product p-fin reveal" id="finyang">
                     <div class="product-copy">
@@ -72,7 +74,7 @@
                             </a>
                         </div>
                     </div>
-                    <div class="product-media"><img src="../finyang-banner.png" alt="FinYang AI banner" width="1200" height="600" loading="lazy" decoding="async"></div>
+                    <div class="product-media product-tall" style="--poster:url(../videos/finyang-side-poster.jpg)"><video src="../videos/finyang-side.mp4" muted loop playsinline preload="none" poster="../videos/finyang-side-poster.jpg" aria-label="FinYang AI promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
                 <article class="product p-up reveal" id="upbook">
                     <div class="product-copy">
@@ -88,7 +90,7 @@
                             </a>
                         </div>
                     </div>
-                    <a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-media"><img src="../upbook-banner.png" alt="Upbook: Your accounting system, without the accounting" width="1200" height="600" loading="lazy" decoding="async"></a>
+                    <div class="product-media product-tall" style="--poster:url(../videos/upbook-side-poster.jpg)"><video src="../videos/upbook-side.mp4" muted loop playsinline preload="none" poster="../videos/upbook-side-poster.jpg" aria-label="Upbook promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
                 <article class="product p-crave reveal" id="crave-match">
                     <div class="product-copy">
@@ -104,7 +106,7 @@
                             </a>
                         </div>
                     </div>
-                    <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="product-media"><img src="../cravematch-banner.png" alt="CraveMatch: swipe dinner, eat well, move well" width="1200" height="600" loading="lazy" decoding="async"></a>
+                    <div class="product-media product-tall phones"><img class="ph-back-l" src="../assets/img/cravematch-swipe.webp" alt="CraveMatch recipe swiping" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-back-r" src="../assets/img/cravematch-fridge.webp" alt="CraveMatch smart fridge" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-front" src="../assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" width="620" height="1348" loading="lazy" decoding="async"></div>
                 </article>
                 <article class="product p-raf reveal" id="rafiki">
                     <div class="product-copy">
@@ -120,7 +122,7 @@
                             </a>
                         </div>
                     </div>
-                    <a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="product-media"><img src="../rafiki-banner.png" alt="Rafiki: AI across Africa. No internet required." width="1200" height="600" loading="lazy" decoding="async"></a>
+                    <div class="product-media product-tall sms"><div class="sms-thread" role="img" aria-label="Example text conversation with Rafiki"><div class="sms-head"><img src="../rafiki-icon.svg" alt=""><div><b>Rafiki</b><small>Plain SMS</small></div><em>0 KB data</em></div><p class="me" style="--i:0">Paid 800 for 20kg maize. Fair retail price?</p><p class="bot" style="--i:1">40 per kg. With a mark-up, perhaps 50 to 55.</p><p class="me" style="--i:2">Cabbage leaves are yellow. What should I do?</p><p class="bot" style="--i:3">Too much water, or a nutrient issue. Has it rained a lot?</p><p class="me" style="--i:4">Give me an algebra question.</p><p class="bot" style="--i:5">Solve 2(x-3)=10. Text your answer, or NEXT.</p></div></div>
                 </article>
                 <article class="product p-afri reveal" id="afribush">
                     <div class="product-copy">
@@ -136,7 +138,7 @@
                             </a>
                         </div>
                     </div>
-                    <a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="product-media"><img src="../afribush-banner.png" alt="AfriBush showcase banner" width="1200" height="600" loading="lazy" decoding="async"></a>
+                    <div class="product-media product-tall" style="--poster:url(../videos/afribush-side-poster.jpg)"><video src="../videos/afribush-side.mp4" muted loop playsinline preload="none" poster="../videos/afribush-side-poster.jpg" aria-label="AfriBush promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
             </div>
         </section>

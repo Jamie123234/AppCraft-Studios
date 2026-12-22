@@ -4,13 +4,14 @@
 
     // Header: slides away while scrolling down, comes back on scroll up, turns light over light sections.
     const header = document.querySelector('header.site');
+    let onScroll = () => {};
     if (header) {
         // Which areas are dark depends on the theme: by day the hero is light, by night everything is.
         const zonesFor = () => document.documentElement.dataset.theme === 'light' ? [...document.querySelectorAll('.on-dark:not(.page-hero), footer.site')] : null;
         let darkZones = zonesFor();
         const menu = document.getElementById('mobile-menu');
         let lastY = window.scrollY, ticking = false;
-        const onScroll = () => {
+        onScroll = () => {
             ticking = false;
             const y = window.scrollY, mid = header.offsetHeight / 2;
             const menuOpen = !!(menu && menu.classList.contains('open'));
@@ -31,12 +32,17 @@
     const toggle = document.getElementById('menu-toggle');
     const menu = document.getElementById('mobile-menu');
     if (toggle && menu) {
-        toggle.addEventListener('click', () => {
-            const open = menu.classList.toggle('open');
+        const setMenu = open => {
+            menu.classList.toggle('open', open);
             if (open) header.classList.remove('light', 'tucked');
             toggle.setAttribute('aria-expanded', open);
-        });
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            if (!open) onScroll();
+        };
+        toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('click', e => { if (menu.classList.contains('open') && !header.contains(e.target)) setMenu(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
     }
 
     // Reveal on scroll
@@ -62,6 +68,63 @@
         window.addEventListener('resize', fit);
         fit();
     });
+
+    // Keep the media column close to the videos' 3:4 shape, so their text is never cropped
+    const rows = [...document.querySelectorAll('.product:has(.product-tall)')];
+    const stackedRows = window.matchMedia('(max-width: 1180px)');
+    const fitRows = () => rows.forEach(row => {
+        if (stackedRows.matches) { row.style.gridTemplateColumns = ''; return; }
+        const copy = row.querySelector('.product-copy'), total = row.clientWidth;
+        const mediaFirst = getComputedStyle(row.querySelector('.product-tall')).order === '-1';
+        let w = total * 0.45;
+        for (let i = 0; i < 6; i++) {
+            row.style.gridTemplateColumns = mediaFirst ? `${Math.round(w)}px minmax(0, 1fr)` : `minmax(0, 1fr) ${Math.round(w)}px`;
+            const target = Math.min(total * 0.54, Math.max(total * 0.38, copy.offsetHeight * 0.75));
+            if (Math.abs(target - w) < 1) break;
+            w = target;
+        }
+    });
+    if (rows.length) {
+        fitRows();
+        window.addEventListener('resize', fitRows);
+        if (document.fonts) document.fonts.ready.then(fitRows);
+    }
+
+    // Product videos: load and play only while on screen, and stay paused if the visitor paused them
+    document.querySelectorAll('.product-tall video').forEach(v => {
+        const btn = v.parentElement.querySelector('.media-ctrl'), bar = v.parentElement.querySelector('.media-progress i');
+        let userPaused = false;
+        const sync = () => {
+            btn.classList.toggle('paused', v.paused);
+            btn.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
+            btn.querySelector('span').textContent = v.paused ? 'Play' : 'Pause';
+        };
+        v.addEventListener('play', sync);
+        v.addEventListener('pause', sync);
+        v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+        btn.addEventListener('click', () => { userPaused = !v.paused; if (v.paused) v.play().catch(() => {}); else v.pause(); });
+        sync();
+        new IntersectionObserver(([e]) => {
+            if (!e.isIntersecting) v.pause();
+            else if (!reduceMotion && !userPaused) v.play().catch(() => {});
+        }, { threshold: 0.35 }).observe(v);
+    });
+
+    // Contact form: preselect the service the visitor came from, and keep their name and
+    // email in the message (mail apps drop unknown mailto fields)
+    const contactForm = document.getElementById('contact-form');
+    if (contactForm) {
+        const subject = contactForm.elements.subject;
+        const wanted = new URLSearchParams(location.search).get('service');
+        const match = wanted && [...subject.options].find(op => op.dataset.service === wanted);
+        if (match) subject.value = match.value;
+        contactForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const f = contactForm.elements;
+            const body = `${f.body.value}\n\n${f.name.value}\n${f.email.value}`;
+            location.href = `mailto:support@appcraftstudios.com?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body)}`;
+        });
+    }
 
     // Table of contents: highlight the section in view
     const tocLinks = [...document.querySelectorAll('.toc a[href^="#"]')];

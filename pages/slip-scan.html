@@ -12,8 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
@@ -44,7 +46,7 @@
                     <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan&amp;hl=en-ZA" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div>
         </div>
     </section>
-    <main class="sheet">
+    <main class="sheet" id="main">
         <section class="block">
             <div class="wrap">
                 <article class="product p-slip reveal">
@@ -54,7 +56,7 @@
                         <h2>Every receipt, captured and filed.</h2>
                         <ul class="feats"><li><span class="n">01</span><span><b>Team management.</b> Multi-tier expense approval workflows.</span></li><li><span class="n">02</span><span><b>Accounting sync.</b> Export directly to Xero &amp; Sage.</span></li><li><span class="n">03</span><span><b>Line-item precision.</b> Subtotals, taxes, dates, and categories.</span></li><li><span class="n">04</span><span><b>P&amp;L &amp; analytics.</b> Instant spending dashboards and reports.</span></li></ul>
                     </div>
-                    <div class="product-media"><img src="../slip-scan-banner.png" alt="Slip-Scan app interface" width="1200" height="600" loading="lazy" decoding="async"></div>
+                    <div class="product-media product-tall" style="--poster:url(../videos/slip-scan-side-poster.jpg)"><video src="../videos/slip-scan-side.mp4" muted loop playsinline preload="none" poster="../videos/slip-scan-side-poster.jpg" aria-label="Slip-Scan promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
             </div>
         </section>
