@@ -10,157 +10,107 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html" aria-current="page">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <span class="eyebrow">Software portfolio</span>
-                <h1>Our digital <span class="soft">products.</span></h1>
-                <p class="lead">Explore our suite of platforms engineered to automate complex workflows and elevate everyday user experiences.</p>
-                <nav class="jump" aria-label="Jump to a product"><a href="#slip-scan"><img src="../Slip-Scan-Icon.png" alt="" width="30" height="30">Slip-Scan</a><a href="#finyang"><img src="../finyang-logo.svg" alt="" width="30" height="30">FinYang AI</a><a href="#upbook"><img src="../upbook-icon.svg" alt="" width="30" height="30">Upbook</a><a href="#crave-match"><img src="../crave-match.png" alt="" width="30" height="30">CraveMatch</a><a href="#rafiki"><img src="../rafiki-icon.svg" alt="" width="30" height="30">Rafiki<small>Soon</small></a><a href="#afribush"><img src="../afribush-icon.png" alt="" width="30" height="30">AfriBush<small>2026</small></a></nav>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block">
-            <div class="wrap">
-                <article class="product p-slip reveal" id="slip-scan">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../Slip-Scan-Icon.png" alt="Slip-Scan logo" width="52" height="52"><span class="status status-live">Live</span></div>
-                        <div class="product-cat">Financial automation</div>
-                        <h2>Slip-Scan</h2>
-                        <p class="lead">Say goodbye to manual expense tracking and lost receipts. Slip-Scan is the enterprise-ready financial capture platform engineered with high-accuracy OCR and AI for individual professionals and corporate teams.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Team management.</b> Role-based multi-tier approval workflows.</span></li><li><span class="n">02</span><span><b>Accounting sync.</b> Direct automated sync to Xero &amp; Sage.</span></li><li><span class="n">03</span><span><b>Line-item OCR.</b> Captures taxes, tips, and items with 100% precision.</span></li><li><span class="n">04</span><span><b>Automated P&amp;L.</b> Instant tax report generation and CSV exports.</span></li></ul>
-                        <div class="actions">
-                            <a href="./slip-scan.html" class="btn btn-acc">Explore Slip-Scan
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+    <main id="main">
+        <section class="page-hero">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in">
+                <h1>We build for ourselves <span>the way we build for you.</span></h1>
+                <p>Four of our own products are live and two are on the way. We design, run and support every one of them.</p>
+                <nav class="jumps" aria-label="Jump to a product"><a href="#slip-scan"><img src="../assets/img/icon-slip-scan.webp" alt="" width="30" height="30">Slip-Scan</a><a href="#finyang"><img src="../finyang-logo.svg" alt="" width="30" height="30">FinYang AI</a><a href="#upbook"><img src="../upbook-icon.svg" alt="" width="30" height="30">Upbook</a><a href="#crave-match"><img src="../assets/img/icon-cravematch.webp" alt="" width="30" height="30">CraveMatch</a><a href="#rafiki"><img src="../rafiki-icon.svg" alt="" width="30" height="30">Rafiki</a><a href="#afribush"><img src="../assets/img/icon-afribush.webp" alt="" width="30" height="30">AfriBush</a></nav>
+            </div>
+        </section>
+        <section class="sec rows">
+                <article class="row prod p-slip" id="slip-scan">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../assets/img/icon-slip-scan.webp" alt="" width="52" height="52"><span><b>Slip-Scan</b><br>Live on iOS, Android and web</span></div>
+                        <h2>Snap it. It’s in the books.</h2>
+                        <p>Slip-Scan reads receipts and invoices, gets them approved and sends them to your accounting software. For one person or a whole company.</p>
+                        <ul class="facts"><li><b>Approvals</b>Set who signs off what, over several levels.</li><li><b>Accounting sync</b>Sends straight to Xero and Sage.</li><li><b>Every line read</b>Captures items, taxes and tips, not just the total.</li><li><b>Reports</b>Instant tax reports and CSV exports.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="./slip-scan.html">Explore Slip-Scan</a></div>
                     </div>
                     <div class="product-media product-tall" style="--poster:url(../videos/slip-scan-side-poster.jpg)"><video src="../videos/slip-scan-side.mp4" muted loop playsinline preload="none" poster="../videos/slip-scan-side-poster.jpg" aria-label="Slip-Scan promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
-                <article class="product p-fin reveal" id="finyang">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../finyang-logo.svg" alt="FinYang AI logo" width="52" height="52"><span class="status status-live">Live</span></div>
-                        <div class="product-cat">Financial intelligence</div>
-                        <h2>FinYang AI</h2>
-                        <p class="lead">Bank statement intelligence for any bank in any country. Turn multi-month, multi-account PDF statements into verified ledgers, audited cash-flow metrics, and decision-ready AI credit committee memorandums in minutes.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Deterministic &amp; cloud OCR.</b> Layout parsing for digital statements with Document AI fallback.</span></li><li><span class="n">02</span><span><b>Printed-summary verification.</b> Reconciles opening, closing &amp; turnover totals to the cent.</span></li><li><span class="n">03</span><span><b>Pre-deal &amp; post-deal DSCR.</b> Audited debt-service coverage and 12-month amortizations.</span></li><li><span class="n">04</span><span><b>Dual-stream AI underwriter.</b> Debt scrubbing and conduct risk scoring via Gemini AI.</span></li></ul>
-                        <div class="actions">
-                            <a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit FinYang
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+                <article class="row prod p-fin" id="finyang">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../finyang-logo.svg" alt="" width="52" height="52"><span><b>FinYang AI</b><br>Live on the web</span></div>
+                        <h2>Bank statements to credit decisions, in minutes.</h2>
+                        <p>FinYang turns months of PDF statements, from any bank in any country, into checked ledgers, cash-flow figures and a credit memo ready for committee.</p>
+                        <ul class="facts"><li><b>Reads any statement</b>Digital or scanned, across several accounts.</li><li><b>Checked to the cent</b>Opening, closing and turnover totals are matched to the bank’s own.</li><li><b>Debt cover</b>Debt-service ratios before and after the deal, with a 12-month schedule.</li><li><b>Second opinion</b>A separate AI review looks for hidden debt and conduct risks.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="https://finyang.net/" target="_blank" rel="noopener noreferrer">Visit FinYang</a></div>
                     </div>
                     <div class="product-media product-tall" style="--poster:url(../videos/finyang-side-poster.jpg)"><video src="../videos/finyang-side.mp4" muted loop playsinline preload="none" poster="../videos/finyang-side-poster.jpg" aria-label="FinYang AI promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
-                <article class="product p-up reveal" id="upbook">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../upbook-icon.svg" alt="Upbook logo" width="52" height="52"><span class="status status-live">Live</span></div>
-                        <div class="product-cat">AI accounting layer</div>
-                        <h2>Upbook</h2>
-                        <p class="lead"><b>Your accounting system, without the accounting.</b></p>
-                        <p class="lead">Upbook is a plain-English AI layer on top of Xero, Sage, and Microsoft 365. Ask for what you need: it reconciles multi-currency payments, chases overdue invoices, tracks bills, and keeps your books tidy while checking with you before anything important.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Official connections.</b> Works inside Xero, Sage, Outlook, OneDrive, Excel, Word, and PowerPoint.</span></li><li><span class="n">02</span><span><b>Payment &amp; invoice automation.</b> Sorts multi-currency bank lines and chases late payers on schedule.</span></li><li><span class="n">03</span><span><b>You stay in charge.</b> Confidence thresholds, look-but-don't-touch mode, full audit log &amp; one-click undo.</span></li><li><span class="n">04</span><span><b>Slip-Scan, Slack &amp; MCP.</b> Native Slip-Scan receipt sync, Slack alerts, MCP server, plus web, iOS &amp; Android apps.</span></li></ul>
-                        <div class="actions">
-                            <a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit Upbook
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+                <article class="row prod p-up" id="upbook">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../upbook-icon.svg" alt="" width="52" height="52"><span><b>Upbook</b><br>Live on web, iOS and Android</span></div>
+                        <h2>The bookkeeper you just talk to.</h2>
+                        <p>Upbook is your AI bookkeeper and accountant. Ask in plain English and it matches payments, chases late invoices, tracks bills and keeps your books tidy, checking with you before anything important.</p>
+                        <ul class="facts"><li><b>Works with your tools</b>Xero, Sage, Outlook, OneDrive, Excel, Word and PowerPoint.</li><li><b>Payments and invoices</b>Sorts bank lines in any currency and chases late payers on schedule.</li><li><b>You stay in charge</b>View-only mode, a full audit log and one-click undo.</li><li><b>Connects further</b>Takes in Slip-Scan receipts, sends Slack alerts and has an MCP server.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Upbook</a></div>
                     </div>
                     <div class="product-media product-tall" style="--poster:url(../videos/upbook-side-poster.jpg)"><video src="../videos/upbook-side.mp4" muted loop playsinline preload="none" poster="../videos/upbook-side-poster.jpg" aria-label="Upbook promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
-                <article class="product p-crave reveal" id="crave-match">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../crave-match.png" alt="CraveMatch logo" width="52" height="52"><span class="status status-live">Live</span></div>
-                        <div class="product-cat">Vitality · Nutrition · Fitness</div>
-                        <h2>CraveMatch</h2>
-                        <p class="lead"><b>Swipe dinner. Eat well. Move well.</b></p>
-                        <p class="lead">A personal vitality system across iPhone and Android that links with your phone's health platform and wearables to unite daily vitality scoring, live AI meal scanning, guided workouts, smart fridge matching, and 1,200+ recipes.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Cross-phone health sync.</b> Apple Health &amp; Health Connect (Apple Watch, Samsung Health, Fitbit, Garmin, Oura) kept on-device.</span></li><li><span class="n">02</span><span><b>Vitality score &amp; live scanner.</b> Daily vitality score, weekly heat map &amp; live camera calorie/macro scanner.</span></li><li><span class="n">03</span><span><b>Guided workouts &amp; cycle-aware.</b> Animated sessions with rep counters &amp; timers, plus cycle-aware meals and training.</span></li><li><span class="n">04</span><span><b>Swipe dinner &amp; smart fridge.</b> Swipe 1,200+ recipes, scan barcodes or shelves &amp; build one-tap smart grocery lists.</span></li></ul>
-                        <div class="actions">
-                            <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit CraveMatch
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+                <article class="row prod p-crave" id="crave-match">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../assets/img/icon-cravematch.webp" alt="" width="52" height="52"><span><b>CraveMatch</b><br>Live on iOS and Android</span></div>
+                        <h2>Swipe dinner. Eat well. Move well.</h2>
+                        <p>CraveMatch links with your phone’s health data and wearables to bring a daily vitality score, meal scanning, guided workouts and over 1,200 recipes together.</p>
+                        <ul class="facts"><li><b>Health sync</b>Apple Health and Health Connect, kept on your device.</li><li><b>Score and scanner</b>A daily vitality score, and calories read from the camera.</li><li><b>Guided workouts</b>Animated sessions with rep counters, plus cycle-aware training.</li><li><b>Smart fridge</b>Scan your shelves, swipe recipes and build the grocery list.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="https://cravematch.app" target="_blank" rel="noopener noreferrer">Visit CraveMatch</a></div>
                     </div>
                     <div class="product-media product-tall phones"><img class="ph-back-l" src="../assets/img/cravematch-swipe.webp" alt="CraveMatch recipe swiping" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-back-r" src="../assets/img/cravematch-fridge.webp" alt="CraveMatch smart fridge" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-front" src="../assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" width="620" height="1348" loading="lazy" decoding="async"></div>
                 </article>
-                <article class="product p-raf reveal" id="rafiki">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../rafiki-icon.svg" alt="Rafiki logo" width="52" height="52"><span class="status status-soon">Coming soon</span></div>
-                        <div class="product-cat">Offline SMS AI · Africa</div>
-                        <h2>Rafiki</h2>
-                        <p class="lead"><b>AI across Africa. No internet required.</b></p>
-                        <p class="lead">Roughly 65% of people across Sub-Saharan Africa live within mobile cellular coverage yet remain offline. Rafiki lets anyone text a local phone number from any keypad phone or smartphone to get concise, context-aware AI help over plain SMS.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Works on any GSM phone.</b> Zero data bundles, Wi-Fi, app downloads, or account passwords required.</span></li><li><span class="n">02</span><span><b>Tool-calling AI harness.</b> Live FX rates, 3-day weather, safe math, reminders &amp; factual lookup.</span></li><li><span class="n">03</span><span><b>Single-bubble GSM-7 SMS.</b> Delivers concatenated multi-part replies cleanly on basic feature phones.</span></li><li><span class="n">04</span><span><b>29 African country presets.</b> Launching in South Africa (+27), Angola (+244) next, across major languages.</span></li></ul>
-                        <div class="actions">
-                            <a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit Rafiki
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+                <article class="row prod p-raf" id="rafiki">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../rafiki-icon.svg" alt="" width="52" height="52"><span><b>Rafiki</b><br>Coming soon</span></div>
+                        <h2>AI by text message. No internet required.</h2>
+                        <p>Around 65% of people across Sub-Saharan Africa have mobile signal but aren’t online. Rafiki lets anyone text a local number, from any phone, and get a short, useful answer back.</p>
+                        <ul class="facts"><li><b>Any phone</b>No data, Wi-Fi, app or password needed.</li><li><b>Useful answers</b>Exchange rates, weather, sums, reminders and facts.</li><li><b>Made for SMS</b>Longer replies arrive neatly on basic phones.</li><li><b>Built to spread</b>Ready for 29 African countries, in major languages.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Rafiki</a></div>
                     </div>
                     <div class="product-media product-tall sms"><div class="sms-thread" role="img" aria-label="Example text conversation with Rafiki"><div class="sms-head"><img src="../rafiki-icon.svg" alt=""><div><b>Rafiki</b><small>Plain SMS</small></div><em>0 KB data</em></div><p class="me" style="--i:0">Paid 800 for 20kg maize. Fair retail price?</p><p class="bot" style="--i:1">40 per kg. With a mark-up, perhaps 50 to 55.</p><p class="me" style="--i:2">Cabbage leaves are yellow. What should I do?</p><p class="bot" style="--i:3">Too much water, or a nutrient issue. Has it rained a lot?</p><p class="me" style="--i:4">Give me an algebra question.</p><p class="bot" style="--i:5">Solve 2(x-3)=10. Text your answer, or NEXT.</p></div></div>
                 </article>
-                <article class="product p-afri reveal" id="afribush">
-                    <div class="product-copy">
-                        <div class="product-top"><img src="../afribush-icon.png" alt="AfriBush logo" width="52" height="52"><span class="status status-soon">Launching 2026</span></div>
-                        <div class="product-cat">Wilderness OS &amp; LoRa mesh</div>
-                        <h2>AfriBush</h2>
-                        <p class="lead"><b>Where the signal ends, the safari begins.</b></p>
-                        <p class="lead">AfriBush is the sovereign African wilderness operating system (Bush OS) paired with BushLink, a rugged clip-on long-range radio transceiver puck. Built for low-spec Android devices and modern smartphones alike to navigate, track, and protect wildlife with zero cell signal.</p>
-                        <ul class="feats"><li><span class="n">01</span><span><b>Zero-signal satellite GIS.</b> 100% offline reserve vector maps (Kruger, Mara, Serengeti &amp; Okavango).</span></li><li><span class="n">02</span><span><b>BushLink 15 km LoRa mesh.</b> Autonomous BLE/LoRa puck for convoy chat, voice memos &amp; 3s SOS beacon.</span></li><li><span class="n">03</span><span><b>Deterministic Bush ID.</b> Whisker-spot trait filtering for lions and field guides without heavy ML.</span></li><li><span class="n">04</span><span><b>BushSense &amp; trust.</b> Rhino &amp; den site coordinate blackout with 10% gross proceeds to Anti-Poaching Units.</span></li></ul>
-                        <div class="actions">
-                            <a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit AfriBush
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
+                <article class="row prod p-afri" id="afribush">
+                    <div class="row-copy">
+                        <div class="row-id"><img src="../assets/img/icon-afribush.webp" alt="" width="52" height="52"><span><b>AfriBush</b><br>Launching 2026</span></div>
+                        <h2>Where the signal ends, the safari begins.</h2>
+                        <p>AfriBush is an offline system for navigating, tracking and protecting wildlife. It pairs an app for everyday Android phones with BushLink, a rugged clip-on long-range radio.</p>
+                        <ul class="facts"><li><b>Offline maps</b>Whole reserves, including Kruger, Mara, Serengeti and Okavango.</li><li><b>BushLink radio</b>Convoy chat, voice notes and an SOS beacon over 15 km.</li><li><b>Bush ID</b>Identifies lions by whisker spots, alongside field guides.</li><li><b>Protects wildlife</b>Hides rhino and den locations, and gives 10% of gross proceeds to anti-poaching units.</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="https://afribush.com/" target="_blank" rel="noopener noreferrer">Visit AfriBush</a></div>
                     </div>
                     <div class="product-media product-tall" style="--poster:url(../videos/afribush-side-poster.jpg)"><video src="../videos/afribush-side.mp4" muted loop playsinline preload="none" poster="../videos/afribush-side-poster.jpg" aria-label="AfriBush promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
                 </article>
-            </div>
         </section>
-        <section class="block">
-            <div class="wrap">
-                <div class="cta reveal">
-                    <canvas data-particles="soft" aria-hidden="true"></canvas>
-                    <div>
-                        <span class="eyebrow">Build with us</span>
-                        <h2>Want something like this <span class="soft">for your business?</span></h2>
-                    </div>
-                    <div>
-                        <p>The same team and stack behind these products builds custom software, apps and business systems for clients.</p>
-                        <div class="actions">
-                            <a href="./contact.html" class="btn btn-blue">Start a project
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                    <a href="./services.html" class="btn btn-ghost">See our services</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Want something like this for your business?</h2>
+            <div><p>The team behind these products builds custom software, apps and business systems for clients.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
         </section>
     </main>
 

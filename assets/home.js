@@ -98,6 +98,12 @@
         opts.forEach(o => o.setAttribute('aria-pressed', o.dataset.name === a.dataset.pick));
         renderEstimate();
     }));
+    // so do links from the services page, such as /?service=crm#estimate
+    const wanted = new URLSearchParams(location.search).get('service');
+    if (opts.some(o => o.dataset.service === wanted)) {
+        opts.forEach(o => o.setAttribute('aria-pressed', o.dataset.service === wanted));
+        shown = new Set(picked());
+    }
     renderEstimate();
 
     // Hand the estimate to the contact form through sessionStorage, so no details end up in the address bar

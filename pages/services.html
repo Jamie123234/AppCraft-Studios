@@ -10,190 +10,121 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html">Products</a><a href="./services.html" aria-current="page">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html" aria-current="page">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html" aria-current="page">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <span class="eyebrow">Engineering &amp; product disciplines</span>
-                <h1>Services &amp; <span class="soft">capabilities.</span></h1>
-                <p class="lead">Custom software, mobile apps, CRMs, integrations, accounting systems and websites, built on the same engineering disciplines that power our own products.</p>
-                <div class="chips"><span>Production AI &amp; OCR</span><span>Native &amp; cross-platform apps</span><span>Offline-first &amp; cloud systems</span></div>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block" id="client-services">
-            <div class="wrap">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow">What we build for you</span>
-                        <h2>Client services</h2>
-                    </div>
-                    <p class="side">The same team that ships Slip-Scan, FinYang AI, Upbook and CraveMatch, building software for your business.</p>
-                </div>
-                <div class="grid-3">
-                <article class="card lift ask reveal dark" id="custom-software">
-                    <span class="num">01</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
-                    <h3>Custom software</h3>
-                    <p>Internal tools, client portals and full platforms shaped to the way your team works, with workflow automation and practical AI where it earns its place.</p>
-                    <div class="tags"><span>Web platforms</span><span>Client portals</span><span>Workflow automation</span></div>
-                    <a class="link" href="./contact.html?service=custom-software">Discuss custom software <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                <article class="card lift ask reveal" id="apps">
-                    <span class="num">02</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
-                    <h3>Mobile apps</h3>
-                    <p>iOS and Android apps from MVP to App Store and Play Store launch, built with the same stack and standards behind our own live apps.</p>
-                    <div class="tags"><span>iOS</span><span>Android</span><span>Store launch</span></div>
-                    <a class="link" href="./contact.html?service=apps">Discuss an app <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                <article class="card lift ask reveal" id="crm">
-                    <span class="num">03</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg></span>
-                    <h3>CRM systems</h3>
-                    <p>Custom CRMs that put leads, quotes, clients and follow-ups in one place, with pipelines shaped around your sales process instead of a generic template.</p>
-                    <div class="tags"><span>Sales pipelines</span><span>Quoting</span><span>Automated follow-ups</span></div>
-                    <a class="link" href="./contact.html?service=crm">Discuss a CRM <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                <article class="card lift ask reveal" id="integrations">
-                    <span class="num">04</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0V7ZM12 17v5"/></svg></span>
-                    <h3>Integrations</h3>
-                    <p>We connect the tools you already use, including accounting, email, payments, messaging and your own databases, so data moves on its own without being copied by hand.</p>
-                    <div class="tags"><span>APIs</span><span>Webhooks</span><span>Data sync</span></div>
-                    <a class="link" href="./contact.html?service=integrations">Discuss an integration <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                <article class="card lift ask reveal" id="accounting">
-                    <span class="num">05</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="2.5" width="15" height="19" rx="3"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span>
-                    <h3>Accounting systems</h3>
-                    <p>Bookkeeping automation, invoice and payment reconciliation, expense capture and reporting, connected to Xero, Sage and your bank data. It's what we build in Slip-Scan, FinYang AI and Upbook.</p>
-                    <div class="tags"><span>Xero &amp; Sage</span><span>Reconciliation</span><span>Reporting</span></div>
-                    <a class="link" href="./contact.html?service=accounting">Discuss an accounting system <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                <article class="card lift ask reveal" id="websites">
-                    <span class="num">06</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5Z"/></svg></span>
-                    <h3>Website builds</h3>
-                    <p>Fast, well-designed marketing sites and web apps with SEO built in and lead-capture forms wired straight into your CRM.</p>
-                    <div class="tags"><span>Design</span><span>SEO</span><span>Lead capture</span></div>
-                    <a class="link" href="./contact.html?service=websites">Discuss a website <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-                </article>
-                </div>
+    <main id="main">
+        <section class="page-hero">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in">
+                <h1>What can we build <span>for your business?</span></h1>
+                <p>Six kinds of work, one team. We design it, build it and look after it once it’s live.</p>
+                <nav class="jumps" aria-label="Jump to a service"><a href="#custom-software">Custom software</a><a href="#apps">Mobile apps</a><a href="#crm">CRM systems</a><a href="#integrations">Integrations</a><a href="#accounting">Accounting systems</a><a href="#websites">Websites</a></nav>
             </div>
         </section>
-        <section class="band on-dark">
-            <div class="wrap">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow">Under the hood</span>
-                        <h2>Engineering <span class="soft">capabilities.</span></h2>
+        <section class="sec rows" id="client-services">
+                <article class="row" id="custom-software">
+                    <div class="row-copy">
+                        <p class="row-name">Custom software</p>
+                        <h2>Software built for your workflow</h2>
+                        <p>Internal tools, client portals and full platforms shaped to the way your team works, with practical AI where it earns its place.</p>
+                        <ul class="ticks"><li>Web platforms</li><li>Client portals</li><li>Workflow automation</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=custom-software#estimate">Price custom software</a><a class="underlined" href="./contact.html?service=custom-software">Ask a question</a></div>
+                        <p class="row-note">Pictured: FinYang AI, our own tool for checking bank statements line by line.</p>
                     </div>
-                    <p class="side">The disciplines behind every product we ship, and every system we build for clients.</p>
-                </div>
-                <div class="grid-3">
-                <article class="card lift reveal">
-                    <span class="num">01</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
-                    <h3>AI &amp; applied intelligence</h3>
-                    <p>From financial OCR in Slip-Scan, forensic underwriting in FinYang AI, and accounting agents in Upbook to meal-vision vitality AI in CraveMatch and offline SMS AI in Rafiki, we engineer practical AI systems that solve real-world problems.</p>
-                    <div class="tags"><span>Document OCR</span><span>AI agents</span><span>Computer vision</span></div>
+                    <div class="row-art"><div role="img" aria-label="FinYang AI checking a bank statement line by line on a laptop" style="position:absolute;container-type:inline-size;left:2%;right:4%;top:clamp(24px,3vw,46px)"><div style="margin:0 6cqw;border-radius:2.6cqw 2.6cqw 0 0;padding:0.35cqw 0.35cqw 0;background:linear-gradient(180deg,#B8BECB,#5A6070)"><div style="position:relative;border-radius:2.3cqw 2.3cqw 0 0;background:#040509;padding:2.6cqw 1.5cqw 1.6cqw"><span style="position:absolute;left:50%;top:0.9cqw;width:0.9cqw;height:0.9cqw;margin-left:-0.45cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4A66A8,#10162A 60%)"></span><div style="position:relative;overflow:hidden;border-radius:0.8cqw;background:#0F1736;color:#E8EDFA;font:500 2.35cqw/1.3 Archivo,sans-serif"><div style="display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 2.6cqw;background:#172250"><span style="display:flex;align-items:center;gap:1.4cqw"><img loading="lazy" decoding="async" src="../finyang-logo.svg" alt="" style="width:4cqw;height:4cqw"><b style="font-size:2.7cqw">Northbridge Bank, March 2026</b></span><span style="color:#F0CF85;font-weight:700">8 of 8 checked</span></div><div style="padding:0.6cqw 2.6cqw 1cqw"><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Opening balance</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA"></span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,480.00</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Cedar &amp; Co Market</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-86.40</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,393.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Alder Freight Ltd</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,200.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">16,593.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Quayside Properties</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,150.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">14,443.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Meridian Labs</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,920.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,363.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Brightwater Energy</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-312.75</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,050.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Loan repayment</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-1,640.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">17,410.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Staff wages</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,348.25</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">15,062.60</span></div></div><div style="display:flex;justify-content:space-between;background:#F0CF85;color:#14182B;padding:1.7cqw 2.6cqw;font-weight:700;font-size:2.6cqw"><span>Matches the bank’s printed total</span><span>15,062.60</span></div><span style="position:absolute;inset:0;background:linear-gradient(116deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 32%,rgba(255,255,255,0) 32.3%)"></span></div></div></div><div style="position:relative;height:2.5cqw;border-radius:0.3cqw 0.3cqw 2.4cqw 2.4cqw;background:linear-gradient(180deg,#E3E7EF 0%,#A4ABBA 22%,#6A7181 70%,#3C414D 100%);box-shadow:0 4cqw 6cqw -1cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:50%;top:0;width:15cqw;height:1.1cqw;margin-left:-7.5cqw;border-radius:0 0 1cqw 1cqw;background:linear-gradient(180deg,#6A7181,#8E95A5)"></span></div></div></div>
                 </article>
-                <article class="card lift reveal">
-                    <span class="num">02</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2.5 9.5 5-9.5 5-9.5-5 9.5-5Z"/><path d="m2.5 12 9.5 5 9.5-5M2.5 16.5l9.5 5 9.5-5"/></svg></span>
-                    <h3>Cross-platform mobile &amp; web</h3>
-                    <p>Fluid iOS, Android, and web applications built with Flutter, Swift/Kotlin, and modern TypeScript/React architectures, delivering native performance and hardware integrations from maintainable codebases.</p>
-                    <div class="tags"><span>Flutter</span><span>iOS &amp; Android</span><span>Next.js &amp; React</span></div>
+                <article class="row" id="apps">
+                    <div class="row-copy">
+                        <p class="row-name">Mobile apps</p>
+                        <h2>Your app, in both stores</h2>
+                        <p>iOS and Android apps, from a first version to App Store and Play Store launch, built the same way as our own live apps.</p>
+                        <ul class="ticks"><li>iOS</li><li>Android</li><li>Store launch</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=apps#estimate">Price an app</a><a class="underlined" href="./contact.html?service=apps">Ask a question</a></div>
+                        <p class="row-note">Pictured: CraveMatch, our own app, live on both.</p>
+                    </div>
+                    <div class="row-art"><div style="position:absolute;container-type:inline-size;width:min(42%,262px);left:5%;top:40px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="../assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;width:min(42%,262px);right:5%;top:96px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="../assets/img/cravematch-swipe.webp" alt="Swiping through recipes in CraveMatch" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
                 </article>
-                <article class="card lift reveal">
-                    <span class="num">03</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7.5" rx="2"/><rect x="3" y="13.5" width="18" height="7.5" rx="2"/><path d="M7 6.8h.01M7 17.3h.01"/></svg></span>
-                    <h3>Cloud &amp; backend systems</h3>
-                    <p>Resilient APIs, webhooks, and data pipelines built with Node.js, Python, Go, and PostgreSQL, engineered for low-latency responses, strict ledger integrity, and continuous scalability.</p>
-                    <div class="tags"><span>PostgreSQL</span><span>Node.js &amp; Python</span><span>Realtime APIs</span></div>
+                <article class="row" id="crm">
+                    <div class="row-copy">
+                        <p class="row-name">CRM systems</p>
+                        <h2>A CRM built around how you sell</h2>
+                        <p>Leads, quotes, clients and follow-ups in one place, with stages that follow your sales process instead of a generic template.</p>
+                        <ul class="ticks"><li>Sales pipelines</li><li>Quoting</li><li>Automated follow-ups</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=crm#estimate">Price a CRM</a><a class="underlined" href="./contact.html?service=crm">Ask a question</a></div>
+
+                    </div>
+                    <div class="row-art"><svg viewBox="0 0 660 460" role="img" aria-label="A sales pipeline with a deal moving from quoted to won" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="660" height="460" fill="#EEF3FF" /><rect x="24" y="28" width="192" height="460" fill="#DCE6FB" /><text x="36" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">New lead</text><rect x="228" y="28" width="192" height="460" fill="#DCE6FB" /><text x="240" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">Quoted</text><rect x="432" y="28" width="192" height="460" fill="#DCE6FB" /><text x="444" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">Won</text><g><rect x="32" y="82" width="176" height="72" fill="#fff" /><text x="46" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Dental practice</text><text x="46" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$42,000</text></g><g><rect x="32" y="164" width="176" height="72" fill="#fff" /><text x="46" y="194" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Bakery group</text><text x="46" y="218" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$18,500</text></g><g><rect x="32" y="246" width="176" height="72" fill="#fff" /><text x="46" y="276" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Law firm</text><text x="46" y="300" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$96,000</text></g><g><rect x="236" y="82" width="176" height="72" fill="#fff" /><text x="250" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Fleet hire</text><text x="250" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$64,000</text></g><g><rect x="440" y="82" width="176" height="72" fill="#fff" /><text x="454" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Gym chain</text><text x="454" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$120,000</text></g><g class="won"><rect x="236" y="164" width="176" height="72" fill="#1D57E6" /><text x="250" y="194" font-size="17" fill="#fff" font-weight="600" text-anchor="start">Hotel supplier</text><text x="250" y="218" font-size="16" fill="#DCE6FF" font-weight="500" text-anchor="start">$88,000</text></g></svg></div>
                 </article>
-                <article class="card lift reveal">
-                    <span class="num">04</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19.5 19.5 12l2 2-7.5 7.5-2-2Z"/><path d="m18 13-1.5-7.5L2.5 2.5l3 14L13 18l5-5ZM2.5 2.5l7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg></span>
-                    <h3>Product design &amp; systems</h3>
-                    <p>Refined visual hierarchy, cohesive component libraries, light/dark ergonomics, and tactile interactions that turn complex financial and operational workflows into clear software.</p>
-                    <div class="tags"><span>Design systems</span><span>Interaction craft</span><span>Light &amp; dark UI</span></div>
+                <article class="row" id="integrations">
+                    <div class="row-copy">
+                        <p class="row-name">Integrations</p>
+                        <h2>Tools that talk to each other</h2>
+                        <p>We connect what you already use, including accounting, email, payments, messaging and your own databases, so nobody copies data by hand.</p>
+                        <ul class="ticks"><li>APIs</li><li>Webhooks</li><li>Data sync</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=integrations#estimate">Price an integration</a><a class="underlined" href="./contact.html?service=integrations">Ask a question</a></div>
+
+                    </div>
+                    <div class="row-art"><svg viewBox="0 0 660 460" role="img" aria-label="Website, email and bank data flowing into CRM, accounts and reports" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><path class="flow" d="M90 90 C210.0 90 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M90 230 C210.0 230 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M90 370 C210.0 370 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M570 90 C450.0 90 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><path class="flow" d="M570 230 C450.0 230 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><path class="flow" d="M570 370 C450.0 370 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><rect x="18" y="58" width="144" height="64" fill="#fff" /><text x="90" y="97" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Website</text><rect x="18" y="198" width="144" height="64" fill="#fff" /><text x="90" y="237" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Email</text><rect x="18" y="338" width="144" height="64" fill="#fff" /><text x="90" y="377" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Bank</text><rect x="498" y="58" width="144" height="64" fill="#fff" /><text x="570" y="97" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">CRM</text><rect x="498" y="198" width="144" height="64" fill="#fff" /><text x="570" y="237" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Accounts</text><rect x="498" y="338" width="144" height="64" fill="#fff" /><text x="570" y="377" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Reports</text><rect x="268" y="168" width="124" height="124" fill="#fff" transform="rotate(45 330 230)"/><image href="../assets/img/logo-mark.webp" x="282" y="182" width="96" height="96"></image></svg></div>
                 </article>
-                <article class="card lift reveal">
-                    <span class="num">05</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 10H7Z"/></svg></span>
-                    <h3>DevOps &amp; cloud infrastructure</h3>
-                    <p>Automated CI/CD deployment pipelines, container orchestration with Docker, telemetry monitoring, and infrastructure-as-code for rapid releases and zero-downtime reliability.</p>
-                    <div class="tags"><span>CI/CD pipelines</span><span>Docker &amp; cloud</span><span>Zero-downtime</span></div>
+                <article class="row" id="accounting">
+                    <div class="row-copy">
+                        <p class="row-name">Accounting systems</p>
+                        <h2>Books that keep themselves</h2>
+                        <p>Bookkeeping automation, invoice and payment matching, expense capture and reporting, connected to Xero, Sage and your bank data.</p>
+                        <ul class="ticks"><li>Xero and Sage</li><li>Reconciliation</li><li>Reporting</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=accounting#estimate">Price an accounting system</a><a class="underlined" href="./contact.html?service=accounting">Ask a question</a></div>
+                        <p class="row-note">Pictured: Upbook and Slip&#8209;Scan, two of our own products.</p>
+                    </div>
+                    <div class="row-art"><div style="position:absolute;container-type:inline-size;width:min(42%,262px);left:5%;top:36px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:linear-gradient(180deg,#FCE3EA 0%,#FFF6F8 34%,#fff 100%);color:#24070F;height:196cqw;white-space:normal;font:500 4.5cqw/1.35 Archivo,sans-serif"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:transparent;color:#24070F;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#24070F"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#24070F" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#24070F"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#24070F" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#24070F"/><path d="M63.500 5v4" stroke="#24070F" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="display:flex;align-items:center;gap:2.6cqw;padding:1.6cqw 5cqw 3.4cqw"><img loading="lazy" decoding="async" src="../upbook-icon.svg" alt="" style="width:9.4cqw;height:9.4cqw;border-radius:2.6cqw"><span style="line-height:1.15"><b style="font-size:5.2cqw">Upbook</b><br><span style="font-size:3.7cqw;color:#7C4A58">Coastline Tours</span></span></div><div style="padding:0 5cqw;display:grid;gap:3.2cqw"><p style="margin:0;justify-self:end;background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;font-weight:600;padding:2.8cqw 4.4cqw;border-radius:5cqw 5cqw 1.4cqw 5cqw">Who’s late paying me?</p><p style="margin:0;font-size:4.7cqw">You’re owed <b>£51,500</b>. Chase St Mary’s School first.</p><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);padding:1.2cqw 4.2cqw"><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:0"><b style="font-weight:600;white-space:nowrap">St Mary’s School</b><span style="font-size:3.9cqw;color:#B8063A">40 days</span><span style="text-align:right;font-weight:600">£12,400</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Harbour Hotel</b><span style="font-size:3.9cqw;color:#7C4A58">18 days</span><span style="text-align:right;font-weight:600">£6,150</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Bayside Cafe</b><span style="font-size:3.9cqw;color:#7C4A58">9 days</span><span style="text-align:right;font-weight:600">£2,380</span></div></div><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);border:0.4cqw solid #F7C3D1;padding:4cqw 4.2cqw"><b style="font-size:4.9cqw">Send a payment reminder?</b><p style="margin:1cqw 0 3.4cqw;color:#7C4A58;font-size:4.1cqw">To St Mary’s School, with the invoice attached. Nothing goes out until you approve.</p><div style="display:grid;grid-template-columns:1fr 1.35fr;gap:2.4cqw;text-align:center;font-weight:700"><span style="border:0.4cqw solid #EBCBD4;border-radius:99cqw;padding:2.6cqw 0">Not now</span><span class="tap" style="background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;border-radius:99cqw;padding:3cqw 0">Approve ✓</span></div></div><div style="margin-top:1cqw;background:#fff;border:0.4cqw solid #F1D5DD;border-radius:99cqw;color:#7C4A58;padding:3cqw 5cqw">Ask about your business</div></div></div><span style="position:absolute;left:50%;top:3.4cqw;width:5cqw;height:5cqw;margin-left:-2.5cqw;border-radius:50%;background:radial-gradient(circle at 40% 38%,#3F5488 0%,#0D1222 42%,#000 70%)"></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;width:min(42%,262px);right:5%;top:84px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:#EFF3FC;color:#0A0E26;font:500 4.7cqw/1.4 Archivo,sans-serif;height:196cqw;white-space:normal"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:#EFF3FC;color:#0A0E26;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#0A0E26"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#0A0E26" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#0A0E26"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#0A0E26" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#0A0E26"/><path d="M63.500 5v4" stroke="#0A0E26" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="padding:3cqw 5cqw 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw"><b style="font-size:7.2cqw;letter-spacing:-0.03em">New slip</b><span style="color:#0B6B4B;font-weight:700;font-size:4.2cqw">Read in full</span></div><div style="position:relative;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:5.4cqw 5cqw 4.6cqw;font-family:'IBM Plex Mono',monospace;font-size:4.4cqw;line-height:1.65"><div style="text-align:center;font-weight:600;font-size:4.9cqw">COASTAL FUEL &amp; GO</div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Fuel</span><span>55.83</span></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Tax</span><span>8.37</span></div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;font-weight:600;font-size:5.4cqw"><span>TOTAL</span><span>$64.20</span></div><div class="scan" style="position:absolute;left:0;right:0;top:0;height:23cqw;background:linear-gradient(180deg,rgba(29,87,230,0),rgba(29,87,230,0.2));border-bottom:0.8cqw solid #1D57E6"></div></div><div style="margin-top:3.4cqw;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:1cqw 5cqw"><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Category</span></span><span><b>Travel</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Paid by</span></span><span><b>Ben S.</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0"><span><span style="color:#5B6685">Approved by</span></span><span><b>Liam K.</b></span></div></div><div style="margin-top:4cqw;background:#1D57E6;color:#fff;font-weight:700;font-size:5cqw;padding:4.2cqw;border-radius:4.4cqw;text-align:center">Sent to Xero ✓</div></div></div><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
                 </article>
-                <article class="card lift reveal">
-                    <span class="num">06</span>
-                    <span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
-                    <h3>Enterprise security &amp; compliance</h3>
-                    <p>End-to-end AES-256 and TLS encryption, scoped permissions, full audit logging, and POPIA/SOC2-aligned data architectures built to protect sensitive financial and personal records.</p>
-                    <div class="tags"><span>AES-256 &amp; TLS</span><span>POPIA &amp; SOC2</span><span>Zero-trust auth</span></div>
+                <article class="row" id="websites">
+                    <div class="row-copy">
+                        <p class="row-name">Websites</p>
+                        <h2>A website that brings in work</h2>
+                        <p>Fast, well-designed sites and web apps that are easy to find in search, with enquiries going straight into your CRM.</p>
+                        <ul class="ticks"><li>Design</li><li>Search visibility</li><li>Lead capture</li></ul>
+                        <div class="row-links"><a class="pill pill-blue" href="/?service=websites#estimate">Price a website</a><a class="underlined" href="./contact.html?service=websites">Ask a question</a></div>
+
+                    </div>
+                    <div class="row-art"><svg viewBox="0 0 660 460" role="img" aria-label="A website enquiry landing in a CRM" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="60" y="50" width="640" height="460" fill="#fff" /><rect x="60" y="50" width="640" height="36" fill="#C9D8F8" /><rect x="92" y="120" width="250" height="26" fill="#0A0E26" /><rect x="92" y="156" width="190" height="26" fill="#0A0E26" /><rect x="92" y="204" width="220" height="10" fill="#A9B6D6" /><rect x="92" y="222" width="180" height="10" fill="#A9B6D6" /><rect x="92" y="256" width="130" height="42" fill="#1D57E6" /><text x="157" y="283" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">Get a quote</text><rect x="380" y="120" width="320" height="250" fill="#12B0E8" /><path d="M380 370 L520 220 L600 300 L660 240 L700 280 L700 370 Z" fill="#1D57E6"/><g class="ping"><rect x="300" y="330" width="310" height="86" fill="#0A0E26" /><text x="324" y="366" font-size="20" fill="#fff" font-weight="700" text-anchor="start">New enquiry</text><text x="324" y="394" font-size="17" fill="#9FE4FF" font-weight="500" text-anchor="start">Added to your CRM</text></g></svg></div>
                 </article>
-                </div>
-            </div>
         </section>
-        <section class="block">
-            <div class="wrap">
-                <div class="section-head">
-                    <div>
-                        <span class="eyebrow">Delivery standards</span>
-                        <h2>Built for production <span class="soft">from day one.</span></h2>
-                    </div>
-                </div>
-                <div class="standards">
-                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m16 8-2.2 5.8L8 16l2.2-5.8L16 8Z"/></svg><h4>Full lifecycle product ownership</h4><p>From architecture and design systems through App Store, Google Play, and cloud release.</p></div>
-                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 4 5.5v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10v-6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><h4>SOC2 &amp; enterprise data security</h4><p>End-to-end encryption, scoped OAuth permissions, and automated security auditing.</p></div>
-                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-15 5.5M3.5 12a8.5 8.5 0 0 1 15-5.5"/><path d="M18.5 2.5v4h-4M5.5 21.5v-4h4"/></svg><h4>CI/CD &amp; automated testing</h4><p>Zero-downtime rolling deployments backed by automated integration and regression suites.</p></div>
-                    <div class="standard reveal"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5h17M7 16.5v-5M12 16.5V7M17 16.5v-8"/></svg><h4>Post-launch performance analytics</h4><p>Real-time telemetry, crash auditing, and cohort retention metrics across live deployments.</p></div>
-                </div>
-            </div>
+        <section class="sec sec-pale" id="capabilities">
+            <h2>What’s behind it.</h2>
+            <div class="caps"><div><h3>AI that does a job</h3><p>Reading receipts in Slip-Scan, checking bank statements in FinYang AI, bookkeeping in Upbook, recognising meals in CraveMatch and answering texts in Rafiki.</p><p class="cap-stack">Document OCR, AI agents, computer vision</p></div><div><h3>Mobile and web</h3><p>Smooth iOS, Android and web apps that use the device properly, from code that stays easy to maintain.</p><p class="cap-stack">Flutter, Swift, Kotlin, TypeScript, React, Next.js</p></div><div><h3>Cloud and backend</h3><p>Dependable APIs and data pipelines that respond quickly, keep figures exact and grow with you.</p><p class="cap-stack">Node.js, Python, Go, PostgreSQL</p></div><div><h3>Product design</h3><p>Complicated financial and operational work turned into clear screens, by day and by night.</p><p class="cap-stack">Design systems, interaction design, light and dark</p></div><div><h3>Releases and hosting</h3><p>Automated releases, monitoring and hosting set up so updates don’t interrupt your team.</p><p class="cap-stack">CI/CD, Docker, infrastructure as code</p></div><div><h3>Security and privacy</h3><p>Encryption in transit and at rest, limited permissions and full audit logs for financial and personal records.</p><p class="cap-stack">AES-256, TLS, SOC 2-aligned, zero-trust access</p></div></div>
         </section>
-        <section class="block">
-            <div class="wrap">
-                <div class="cta reveal">
-                    <canvas data-particles="soft" aria-hidden="true"></canvas>
-                    <div>
-                        <span class="eyebrow">Start a project</span>
-                        <h2>Have a project <span class="soft">in mind?</span></h2>
-                    </div>
-                    <div>
-                        <p>Tell us what you need built. We take on a small number of client projects alongside our own products, so each one gets the same care.</p>
-                        <div class="actions">
-                            <a href="./contact.html" class="btn btn-blue">Discuss a project
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="sec">
+            <h2>Built to run, not just to launch.</h2>
+            <div class="caps caps-4"><div><h3>We own the whole job</h3><p>From architecture and design through to App Store, Google Play and cloud release.</p></div><div><h3>Your data is protected</h3><p>End-to-end encryption, limited permissions and automated security checks.</p></div><div><h3>Every release is tested</h3><p>Automated tests run before each update, and updates go out without downtime.</p></div><div><h3>We watch it after launch</h3><p>Live monitoring, crash reports and usage figures across everything we run.</p></div></div>
+        </section>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Have something in mind?</h2>
+            <div><p>We take on a small number of client projects alongside our own products, so each one gets the same care.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./contact.html">Talk to us</a></div></div>
         </section>
     </main>
 

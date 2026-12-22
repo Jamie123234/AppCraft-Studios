@@ -10,53 +10,46 @@
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="../appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html" aria-current="page">Contact</a></nav>
-            <a href="./contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html" aria-current="page">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./products.html">Products</a><a href="./services.html">Services</a><a href="/#process">Process</a><a href="/#founder">Founder</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html" aria-current="page">Contact</a></nav>
     </header>
 
-    <section class="page-hero on-dark">
-        <canvas data-particles aria-hidden="true"></canvas>
-        <div class="wrap">
-                <span class="eyebrow">Direct inquiries</span>
-                <h1>Let's get <span class="soft">in touch.</span></h1>
-                <p class="lead">Have questions about Slip-Scan, FinYang AI, Upbook, CraveMatch, Rafiki, AfriBush, or a project you'd like built? We'd love to connect.</p>
-        </div>
-    </section>
-    <main class="sheet" id="main">
-        <section class="block">
-            <div class="wrap contact-grid">
-                <aside class="info-card reveal">
-                    <canvas data-particles="soft" aria-hidden="true"></canvas>
-                    <span class="eyebrow">Talk to the team</span>
-                    <h2>Tell us what you're working on.</h2>
-                    <p>Product questions, partnerships or a new build: your message goes straight to the people who make the software.</p>
-                    <ul class="info-list">
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6.5 9 6.5 9-6.5"/></svg><div><b>Email</b><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></div></li>
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7-6.1 7-12a7 7 0 0 0-14 0c0 5.9 7 12 7 12Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Based in</b><span>Cape Town, South Africa</span></div></li>
-                        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.4-2.5 4M12 17.5h.01"/></svg><div><b>Using Slip-Scan?</b><a href="./slip-scan-support.html">Visit the Slip-Scan support centre</a></div></li>
-                    </ul>
-                </aside>
-                <div class="form-card reveal">
+    <main id="main">
+        <section class="page-hero contact">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in contact-in">
+                <div>
+                    <h1>Tell us what <span>you need.</span></h1>
+                    <p>A new project, a question about one of our products, or an idea you’re still working out. Your message goes straight to the people who build the software.</p>
+                    <dl class="ways">
+                        <div><dt>Email</dt><dd><a href="mailto:support@appcraftstudios.com">support@appcraftstudios.com</a></dd></div>
+                        <div><dt>Using Slip-Scan?</dt><dd><a href="./slip-scan-support.html">Visit the support centre</a></dd></div>
+                        <div><dt>Want a price first?</dt><dd><a href="/#estimate">Try the estimate</a></dd></div>
+                    </dl>
+                </div>
+                <div class="form-card">
                     <form id="contact-form" action="mailto:support@appcraftstudios.com" method="get" enctype="text/plain">
                         <div class="row-2">
                             <div class="field">
@@ -69,7 +62,7 @@
                             </div>
                         </div>
                         <div class="field">
-                            <label for="subject">Subject / product of interest</label>
+                            <label for="subject">What is it about?</label>
                             <select name="subject" id="subject" required>
                                 <option value="General Inquiry">General Studio Inquiry</option>
                                 <option value="Slip-Scan Business Support">Slip-Scan · Enterprise &amp; Team Support</option>
@@ -90,14 +83,12 @@
                             </select>
                         </div>
                         <div class="field">
-                            <label for="body">Message <small>Expands automatically</small></label>
-                            <textarea name="body" id="body" rows="5" placeholder="How can our engineering team help you?" data-autosize required></textarea>
+                            <label for="body">Message</label>
+                            <textarea name="body" id="body" rows="5" placeholder="What slows you down, or what would you like built?" data-autosize required></textarea>
                         </div>
                         <div class="form-actions">
                             <small>Opens your email app with the message ready to send.</small>
-                            <button type="submit" class="btn btn-blue">Send message
-                                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                            </button>
+                            <button type="submit" class="pill pill-blue">Send message</button>
                         </div>
                     </form>
                 </div>

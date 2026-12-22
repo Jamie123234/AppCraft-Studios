@@ -1,7 +1,8 @@
 /* Homepage only. Header, footer, tokens and themes come from site.css and shared.css. */
 .home {
     --blue: #1D57E6; --soft: #46506F; --link: #1D57E6; --rule: #C3CDE4; --bg: #FFFFFF; --pale: #F3F5FA;
-    --pad: clamp(20px, 3.8vw, 56px); --display: Archivo, 'Helvetica Neue', Arial, sans-serif; --jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --gut: max(0px, calc((100vw - 1760px) / 2)); /* wide screens: content stops at 1760px and stays centred */
+    --pad: max(clamp(20px, 3.8vw, 56px), var(--gut)); --display: Archivo, 'Helvetica Neue', Arial, sans-serif; --jakarta: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-family: var(--display); background: var(--bg); font-size: 18px; line-height: 1.5;
 }
 html[data-theme="dark"] .home { --soft: #B4BFDC; --link: #8DB4FF; --rule: #2B3768; --bg: #080C24; --pale: #0C1230; }
@@ -24,7 +25,7 @@ html[data-theme="dark"] .home { --soft: #B4BFDC; --link: #8DB4FF; --rule: #2B376
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; padding-top: 84px; color: var(--ink); background: radial-gradient(900px 600px at 78% 46%, rgba(24,168,240,0.16), transparent 62%), radial-gradient(700px 500px at 8% 105%, rgba(42,63,184,0.1), transparent 60%), #F3F5FA; }
 html[data-theme="dark"] .hero { background: radial-gradient(900px 600px at 78% 46%, rgba(24,96,216,0.34), transparent 64%), #080C24; }
-.hero-in { position: relative; display: flex; flex-wrap: wrap; align-items: center; padding-left: var(--pad); }
+.hero-in { position: relative; display: flex; flex-wrap: wrap; align-items: center; padding-left: var(--pad); padding-right: var(--gut); }
 .hero-copy { flex: 1 1 min(100%, 600px); padding: clamp(20px, 3vw, 48px) clamp(20px, 2vw, 32px) clamp(12px, 4vw, 60px) 0; }
 .hero h1 { font-size: clamp(42px, 6.1vw, 100px); line-height: 1; font-weight: 700; font-stretch: 93%; letter-spacing: -0.04em; }
 .hero h1 span { color: var(--link); }
@@ -78,9 +79,10 @@ html[data-theme="dark"] .hero { background: radial-gradient(900px 600px at 78% 4
 .own-actions button, .own-actions a { font: 600 16px/1.5 var(--display); color: #fff; background: none; border: 0; border-bottom: 2px solid rgba(255,255,255,0.6); padding: 10px 0; cursor: pointer; border-radius: 0; }
 .own-actions button:hover, .own-actions a:hover { border-color: #fff; }
 .strip { position: relative; margin-top: 24px; overflow: hidden; }
-.strip-track { display: flex; width: max-content; animation: roll 110s linear infinite; }
+.strip-track { display: flex; width: max-content; animation: roll 70s linear infinite; }
 .strip-set { display: flex; }
-.strip:hover .strip-track, .strip:focus-within .strip-track { animation-play-state: paused; }
+/* pauses only for a link being pointed at or tabbed to; the Pause button does the rest */
+.strip:has(a:hover, a:focus-visible) .strip-track { animation-play-state: paused; }
 .strip.paused { overflow-x: auto; }
 .strip.paused .strip-track { animation-play-state: paused; }
 .slide { flex: none; width: clamp(330px, 62vw, 900px); margin-right: 16px; display: flex; flex-wrap: wrap; overflow: hidden; border-radius: 28px; border: 1px solid rgba(150,175,255,0.16); background: radial-gradient(560px 440px at 72% 46%, var(--tint), transparent 72%), #0C1230; }
@@ -96,8 +98,8 @@ html[data-theme="dark"] .hero { background: radial-gradient(900px 600px at 78% 4
 .slide-wide .slide-art { flex-grow: 1.5; }
 
 /* ---------- Founder ---------- */
-.founder-sec { padding: clamp(56px, 7vw, 110px) clamp(14px, 3.8vw, 56px); }
-.founder { position: relative; overflow: hidden; max-width: 1500px; margin: 0 auto; border-radius: 40px; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: radial-gradient(700px 500px at 22% 45%, rgba(24,96,216,0.42), transparent 64%), #080C24; font-family: var(--jakarta); }
+.founder-sec { padding: clamp(56px, 7vw, 110px) max(clamp(14px, 3.8vw, 56px), var(--gut)); }
+.founder { position: relative; overflow: hidden; border-radius: 40px; color: #fff; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); background: radial-gradient(700px 500px at 22% 45%, rgba(24,96,216,0.42), transparent 64%), #080C24; font-family: var(--jakarta); }
 .founder-photo { position: relative; min-height: 460px; padding: 48px 24px; display: flex; align-items: center; justify-content: center; }
 .portrait { position: relative; width: min(84%, 420px); aspect-ratio: 1; }
 .portrait::before { content: ''; position: absolute; inset: -22px; border-radius: 50%; border: 1px solid rgba(92,200,245,0.2); box-shadow: 0 0 0 26px rgba(92,200,245,0.035), 0 0 0 54px rgba(92,200,245,0.02); }
