@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
+    <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="facebook-domain-verification" content="aev0hoeok5wrsy7pkgrdpnh1bd3cpe" />
     <meta name="description" content="AppCraft Studios builds custom software, mobile apps, CRMs, integrations, accounting systems and websites — and runs its own live products: Slip-Scan, FinYang AI, Upbook and CraveMatch.">
@@ -26,6 +28,7 @@
             --line: rgba(10, 14, 38, 0.09);
             --muted: #566080;
             --card: #FFFFFF;
+            --body: #3B4860;
             --radius: 28px;
             --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
             --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -87,7 +90,7 @@
         .btn-blue:hover { box-shadow: 0 14px 36px rgba(24, 96, 216, 0.5); }
         .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 8px 22px; min-height: 50px; }
         .btn-ghost:hover { background: rgba(255,255,255,0.08); }
-        .btn-outline { border: 1px solid var(--line); background: #fff; color: var(--navy); }
+        .btn-outline { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
         .btn-outline .arrow { background: var(--paper); }
 
         .status {
@@ -196,7 +199,7 @@
         .svc h3 { font-size: 24px; font-weight: 700; margin-top: 46px; }
         .svc p { color: var(--muted); margin-top: 12px; font-size: 15.5px; }
         .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-        .tags span { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: #3B4860; }
+        .tags span { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--body); }
         .svc.feature { grid-column: span 2; background: var(--navy); color: #fff; border-color: transparent; }
         .svc.feature p { color: rgba(255,255,255,0.7); }
         .svc.feature .icon { background: var(--blue); color: #fff; }
@@ -242,6 +245,7 @@
             border-radius: 36px;
             overflow: hidden;
             background: var(--accent-bg);
+            --ink: #0A0E26; --muted: #566080; --body: #3B4860; --line: rgba(10,14,38,0.09);
             color: var(--ink);
         }
         .panel.active { display: grid; animation: panelIn 0.6s var(--ease); }
@@ -299,24 +303,33 @@
 
         /* ---------- Process ---------- */
         .process { padding-top: 0; }
-        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
-        .step { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px 26px 30px; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; }
-        .step:hover, .proof-list li:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(8,12,36,0.25); border-color: rgba(24,96,216,0.3); }
-        .step > *:not(canvas), .proof-list li > *:not(canvas) { position: relative; }
-        .step .card-particles, .proof-list li .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
-        .step:hover .card-particles, .proof-list li:hover .card-particles { opacity: 1; }
-        #process { position: relative; overflow: hidden; }
-        #process > .wrap { position: relative; }
-        .step .big { display: inline-grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; background: var(--grad); color: #fff; font-size: 18px; font-weight: 700; letter-spacing: -0.02em; box-shadow: 0 14px 30px -12px rgba(24,96,216,0.6); }
-        .step h3 { font-size: 22px; margin-top: 26px; }
+        .proof-list li:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(8,12,36,0.25); border-color: rgba(24,96,216,0.3); }
+        .proof-list li > *:not(canvas) { position: relative; }
+        .proof-list li .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
+        .proof-list li:hover .card-particles { opacity: 1; }
+        /* Process: one timeline that draws itself in, four stops, and what each stop hands over */
+        .steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+        .steps::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) 0.2s; }
+        .steps.is-visible::before { transform: scaleX(1); }
+        .step { position: relative; display: flex; flex-direction: column; padding: 38px 34px 0 0; }
+        .step::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--dot, #C3CCDD); transition: background 0.4s, border-color 0.4s; }
+        .steps.is-visible .step::before { background: var(--blue); border-color: var(--paper); box-shadow: 0 0 0 4px rgba(24,96,216,0.14); }
+        .steps.is-visible .step:nth-child(2)::before { transition-delay: 0.6s; }
+        .steps.is-visible .step:nth-child(3)::before { transition-delay: 1s; }
+        .steps.is-visible .step:nth-child(4)::before { transition-delay: 1.4s; }
+        .step-n { font-family: var(--mono); font-size: 13px; color: var(--blue); letter-spacing: 0.04em; }
+        .step h3 { font-size: 24px; font-weight: 700; margin-top: 10px; }
         .step p { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
+        .step-out { margin-top: auto; padding-top: 22px; }
+        .step-out small { display: block; padding-top: 16px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A93A8; }
+        .step-out span { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
 
         /* ---------- Principles ---------- */
         .proven { margin-top: 80px; display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 48px; align-items: start; }
         .proven h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; margin-top: 18px; }
         .proven > div > p { color: var(--muted); margin-top: 14px; font-size: 16px; }
         .proof-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .proof-list li { position: relative; overflow: hidden; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
+        .proof-list li { position: relative; overflow: hidden; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
         .proof-list img { width: 46px; height: 46px; border-radius: 13px; object-fit: contain; background: #fff; box-shadow: 0 6px 16px rgba(8,12,36,0.08); }
         .proof-list h4 { font-size: 16.5px; letter-spacing: -0.01em; }
         .proof-list p { font-size: 14px; color: var(--muted); margin-top: 4px; }
@@ -433,7 +446,9 @@
         @media (max-width: 1080px) {
             .services-grid { grid-template-columns: repeat(2, 1fr); }
             .svc.more { grid-column: auto; }
-            .steps { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; border-top: 0; }
+            .steps::before { display: none; }
+            .step { border-top: 1px solid var(--line); }
             .proven { grid-template-columns: 1fr; gap: 28px; }
             .product-strip { grid-template-columns: repeat(3, 1fr); }
             .cta { grid-template-columns: 1fr; padding: 64px 40px; }
@@ -448,7 +463,11 @@
             .foot-grid > div:first-child { grid-column: 1 / -1; }
             .foot-grid p { max-width: 420px; }
             .foot-bottom { flex-direction: column; gap: 14px; }
-            .services-grid, .steps, .proof-list { grid-template-columns: 1fr; }
+            .services-grid, .proof-list { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; margin-left: 5px; border-left: 1px solid var(--line); }
+            .step { border-top: 0; padding: 0 0 36px 28px; }
+            .step:last-child { padding-bottom: 0; }
+            .step::before { top: 2px; left: -6px; }
             .svc.feature, .svc.more { grid-column: auto; }
             section.block { padding: 90px 0; }
             .panel-copy { padding: 30px 24px 34px; }
@@ -476,6 +495,27 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .reveal { opacity: 1; transform: none; }
         }
+
+        /* ===== Night: every light surface goes dark. Brand-coloured panels keep their own light palette. ===== */
+        html[data-theme="dark"] { color-scheme: dark; --paper: #070B1F; --paper-2: #0D1330; --card: #0E1532; --ink: #E8EDFA; --muted: #98A3C2; --body: #C3CBE0; --line: rgba(255,255,255,0.09); }
+        html[data-theme="dark"] .status-live { color: #34D399; }
+        html[data-theme="dark"] .status-soon { color: #FBBF24; }
+        /* ===== Day: the dark hero becomes light ===== */
+        html[data-theme="light"] .hero { color: var(--ink); background: radial-gradient(900px 600px at 78% 38%, rgba(24,168,240,0.16) 0%, transparent 62%), radial-gradient(700px 500px at 8% 105%, rgba(42,63,184,0.1) 0%, transparent 60%), var(--paper); }
+        html[data-theme="light"] .hero .eyebrow { color: var(--blue); background: rgba(24,96,216,0.08); border-color: rgba(24,96,216,0.14); }
+        html[data-theme="light"] .hero .grad-text, html[data-theme="light"] .hero h1 .soft { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        html[data-theme="light"] .hero .btn-ghost { color: var(--ink); border-color: rgba(10,14,38,0.18); }
+        html[data-theme="light"] .hero .btn-ghost:hover { background: rgba(10,14,38,0.05); }
+        /* header text goes dark wherever it sits over a light area, transparent until scrolled */
+        header.light:not(.scrolled), header.site.light:not(.scrolled) { background: transparent; border-color: transparent; }
+        html[data-theme="dark"] { --dot: rgba(255,255,255,0.28); }
+        html[data-theme="dark"] .marquee-track span:nth-child(even) { -webkit-text-stroke-color: rgba(255,255,255,0.32); }
+        html[data-theme="dark"] .hero-marquee .marquee-track span:nth-child(even) { -webkit-text-stroke: 0; }
+        html[data-theme="dark"] .svc.feature { border-color: rgba(255,255,255,0.08); }
+        html[data-theme="light"] .hero-lead { color: var(--muted); }
+        html[data-theme="light"] .hero-marquee { border-top-color: var(--line); background: rgba(10,14,38,0.015); }
+        html[data-theme="light"] .hero-marquee .marquee-track span, html[data-theme="light"] .hero-marquee .marquee-track span:nth-child(even) { color: var(--muted); }
+
     </style>
 </head>
 <body>
@@ -774,28 +814,32 @@
                 </div>
                 <div class="side"><p>A simple, transparent process, whether we're building a CRM for your team or launching an app to the stores.</p></div>
             </div>
-            <div class="steps">
-                <div class="step reveal">
-                    <div class="big">01</div>
+            <ol class="steps reveal">
+                <li class="step">
+                    <span class="step-n">01</span>
                     <h3>Discover</h3>
                     <p>We learn how your team works today, agree what success looks like, and price the work before anything is built.</p>
-                </div>
-                <div class="step reveal">
-                    <div class="big">02</div>
+                    <div class="step-out"><small>You get</small><span>A written scope and a quote</span></div>
+                </li>
+                <li class="step">
+                    <span class="step-n">02</span>
                     <h3>Design</h3>
                     <p>Clickable prototypes and a technical plan, so you can see the product before it's built.</p>
-                </div>
-                <div class="step reveal">
-                    <div class="big">03</div>
+                    <div class="step-out"><small>You get</small><span>A prototype you can click through</span></div>
+                </li>
+                <li class="step">
+                    <span class="step-n">03</span>
                     <h3>Build &amp; launch</h3>
                     <p>Milestone-based delivery with testing, data migration and a clean go-live.</p>
-                </div>
-                <div class="step reveal">
-                    <div class="big">04</div>
+                    <div class="step-out"><small>You get</small><span>Working software at every milestone</span></div>
+                </li>
+                <li class="step">
+                    <span class="step-n">04</span>
                     <h3>Support &amp; grow</h3>
                     <p>Monitoring, updates and new features once you're live, so the software keeps up with your business.</p>
-                </div>
-            </div>
+                    <div class="step-out"><small>You get</small><span>The same team, after launch</span></div>
+                </li>
+            </ol>
 
             <div class="proven">
                 <div class="reveal">
@@ -921,7 +965,9 @@
         // Header background on scroll
         const header = document.getElementById('main-header');
         // Slides away while scrolling down, comes back on any scroll up, and turns light over light sections.
-        const darkZones = [...document.querySelectorAll('.hero, .products, footer')];
+        // Which areas are dark depends on the theme: by day the hero is light, by night everything is.
+        const zonesFor = () => document.documentElement.dataset.theme === 'light' ? [...document.querySelectorAll('.products, footer')] : null;
+        let darkZones = zonesFor();
         let lastY = window.scrollY, ticking = false;
         const onScroll = () => {
             ticking = false;
@@ -932,11 +978,12 @@
                 header.classList.toggle('tucked', y > lastY && y > 160 && !menuOpen);
                 lastY = y;
             }
-            header.classList.toggle('light', y > 30 && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
+            header.classList.toggle('light', !!darkZones && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
         };
         onScroll();
         window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
         header.addEventListener('focusin', () => header.classList.remove('tucked'));
+        document.addEventListener('themechange', () => { darkZones = zonesFor(); onScroll(); });
 
         // Mobile menu
         const toggle = document.getElementById('menu-toggle');
@@ -1102,6 +1149,7 @@
         function particleField(canvas, opts) {
             const ctx = canvas.getContext('2d');
             const o = Object.assign({ density: 0.00011, link: 120, color: '72,192,240', dots: ['92,206,250', '72,150,255', '120,140,255'], shape: false, mouse: true, speed: 0.25 }, opts);
+            const dayHero = () => o.shape && document.documentElement.dataset.theme === 'light';
             let w, h, dpr, pts = [], targets = [], fade = 1, running = true, mouse = { x: -9999, y: -9999 };
 
             // The AppCraft logo, traced from the artwork (units of the 357x350 source, centred on 180,175).
@@ -1134,7 +1182,9 @@
                         nodes.forEach(([x, y], i) => {
                             // indigo top-left to cyan bottom-right, as in the artwork
                             const t = Math.max(0, Math.min(1, ((x - cx) + (y - cy)) / (r * 2.4) + 0.5));
-                            out.push({ x, y, a: path.a, join: i > 0, c: `${Math.round(104 - 12 * t)},${Math.round(124 + 92 * t)},255` });
+                            out.push({ x, y, a: path.a, join: i > 0, c: dayHero()
+                                ? `${Math.round(42 - 18 * t)},${Math.round(63 + 105 * t)},${Math.round(184 + 56 * t)}`
+                                : `${Math.round(104 - 12 * t)},${Math.round(124 + 92 * t)},255` });
                         });
                     }
                 }
@@ -1157,7 +1207,7 @@
                     r: Math.random() * 1.6 + 0.6,
                     target: i < shapeN ? targets[i] : null,
                     phase: Math.random() * Math.PI * 2,
-                    c: i < shapeN ? targets[i].c : o.dots[i % o.dots.length]
+                    c: i < shapeN ? targets[i].c : (dayHero() ? ['24,140,230', '24,96,216', '42,63,184'] : o.dots)[i % o.dots.length]
                 }));
             }
 
@@ -1191,7 +1241,7 @@
                         if (a.target || b.target) continue; // the logo draws its own edges below
                         const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
                         if (d2 < L2) {
-                            ctx.strokeStyle = `rgba(${o.color},${(1 - d2 / L2) * 0.28})`;
+                            ctx.strokeStyle = `rgba(${dayHero() ? '24,96,216' : o.color},${(1 - d2 / L2) * 0.28})`;
                             ctx.lineWidth = 0.8;
                             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                         }
@@ -1225,6 +1275,7 @@
             // Reduced motion: one still frame with the logo already in place, redrawn on resize.
             const still = () => { pts.forEach(p => { if (p.target) { p.x = p.target.x; p.y = p.target.y; } }); running = true; frame(); running = false; };
             new ResizeObserver(() => { resize(); if (reduceMotion) still(); }).observe(canvas);
+            if (o.shape) document.addEventListener('themechange', () => { resize(); if (reduceMotion) still(); });
             resize();
             if (reduceMotion) { still(); return; }
             // Pause when off-screen to save battery.
@@ -1246,7 +1297,7 @@
             particleField(c, { density: 0.0012, link: 60, speed: 0.3, hover: true });
         });
         haloRing(document.querySelector('.founder-photo .halo'));
-        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more), .steps .step, .proof-list li').forEach(card => {
+        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more), .proof-list li').forEach(card => {
             const c = document.createElement('canvas');
             c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
             card.prepend(c);

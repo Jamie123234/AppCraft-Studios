@@ -5,7 +5,9 @@
     // Header: slides away while scrolling down, comes back on scroll up, turns light over light sections.
     const header = document.querySelector('header.site');
     if (header) {
-        const darkZones = [...document.querySelectorAll('.page-hero, .on-dark, footer.site')];
+        // Which areas are dark depends on the theme: by day the hero is light, by night everything is.
+        const zonesFor = () => document.documentElement.dataset.theme === 'light' ? [...document.querySelectorAll('.on-dark:not(.page-hero), footer.site')] : null;
+        let darkZones = zonesFor();
         const menu = document.getElementById('mobile-menu');
         let lastY = window.scrollY, ticking = false;
         const onScroll = () => {
@@ -17,11 +19,12 @@
                 header.classList.toggle('tucked', y > lastY && y > 160 && !menuOpen);
                 lastY = y;
             }
-            header.classList.toggle('light', y > 30 && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
+            header.classList.toggle('light', !!darkZones && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
         };
         onScroll();
         window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
         header.addEventListener('focusin', () => header.classList.remove('tucked'));
+        document.addEventListener('themechange', () => { darkZones = zonesFor(); onScroll(); });
     }
 
     // Mobile menu
@@ -78,6 +81,8 @@
     function particleField(canvas, opts) {
         const ctx = canvas.getContext('2d');
         const o = Object.assign({ density: 0.0001, link: 120, color: '72,192,240', dots: ['92,206,250', '72,150,255', '120,140,255'], mouse: true, speed: 0.25 }, opts);
+        const day = () => !!canvas.closest('.page-hero') && document.documentElement.dataset.theme === 'light';
+        const pal = () => day() ? { color: '24,96,216', dots: ['24,140,230', '24,96,216', '42,63,184'] } : o;
         let w, h, dpr, pts = [], running = true;
         const mouse = { x: -9999, y: -9999 };
 
@@ -92,7 +97,7 @@
                 x: Math.random() * w, y: Math.random() * h,
                 vx: (Math.random() - 0.5) * o.speed, vy: (Math.random() - 0.5) * o.speed,
                 r: Math.random() * 1.6 + 0.6,
-                c: o.dots[i % o.dots.length]
+                c: pal().dots[i % o.dots.length]
             }));
         }
 
@@ -117,7 +122,7 @@
                 for (let j = i + 1; j < pts.length; j++) {
                     const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
                     if (d2 < L2) {
-                        ctx.strokeStyle = `rgba(${o.color},${(1 - d2 / L2) * 0.28})`;
+                        ctx.strokeStyle = `rgba(${pal().color},${(1 - d2 / L2) * 0.28})`;
                         ctx.lineWidth = 0.8;
                         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
                     }
@@ -130,10 +135,12 @@
         const host = canvas.parentElement;
         host.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
         host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-        new ResizeObserver(resize).observe(canvas);
+        const still = () => { running = true; frame(); running = false; };
+        new ResizeObserver(() => { resize(); if (reduceMotion) still(); }).observe(canvas);
+        document.addEventListener('themechange', () => { resize(); if (reduceMotion) still(); });
         resize();
 
-        if (reduceMotion) { running = true; frame(); running = false; return; }
+        if (reduceMotion) { still(); return; }
         new IntersectionObserver(([e]) => {
             const was = running; running = e.isIntersecting;
             if (running && !was) requestAnimationFrame(frame);
