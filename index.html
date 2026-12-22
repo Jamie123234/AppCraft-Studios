@@ -11,879 +11,302 @@
     <link rel="icon" href="favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #080C24;
-            --navy-2: #0F1640;
-            --ink: #0A0E26;
-            --blue: #1860D8;
-            --blue-hover: #1848C0;
-            --sky: #5CC8F5;
-            --cyan: #18A8F0;
-            --royal: #183090;
-            --grad: linear-gradient(120deg, #18A8F0 0%, #1860D8 52%, #2A3FB8 100%);
-            --paper: #F3F5FA;
-            --paper-2: #E8EDF6;
-            --line: rgba(10, 14, 38, 0.09);
-            --muted: #566080;
-            --card: #FFFFFF;
-            --body: #3B4860;
-            --radius: 28px;
-            --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-            --sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
-            --ease: cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            font-family: var(--sans);
-            background: var(--paper);
-            color: var(--ink);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-        img { max-width: 100%; display: block; }
-        a { color: inherit; text-decoration: none; }
-        h1, h2, h3, h4 { margin: 0; letter-spacing: -0.03em; line-height: 1.05; }
-        p { margin: 0; }
-        .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
-
-        /* ---------- Shared bits ---------- */
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 9px;
-            font-size: 13px; font-weight: 600; letter-spacing: 0.01em;
-            color: var(--blue);
-            padding: 6px 14px 6px 8px; border-radius: 999px;
-            background: rgba(24, 96, 216, 0.08); border: 1px solid rgba(24, 96, 216, 0.14);
-        }
-        .eyebrow::before { content: ''; width: 16px; height: 16px; border-radius: 6px; background: var(--grad); transform: rotate(45deg) scale(0.72); box-shadow: 0 0 12px rgba(24,168,240,0.5); }
-        .on-dark .eyebrow { color: #CFEFFF; background: rgba(92,200,245,0.08); border-color: rgba(92,200,245,0.22); }
-        .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .on-dark .grad-text { background: linear-gradient(110deg, #7FDBFF 0%, #48A8FF 45%, #8C9BFF 100%); -webkit-background-clip: text; background-clip: text; }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            padding: 8px 8px 8px 22px;
-            border-radius: 999px;
-            font-weight: 600;
-            font-size: 15px;
-            transition: transform 0.35s var(--ease), background 0.25s, color 0.25s, box-shadow 0.35s;
-            white-space: nowrap;
-        }
-        .btn .arrow {
-            width: 34px; height: 34px;
-            border-radius: 50%;
-            display: grid; place-items: center;
-            transition: transform 0.35s var(--ease);
-        }
-        .btn:hover { transform: translateY(-2px); }
-        .btn:hover .arrow { transform: rotate(45deg); }
-        .btn-light { background: #fff; color: var(--navy); }
-        .btn-light .arrow { background: var(--navy); color: #fff; }
-        .btn-blue { background: var(--grad); color: #fff; box-shadow: 0 10px 30px rgba(24, 96, 216, 0.35); }
-        .btn-blue .arrow { background: rgba(255,255,255,0.18); }
-        .btn-blue:hover { box-shadow: 0 14px 36px rgba(24, 96, 216, 0.5); }
-        .btn-ghost { color: #fff; border: 1px solid rgba(255,255,255,0.22); padding: 8px 22px; min-height: 50px; }
-        .btn-ghost:hover { background: rgba(255,255,255,0.08); }
-        .btn-outline { border: 1px solid var(--line); background: var(--card); color: var(--ink); }
-        .btn-outline .arrow { background: var(--paper); }
-
-        .status {
-            display: inline-flex; align-items: center; gap: 7px;
-            font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
-            padding: 5px 11px; border-radius: 999px;
-        }
-        .status::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-        .status-live { color: #047857; background: rgba(16, 185, 129, 0.12); }
-        .status-live::before { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); animation: ping 2s infinite; }
-        .status-soon { color: #B45309; background: rgba(245, 158, 11, 0.14); }
-        @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.55); } 80%,100% { box-shadow: 0 0 0 7px rgba(16,185,129,0); } }
-
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
-        .reveal.is-visible { opacity: 1; transform: none; }
-
-        /* ---------- Header ---------- */
-        header {
-            position: fixed; inset: 0 0 auto; z-index: 50;
-            transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s, transform 0.4s var(--ease);
-            border-bottom: 1px solid transparent;
-        }
-        header.scrolled { background: rgba(8, 12, 36, 0.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: rgba(255,255,255,0.07); }
-        header.tucked { transform: translateY(-100%); }
-        header.light { background: rgba(243, 245, 250, 0.78); border-color: rgba(10,14,38,0.07); }
-        header.light .nav { color: var(--ink); }
-        header.light .nav-links a { color: rgba(10,14,38,0.62); }
-        header.light .nav-links a:hover, header.light .nav-links a[aria-current] { color: var(--ink); }
-        header.light .nav-links a::after { background: var(--blue); }
-        header.light .btn-light { background: var(--ink); color: #fff; }
-        header.light .btn-light .arrow { background: rgba(255,255,255,0.16); color: #fff; }
-        header.light .menu-btn { color: var(--ink); border-color: rgba(10,14,38,0.18); }
-        .nav { display: flex; align-items: center; justify-content: space-between; height: 84px; color: #fff; }
-        .brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; flex: none; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
-        .brand img { width: 36px; height: 36px; object-fit: contain; }
-        .nav-links { display: flex; gap: 34px; }
-        .nav-links a { font-size: 15px; color: rgba(255,255,255,0.72); position: relative; padding: 6px 0; transition: color 0.2s; }
-        .nav-links a:hover, .nav-links a[aria-current] { color: #fff; }
-        .nav-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 1.5px; background: var(--sky); transform: scaleX(0); transition: transform 0.35s var(--ease); }
-        .nav-links a:hover::after { transform: scaleX(1); }
-        .menu-btn { display: none; background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff; width: 44px; height: 44px; border-radius: 12px; cursor: pointer; }
-        .mobile-menu { display: none; }
-
-        /* ---------- Hero ---------- */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            min-height: 100svh;
-            background:
-                radial-gradient(900px 600px at 78% 38%, rgba(24,96,216,0.38) 0%, transparent 62%),
-                radial-gradient(700px 500px at 8% 105%, rgba(24,168,240,0.16) 0%, transparent 60%),
-                var(--navy);
-            color: #fff;
-            overflow: hidden;
-            display: flex; flex-direction: column;
-        }
-        #particles { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .hero-inner { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; padding: 130px 0 60px; pointer-events: none; }
-        .hero-inner a { pointer-events: auto; }
-        .hero-copy { max-width: 680px; }
-        .hero h1 { font-size: clamp(42px, 5.6vw, 78px); font-weight: 700; margin-top: 26px; }
-        .hero h1 .soft { display: block; padding-bottom: 0.08em; }
-        .hero-lead { margin-top: 28px; font-size: 19px; color: rgba(255,255,255,0.72); max-width: 540px; }
-        .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
-
-        /* ---------- Marquees ---------- */
-        .marquee { overflow: hidden; padding: 30px 0; margin-top: 70px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-        .marquee-track { display: flex; width: max-content; animation: slide 42s linear infinite; }
-        .marquee:hover .marquee-track { animation-play-state: paused; }
-        .marquee-track span { display: inline-flex; align-items: center; gap: 44px; padding-right: 44px; font-weight: 700; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: -0.03em; white-space: nowrap; color: var(--ink); }
-        .marquee-track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.2px rgba(10,14,38,0.35); }
-        .marquee-track span::after { content: ''; width: 18px; height: 18px; border-radius: 6px; background: var(--grad); transform: rotate(45deg) scale(0.8); box-shadow: 0 0 14px rgba(24,168,240,0.45); }
-        .marquee + section.block { padding-top: 70px; }
-        @keyframes slide { to { transform: translateX(-50%); } }
-        /* Hero ribbon: the stack our products are built on, scrolling the other way */
-        .hero-marquee { position: relative; z-index: 2; margin-top: 0; padding: 20px 0; border-top: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.015); }
-        .hero-marquee .marquee-track { animation-duration: 110s; animation-direction: reverse; }
-        .hero-marquee .marquee-track span { gap: 30px; padding-right: 30px; font-family: var(--mono); font-weight: 500; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(205, 222, 255, 0.72); }
-        .hero-marquee .marquee-track span:nth-child(even) { color: rgba(205, 222, 255, 0.72); -webkit-text-stroke: 0; }
-        .hero-marquee .marquee-track span::after { width: 6px; height: 6px; border-radius: 2px; box-shadow: none; transform: rotate(45deg); }
-
-        /* ---------- Sections ---------- */
-        section.block { padding: 130px 0; }
-        .section-head { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: end; margin-bottom: 64px; }
-        .section-head h2 { font-size: clamp(36px, 5vw, 64px); font-weight: 700; margin-top: 22px; }
-        .section-head h2 .soft { color: #8A96AB; }
-        .section-head .side { color: var(--muted); font-size: 17px; display: grid; gap: 22px; justify-items: start; }
-
-        /* ---------- Services ---------- */
-        .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-        .svc {
-            position: relative;
-            background: var(--card);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            padding: 34px 32px 32px;
-            min-height: 300px;
-            display: flex; flex-direction: column;
-            overflow: hidden;
-            transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s;
-        }
-        .svc:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(8,12,36,0.25); border-color: rgba(24,96,216,0.35); }
-        .svc .num { position: absolute; top: 26px; right: 30px; font-family: var(--mono); font-size: 13px; color: #A0A9B8; }
-        .svc .icon { width: 52px; height: 52px; border-radius: 16px; background: var(--navy); color: var(--sky); display: grid; place-items: center; margin-bottom: auto; transition: background 0.3s, color 0.3s; }
-        .svc:hover .icon { background: var(--blue); color: #fff; }
-        .svc h3 { font-size: 24px; font-weight: 700; margin-top: 46px; }
-        .svc p { color: var(--muted); margin-top: 12px; font-size: 15.5px; }
-        .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
-        .tags span { font-size: 12.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--body); }
-        .svc.feature { grid-column: span 2; background: var(--navy); color: #fff; border-color: transparent; }
-        .svc.feature p { color: rgba(255,255,255,0.7); }
-        .svc.feature .icon { background: var(--blue); color: #fff; }
-        .svc.feature .tags span { border-color: rgba(255,255,255,0.16); color: rgba(255,255,255,0.8); }
-        .svc.feature .num { color: rgba(255,255,255,0.4); }
-        .svc.more { grid-column: span 2; background: var(--blue); color: #fff; border-color: transparent; justify-content: space-between; }
-        .svc.more p { color: rgba(255,255,255,0.8); max-width: 460px; }
-        .svc.more h3 { margin-top: 0; }
-        .svc.more .btn { align-self: flex-start; margin-top: 26px; }
-        .svc.feature canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.55; pointer-events: none; }
-        .svc > *:not(canvas):not(.num) { position: relative; }
-        /* Services particles: a soft field behind the grid, a glow on the blue card, and a burst on hover for the white cards */
-        #services { position: relative; overflow: hidden; }
-        #services > .wrap { position: relative; }
-        .section-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 1;
-            -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 78%); mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 25%, transparent 78%); }
-        .svc .card-particles, .svc.more canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .svc .card-particles { opacity: 0; transition: opacity 0.5s var(--ease); }
-        .svc:hover .card-particles { opacity: 1; }
-        .svc.more canvas { opacity: 0.6; }
-
-        /* ---------- Product showcase ---------- */
-        .products { background: var(--navy); color: #fff; border-radius: 0 0 48px 48px; border-top: 1px solid rgba(255,255,255,0.06); }
-        .products .section-head .side { color: rgba(255,255,255,0.65); }
-        .products .section-head h2 .soft { color: rgba(255,255,255,0.4); }
-        .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
-        .tab {
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 8px 18px 8px 8px; border-radius: 999px;
-            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.75); font: 600 14.5px var(--sans); cursor: pointer;
-            transition: background 0.25s, color 0.25s, border-color 0.25s;
-        }
-        .tab img { width: 30px; height: 30px; border-radius: 9px; object-fit: contain; background: #fff; }
-        .tab:hover { color: #fff; background: rgba(255,255,255,0.09); }
-        .tab[aria-selected="true"] { background: #fff; color: var(--navy); border-color: #fff; }
-        .tab .dot { width: 7px; height: 7px; border-radius: 50%; background: #34D399; }
-        .tab .dot.soon { background: #FBBF24; }
-
-        .panel {
-            display: none;
-            grid-template-columns: 1.2fr 1fr;
-            border-radius: 36px;
-            overflow: hidden;
-            background: var(--accent-bg);
-            --ink: #0A0E26; --muted: #566080; --body: #3B4860; --line: rgba(10,14,38,0.09);
-            color: var(--ink);
-        }
-        .panel.active { display: grid; animation: panelIn 0.6s var(--ease); }
-        @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-        /* Side media column. Videos are rendered at 3:4 to fill it edge to edge. */
-        .panel-media { position: relative; min-width: 0; min-height: 520px; background: var(--accent-media); overflow: hidden; }
-        .panel-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-        .panel-media .ambient { display: none; }
-
-        .panel-copy { padding: 52px 48px; display: flex; flex-direction: column; justify-content: center; }
-        .panel-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-        .panel-top img { width: 52px; height: 52px; border-radius: 15px; object-fit: contain; box-shadow: 0 6px 18px rgba(0,0,0,0.08); background: #fff; }
-        .panel-cat { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-top: 24px; }
-        .panel h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 700; margin-top: 12px; }
-        .panel-lead { color: #46536A; margin-top: 16px; font-size: 16.5px; }
-        .feats { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid rgba(8,12,36,0.1); }
-        .feats li { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 0; border-bottom: 1px solid rgba(8,12,36,0.1); font-size: 15px; color: #3B4860; }
-        .feats li b { color: var(--ink); font-weight: 700; }
-        .feats li .n { font-family: var(--mono); font-size: 12px; color: var(--accent); padding-top: 3px; }
-        .panel-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-        .panel-actions .btn-acc { background: var(--accent-btn, var(--accent)); color: var(--accent-btn-fg, #fff); }
-        .panel-actions .btn-acc .arrow { background: rgba(255,255,255,0.2); }
-
-        .p-slip { --accent: #0260C0; --accent-bg: #EEF5FF; --accent-media: #DCEBFF; --accent-glow: rgba(2,96,192,0.35); }
-        .p-fin { --accent: #B8923F; --accent-bg: #FBF7EC; --accent-media: #0A1128; --accent-glow: rgba(212,179,106,0.4); --accent-btn: #0A1128; --accent-btn-fg: #F0DA9A; }
-        .p-up { --accent: #DE0442; --accent-bg: #FFF4F6; --accent-media: #FFE1E8; --accent-glow: rgba(222,4,66,0.3); }
-        .p-crave { --accent: #E5604E; --accent-bg: #FFF2EF; --accent-media: radial-gradient(120% 90% at 90% 70%, #7A2D27 0%, #3A1513 48%, #240D0C 100%); --accent-glow: rgba(255,127,110,0.28); }
-        .p-raf { --accent: #B8431B; --accent-bg: #FBF7F1; --accent-media: radial-gradient(70% 60% at 12% 8%, #3A2018 0%, transparent 70%), radial-gradient(60% 50% at 92% 96%, #1C2B25 0%, transparent 70%), #16181A; --accent-glow: rgba(184,67,27,0.22); }
-        .p-afri { --accent: #A47A2B; --accent-bg: #FAF6EC; --accent-media: #121A14; --accent-glow: rgba(212,163,70,0.35); --accent-btn: #121A14; --accent-btn-fg: #F0CF85; }
-
-
-        /* ---------- Process ---------- */
-        .process { padding-top: 0; }
-        .proof-list li:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -30px rgba(8,12,36,0.25); border-color: rgba(24,96,216,0.3); }
-        .proof-list li > *:not(canvas) { position: relative; }
-        .proof-list li .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
-        .proof-list li:hover .card-particles { opacity: 1; }
-        /* Process: one timeline that draws itself in, four stops, and what each stop hands over */
-        .steps { list-style: none; margin: 0; padding: 0; position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
-        .steps::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) 0.2s; }
-        .steps.is-visible::before { transform: scaleX(1); }
-        .step { position: relative; display: flex; flex-direction: column; padding: 38px 34px 0 0; }
-        .step::before { content: ''; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--dot, #C3CCDD); transition: background 0.4s, border-color 0.4s; }
-        .steps.is-visible .step::before { background: var(--blue); border-color: var(--paper); box-shadow: 0 0 0 4px rgba(24,96,216,0.14); }
-        .steps.is-visible .step:nth-child(2)::before { transition-delay: 0.6s; }
-        .steps.is-visible .step:nth-child(3)::before { transition-delay: 1s; }
-        .steps.is-visible .step:nth-child(4)::before { transition-delay: 1.4s; }
-        .step-n { font-family: var(--mono); font-size: 13px; color: var(--blue); letter-spacing: 0.04em; }
-        .step h3 { font-size: 24px; font-weight: 700; margin-top: 10px; }
-        .step p { margin-top: 12px; color: var(--muted); font-size: 15.5px; }
-        .step-out { margin-top: auto; padding-top: 22px; }
-        .step-out small { display: block; padding-top: 16px; border-top: 1px dashed var(--line); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #8A93A8; }
-        .step-out span { display: block; margin-top: 6px; font-size: 15px; font-weight: 600; color: var(--ink); }
-
-        /* ---------- Principles ---------- */
-        .proven { margin-top: 80px; display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 48px; align-items: start; }
-        .proven h3 { font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; margin-top: 18px; }
-        .proven > div > p { color: var(--muted); margin-top: 14px; font-size: 16px; }
-        .proof-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-        .proof-list li { position: relative; overflow: hidden; transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), border-color 0.3s; display: grid; grid-template-columns: 46px 1fr; gap: 16px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-        .proof-list img { width: 46px; height: 46px; border-radius: 13px; object-fit: contain; background: #fff; box-shadow: 0 6px 16px rgba(8,12,36,0.08); }
-        .proof-list h4 { font-size: 16.5px; letter-spacing: -0.01em; }
-        .proof-list p { font-size: 14px; color: var(--muted); margin-top: 4px; }
-        .proof-list small { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 600; color: var(--blue); }
-
-        /* ---------- Founder ---------- */
-        .founder-section { position: relative; overflow: hidden; background: var(--paper); padding-bottom: 110px; }
-        .founder-section > .wrap { position: relative; }
-        .founder-photo canvas.halo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
-        .founder-facts li { position: relative; overflow: hidden; transition: border-color 0.3s, background 0.3s; }
-        .founder-facts li > *:not(canvas) { position: relative; }
-        .founder-facts li:hover { border-color: rgba(92,200,245,0.35); background: rgba(92,200,245,0.06); }
-        .founder-facts .card-particles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 0.5s var(--ease); }
-        .founder-facts li:hover .card-particles { opacity: 1; }
-        .founder {
-            position: relative; overflow: hidden;
-            display: grid; grid-template-columns: 0.95fr 1.05fr; align-items: stretch;
-            min-height: 560px;
-            border-radius: 40px;
-            background: radial-gradient(700px 500px at 22% 45%, rgba(24,96,216,0.42) 0%, transparent 64%), var(--navy);
-            color: #fff;
-        }
-        .founder canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .founder > *:not(canvas) { position: relative; }
-        .founder-photo { position: relative; display: flex; align-items: center; justify-content: center; min-height: 460px; padding: 48px 24px; }
-        /* Circular portrait: cut-out photo sits inside a lit disc, shoulders clipped by the circle */
-        .portrait { position: relative; z-index: 1; width: min(84%, 420px); aspect-ratio: 1; }
-        .portrait::before {
-            content: ''; position: absolute; inset: -22px; border-radius: 50%;
-            border: 1px solid rgba(92,200,245,0.2);
-            box-shadow: 0 0 0 26px rgba(92,200,245,0.035), 0 0 0 54px rgba(92,200,245,0.02);
-        }
-        .portrait-disc {
-            position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
-            background: radial-gradient(circle at 50% 38%, #2C66D6 0%, #1A3F86 42%, #102A57 72%, #0C1F3E 100%);
-            box-shadow: inset 0 0 0 1px rgba(92,200,245,0.35), 0 30px 80px -20px rgba(24,96,216,0.45);
-            -webkit-mask-image: -webkit-radial-gradient(white, black); /* keeps the clip crisp in Safari */
-        }
-        .portrait-disc picture { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 94%; display: block; }
-        .portrait-disc img {
-            display: block; width: 100%; height: auto;
-            filter: drop-shadow(-5px -2px 12px rgba(92,200,245,0.3));
-        }
-        .founder-glow { position: absolute; z-index: 0; width: 70%; aspect-ratio: 1; border-radius: 50%; left: 15%; top: 50%; transform: translateY(-50%); background: radial-gradient(circle, rgba(24,96,216,0.45), transparent 66%); filter: blur(20px); }
-        .founder-initials { display: none; }
-        .founder-photo.no-photo .portrait { display: none; }
-        .founder-photo.no-photo { align-items: center; }
-        .founder-photo.no-photo .founder-initials {
-            display: grid; place-items: center; width: 220px; height: 220px; border-radius: 50%;
-            border: 1px solid rgba(92,200,245,0.35); font-size: 72px; font-weight: 700; letter-spacing: -0.04em; color: var(--sky);
-            background: rgba(255,255,255,0.03); position: relative; z-index: 1;
-        }
-        .founder-copy { padding: 64px 60px 56px 24px; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
-        .founder blockquote { margin: 24px 0 0; font-size: clamp(24px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; }
-        .founder blockquote .soft { color: rgba(255,255,255,0.58); }
-        .founder-meta { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,0.12); }
-        .founder-meta b { display: block; font-size: 19px; }
-        .founder-meta small { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sky); }
-        .founder-facts { list-style: none; padding: 0; margin: 34px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-        .founder-facts li { min-width: 0; overflow-wrap: break-word; hyphens: auto; }
-        .founder-facts li { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 16px 18px; }
-        .founder-facts b { display: block; font-size: 30px; font-weight: 700; letter-spacing: -0.04em; }
-        .founder-facts span { font-size: 13px; color: rgba(255,255,255,0.6); }
-
-        /* ---------- CTA ---------- */
-        .cta {
-            position: relative; overflow: hidden;
-            background: radial-gradient(800px 500px at 100% 0%, rgba(24,168,240,0.32), transparent 60%), radial-gradient(700px 500px at 0% 100%, rgba(42,63,184,0.45), transparent 60%), var(--navy); color: #fff;
-            border-radius: 40px; padding: 90px 64px;
-            display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end;
-        }
-        .cta canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-        .cta > *:not(canvas) { position: relative; }
-        .cta h2 { font-size: clamp(36px, 5vw, 62px); font-weight: 700; margin-top: 22px; }
-        .cta h2 .soft { color: inherit; }
-        .cta p { color: rgba(255,255,255,0.7); font-size: 17px; }
-        .cta .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-
-        /* ---------- Footer ---------- */
-        footer { position: relative; background: #050818; color: #fff; margin-top: 130px; }
-        footer::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--grad); opacity: 0.8; }
-        .foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; padding: 80px 0 50px; }
-        .foot-grid p { color: rgba(255,255,255,0.55); font-size: 14.5px; margin-top: 18px; max-width: 340px; }
-        .foot-grid h5 { margin: 0 0 18px; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
-        .foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 11px; font-size: 14.5px; }
-        .foot-grid ul a { color: rgba(255,255,255,0.75); transition: color 0.2s; }
-        .foot-grid ul a:hover { color: #fff; }
-        .foot-grid ul small { font-size: 11px; color: #FBBF24; margin-left: 6px; }
-        .foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; border-top: 1px solid rgba(255,255,255,0.08); padding: 26px 0 34px; font-size: 13px; color: rgba(255,255,255,0.45); }
-        .foot-bottom nav { display: flex; gap: 24px; }
-        .foot-bottom a:hover { color: #fff; }
-
-        /* ---------- Responsive ---------- */
-        /* Product panels: side-by-side only while the media column stays close to the videos' 3:4 shape */
-        @media (max-width: 1180px) {
-            .panel { grid-template-columns: 1fr !important; }
-            .panel-media { order: -1; width: 100%; height: clamp(520px, 74vh, 780px); min-height: 0; margin: 0; border-radius: 0; }
-            .panel-media video { left: 50%; right: auto; width: auto; aspect-ratio: 3 / 4; transform: translateX(-50%); box-shadow: 0 0 90px rgba(0,0,0,0.35); }
-            .panel-media .ambient { display: block; position: absolute; inset: -10%; width: 120%; height: 120%; background: center / cover no-repeat; filter: blur(46px) saturate(1.35); opacity: 0.95; }
-        }
-        @media (max-width: 1060px) {
-            .nav-links, .nav .btn { display: none; }
-            .menu-btn { display: grid; place-items: center; }
-            .mobile-menu.open { display: grid; gap: 4px; padding: 10px 24px 24px; background: rgba(8,12,36,0.96); backdrop-filter: blur(14px); }
-            .mobile-menu a { color: #fff; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 600; }
-            header:has(.mobile-menu.open) { background: rgba(8,12,36,0.96); }
-        }
-        @media (max-width: 760px) {
-            .panel-media { height: auto; aspect-ratio: 3 / 4; }
-            .panel-media video { left: 0; width: 100%; transform: none; box-shadow: none; }
-            .panel-media .ambient { display: none; }
-        }
-        @media (max-width: 1080px) {
-            .services-grid { grid-template-columns: repeat(2, 1fr); }
-            .svc.more { grid-column: auto; }
-            .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; border-top: 0; }
-            .steps::before { display: none; }
-            .step { border-top: 1px solid var(--line); }
-            .proven { grid-template-columns: 1fr; gap: 28px; }
-                .cta { grid-template-columns: 1fr; padding: 64px 40px; }
-            .founder { grid-template-columns: minmax(0, 1fr); }
-            .founder-photo { min-height: 0; padding: 52px 24px 28px; }
-            .founder-copy { padding: 8px 40px 52px; }
-            .foot-grid { grid-template-columns: 1fr 1fr; }
-        }
-        @media (max-width: 760px) {
-            .section-head { grid-template-columns: 1fr; }
-            .foot-grid { grid-template-columns: 1fr 1fr; gap: 44px 24px; padding: 64px 0 44px; }
-            .foot-grid > div:first-child { grid-column: 1 / -1; }
-            .foot-grid p { max-width: 420px; }
-            .foot-bottom { flex-direction: column; gap: 14px; }
-            .services-grid, .proof-list { grid-template-columns: 1fr; }
-            .steps { grid-template-columns: minmax(0, 1fr); row-gap: 0; margin-left: 5px; border-left: 1px solid var(--line); }
-            .step { border-top: 0; padding: 0 0 36px 28px; }
-            .step:last-child { padding-bottom: 0; }
-            .step::before { top: 2px; left: -6px; }
-            .svc.feature, .svc.more { grid-column: auto; }
-            section.block { padding: 90px 0; }
-            .panel-copy { padding: 30px 24px 34px; }
-            .panel { border-radius: 26px; }
-                .cta { padding: 52px 26px; border-radius: 30px; }
-            .founder { border-radius: 30px; }
-            .founder-copy { padding: 0 26px 40px; }
-            .founder-facts { gap: 8px; }
-            .founder-facts li { padding: 12px 11px; }
-            .founder-facts b { font-size: 24px; }
-            .founder-facts span { font-size: 12px; line-height: 1.45; display: block; }
-            .founder blockquote { overflow-wrap: break-word; }
-        }
-        @media (max-width: 440px) {
-            .founder-facts { grid-template-columns: minmax(0, 1fr); }
-            .founder-facts li { display: flex; align-items: baseline; gap: 14px; padding: 12px 16px; }
-            .founder-facts b { flex: none; min-width: 1.1em; }
-            .founder-facts span { font-size: 13px; }
-            .products { border-radius: 0 0 32px 32px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-            .reveal { opacity: 1; transform: none; }
-        }
-
-        /* ===== Night: every light surface goes dark. Brand-coloured panels keep their own light palette. ===== */
-        html[data-theme="dark"] { color-scheme: dark; --paper: #070B1F; --paper-2: #0D1330; --card: #0E1532; --ink: #E8EDFA; --muted: #98A3C2; --body: #C3CBE0; --line: rgba(255,255,255,0.09); }
-        html[data-theme="dark"] .status-live { color: #34D399; }
-        html[data-theme="dark"] .status-soon { color: #FBBF24; }
-        /* ===== Day: the dark hero becomes light ===== */
-        html[data-theme="light"] .hero { color: var(--ink); background: radial-gradient(900px 600px at 78% 38%, rgba(24,168,240,0.16) 0%, transparent 62%), radial-gradient(700px 500px at 8% 105%, rgba(42,63,184,0.1) 0%, transparent 60%), var(--paper); }
-        html[data-theme="light"] .hero .eyebrow { color: var(--blue); background: rgba(24,96,216,0.08); border-color: rgba(24,96,216,0.14); }
-        html[data-theme="light"] .hero .grad-text, html[data-theme="light"] .hero h1 .soft { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        html[data-theme="light"] .hero .btn-ghost { color: var(--ink); border-color: rgba(10,14,38,0.18); }
-        html[data-theme="light"] .hero .btn-ghost:hover { background: rgba(10,14,38,0.05); }
-        /* header text goes dark wherever it sits over a light area, transparent until scrolled */
-        header.light:not(.scrolled), header.site.light:not(.scrolled) { background: transparent; border-color: transparent; }
-        html[data-theme="dark"] { --dot: rgba(255,255,255,0.28); }
-        html[data-theme="dark"] .marquee-track span:nth-child(even) { -webkit-text-stroke-color: rgba(255,255,255,0.32); }
-        html[data-theme="dark"] .hero-marquee .marquee-track span:nth-child(even) { -webkit-text-stroke: 0; }
-        html[data-theme="dark"] .svc.feature { border-color: rgba(255,255,255,0.08); }
-        html[data-theme="light"] .hero-lead { color: var(--muted); }
-        html[data-theme="light"] .hero-marquee { border-top-color: var(--line); background: rgba(10,14,38,0.015); }
-        html[data-theme="light"] .hero-marquee .marquee-track span, html[data-theme="light"] .hero-marquee .marquee-track span:nth-child(even) { color: var(--muted); }
-
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
     <link rel="stylesheet" href="assets/shared.css">
+    <link rel="stylesheet" href="assets/home.css">
+    <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="home">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Header -->
-    <header id="main-header">
+    <header class="site" id="main-header">
         <div class="wrap nav">
             <a href="/" class="brand">
-                <img src="appcraft_studios.png" alt="AppCraft Studios logo">
+                <img src="assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main">
-                <a href="#products">Products</a>
-                <a href="#services">Services</a>
-                <a href="#process">Process</a>
-                <a href="#founder">Founder</a>
-                <a href="./pages/contact.html">Contact</a>
-            </nav>
-            <a href="./pages/contact.html" class="btn btn-light">Start a project
+            <nav class="nav-links" aria-label="Main"><a href="#services">What we do</a><a href="#process">How we work</a><a href="#products">Products</a><a href="#founder">About</a><a href="./pages/contact.html">Contact</a></nav>
+            <a href="#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
             <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
-            <a href="#products">Products</a>
-            <a href="#services">Services</a>
-            <a href="#process">Process</a>
-            <a href="#founder">Founder</a>
-            <a href="./pages/contact.html">Contact</a>
-        </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="#services">What we do</a><a href="#process">How we work</a><a href="#products">Products</a><a href="#founder">About</a><a href="#estimate">Price a project</a><a href="./pages/contact.html">Contact</a></nav>
     </header>
 
     <main id="main">
-    <!-- Hero -->
-    <section class="hero on-dark">
-        <canvas id="particles" aria-hidden="true"></canvas>
-        <div class="wrap hero-inner">
-            <div class="hero-copy">
-                <h1>We build software <span class="soft grad-text">that runs businesses.</span></h1>
-                <p class="hero-lead">CRMs, accounting integrations, AI document processing and mobile apps, designed, built and run in production. Four of our own products are live, and the same team builds yours.</p>
-                <div class="hero-actions">
-                    <a href="./pages/contact.html" class="btn btn-blue">Start a project
-                        <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                    </a>
-                    <a href="#products" class="btn btn-ghost">See our products</a>
+        <!-- Hero -->
+        <section class="hero">
+            <canvas data-field="logo" aria-hidden="true"></canvas>
+            <div class="hero-in">
+                <div class="hero-copy">
+                    <h1>Tell us what slows your business down. <span>We’ll build the fix.</span></h1>
+                    <p>AppCraft is a software studio. We design, build and look after CRMs, apps, integrations and accounting systems for businesses.</p>
+                    <div class="hero-actions"><a class="pill pill-blue" href="#estimate">Price your project</a><a class="underlined" href="#process">How we work</a></div>
                 </div>
+                <div class="hero-mark" data-mark aria-hidden="true"></div>
             </div>
-        </div>
-        <div class="marquee hero-marquee" aria-hidden="true">
-            <div class="marquee-track"><span>Flutter</span><span>Dart</span><span>Swift</span><span>Kotlin</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Python</span><span>Flask</span><span>Google Cloud (GCP)</span><span>Firebase</span><span>Firestore</span><span>Vertex AI</span><span>Gemini</span><span>Document AI</span><span>AWS</span><span>Vercel</span><span>Supabase</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Playwright</span><span>RevenueCat</span><span>Twilio</span><span>Resend</span><span>Xero</span><span>Sage</span><span>Microsoft 365</span><span>Apple Health</span><span>Health Connect</span><span>LoRa mesh</span><span>Flutter</span><span>Dart</span><span>Swift</span><span>Kotlin</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Python</span><span>Flask</span><span>Google Cloud (GCP)</span><span>Firebase</span><span>Firestore</span><span>Vertex AI</span><span>Gemini</span><span>Document AI</span><span>AWS</span><span>Vercel</span><span>Supabase</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span><span>Playwright</span><span>RevenueCat</span><span>Twilio</span><span>Resend</span><span>Xero</span><span>Sage</span><span>Microsoft 365</span><span>Apple Health</span><span>Health Connect</span><span>LoRa mesh</span></div>
-        </div>
-    </section>
+        </section>
+        <div class="roll" aria-hidden="true"><div class="roll-track"><span>CRM systems</span><span>Mobile apps</span><span>Integrations</span><span>Accounting systems</span><span>Custom software</span><span>Websites</span><span>AI automation</span><span>Dashboards</span><span>CRM systems</span><span>Mobile apps</span><span>Integrations</span><span>Accounting systems</span><span>Custom software</span><span>Websites</span><span>AI automation</span><span>Dashboards</span></div></div>
 
-    <!-- Products -->
-    <section class="block products on-dark" id="products">
-        <div class="wrap">
-            <div class="section-head reveal">
-                <div>
-                    <span class="eyebrow">Our products</span>
-                    <h2>Products we build, <span class="soft">launch and run ourselves.</span></h2>
-                </div>
-                <div class="side">
-                    <p>Four products are live in production and two more are on the way. Pick one to explore.</p>
-                    <a href="./pages/products.html" class="btn btn-ghost">All products</a>
-                </div>
-            </div>
-
-            <div class="tabs reveal" role="tablist" aria-label="Products">
-                <button class="tab" role="tab" aria-selected="true" aria-controls="p-slip" id="t-slip"><img src="Slip-Scan-Icon.png" alt="">Slip-Scan<span class="dot"></span></button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="p-fin" id="t-fin"><img src="finyang-logo.svg" alt="">FinYang AI<span class="dot"></span></button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="p-up" id="t-up"><img src="upbook-icon.svg" alt="">Upbook<span class="dot"></span></button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="p-crave" id="t-crave"><img src="crave-match.png" alt="">CraveMatch<span class="dot"></span></button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="p-raf" id="t-raf"><img src="rafiki-icon.svg" alt="">Rafiki<span class="dot soon"></span></button>
-                <button class="tab" role="tab" aria-selected="false" aria-controls="p-afri" id="t-afri"><img src="afribush-icon.png" alt="">AfriBush<span class="dot soon"></span></button>
-            </div>
-
-            <!-- Slip-Scan -->
-            <article class="panel p-slip active" id="p-slip" role="tabpanel" aria-labelledby="t-slip">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="Slip-Scan-Icon.png" alt="Slip-Scan logo"><span class="status status-live">Live</span></div>
-                    <span class="panel-cat">Slip-Scan · Expense automation</span>
-                    <h3>Receipts and invoices, captured and synced automatically.</h3>
-                    <p class="panel-lead">AI receipt and invoice OCR that pulls out line items, tax and merchant details, then syncs them straight to your accounting software.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>Line-item accuracy.</b> Captures taxes, totals and merchant metadata with high fidelity.</span></li>
-                        <li><span class="n">02</span><span><b>Accounting sync.</b> Direct sync to Xero, Sage and team dashboards.</span></li>
-                        <li><span class="n">03</span><span><b>Approval flows.</b> Multi-tier approvals so spending is checked before it's posted.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="./pages/slip-scan.html" class="btn btn-acc">Explore Slip-Scan <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                    </div>
-                </div>
-                <div class="panel-media"><video src="videos/slip-scan-side.mp4" muted loop playsinline preload="none" poster="videos/slip-scan-side-poster.jpg" aria-label="Slip-Scan promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
-            </article>
-
-            <!-- FinYang -->
-            <article class="panel p-fin" id="p-fin" role="tabpanel" aria-labelledby="t-fin">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="finyang-logo.svg" alt="FinYang AI logo"><span class="status status-live">Live</span></div>
-                    <span class="panel-cat">FinYang AI · Financial intelligence</span>
-                    <h3>Bank statements to credit decisions, in minutes.</h3>
-                    <p class="panel-lead">Turns multi-month, multi-account PDF bank statements into decision-ready credit memos, for any bank in any country.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>Reconciled to the cent.</b> Opening, closing and turnover figures checked against the bank's own printed totals.</span></li>
-                        <li><span class="n">02</span><span><b>Parallel AI credit auditor.</b> Cross-audits trading inflows, recurring debt and conduct risk signals.</span></li>
-                        <li><span class="n">03</span><span><b>Pre- and post-deal DSCR.</b> Debt-service coverage ratios and 12-month servicing schedules.</span></li>
-                        <li><span class="n">04</span><span><b>60+ countries.</b> Voice and chat Q&amp;A, with Excel, Word and PowerPoint exports.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="https://finyang.net/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit FinYang <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                        <a href="./pages/products.html#finyang" class="btn btn-outline">Product details</a>
-                    </div>
-                </div>
-                <div class="panel-media"><video src="videos/finyang-side.mp4" muted loop playsinline preload="none" poster="videos/finyang-side-poster.jpg" aria-label="FinYang AI promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
-            </article>
-
-            <!-- Upbook -->
-            <article class="panel p-up" id="p-up" role="tabpanel" aria-labelledby="t-up">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="upbook-icon.svg" alt="Upbook logo"><span class="status status-live">Live</span></div>
-                    <span class="panel-cat">Upbook · AI accounting layer</span>
-                    <h3>Your accounting system, without the accounting.</h3>
-                    <p class="panel-lead">Run your books in plain English on top of Xero, Sage and Microsoft 365. Upbook reconciles, chases and tidies, and checks with you before anything important.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>Plain-English bookkeeping.</b> Works inside Xero, Sage and Microsoft 365, with nothing to migrate.</span></li>
-                        <li><span class="n">02</span><span><b>Payment and invoice matching.</b> Multi-currency matching, plus scheduled chasing of late payers.</span></li>
-                        <li><span class="n">03</span><span><b>Full audit trail.</b> Approval limits, look-but-don't-touch mode and one-click undo.</span></li>
-                        <li><span class="n">04</span><span><b>Connected ecosystem.</b> Slip-Scan, Slack, an MCP server, and web, iOS and Android apps.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit Upbook <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                        <a href="./pages/products.html#upbook" class="btn btn-outline">Product details</a>
-                    </div>
-                </div>
-                <div class="panel-media"><video src="videos/upbook-side.mp4" muted loop playsinline preload="none" poster="videos/upbook-side-poster.jpg" aria-label="Upbook promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
-            </article>
-
-            <!-- CraveMatch -->
-            <article class="panel p-crave" id="p-crave" role="tabpanel" aria-labelledby="t-crave">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="crave-match.png" alt="CraveMatch logo"><span class="status status-live">Live</span></div>
-                    <span class="panel-cat">CraveMatch · Vitality, nutrition &amp; fitness</span>
-                    <h3>Swipe dinner. Eat well. Move well.</h3>
-                    <p class="panel-lead">A personal vitality system for iPhone and Android, combining daily vitality scoring, live AI meal scanning, guided workouts, smart fridge matching and 1,200+ recipes.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>Phone and wearable sync.</b> Apple Health and Health Connect (Samsung Health, Fitbit, Garmin, Oura and more), with readings kept on-device.</span></li>
-                        <li><span class="n">02</span><span><b>Vitality score and meal scanner.</b> One daily score plus a live camera that labels calories and macros.</span></li>
-                        <li><span class="n">03</span><span><b>Guided workouts.</b> Sessions picked for today, with rep counting, timers and optional cycle-aware plans.</span></li>
-                        <li><span class="n">04</span><span><b>Smart fridge.</b> Scan what you have, cook from 1,200+ recipes and build one-tap grocery lists.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit CraveMatch <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                        <a href="./pages/products.html#crave-match" class="btn btn-outline">Product details</a>
-                    </div>
-                </div>
-                <a href="https://cravematch.app" target="_blank" rel="noopener noreferrer" class="panel-media phones" aria-label="Visit CraveMatch"><img class="ph-back-l" src="assets/img/cravematch-swipe.webp" alt="CraveMatch recipe swiping" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-back-r" src="assets/img/cravematch-fridge.webp" alt="CraveMatch smart fridge" width="620" height="1348" loading="lazy" decoding="async"><img class="ph-front" src="assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" width="620" height="1348" loading="lazy" decoding="async"></a>
-            </article>
-
-            <!-- Rafiki -->
-            <article class="panel p-raf" id="p-raf" role="tabpanel" aria-labelledby="t-raf">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="rafiki-icon.svg" alt="Rafiki logo"><span class="status status-soon">Coming soon</span></div>
-                    <span class="panel-cat">Rafiki · Offline SMS AI</span>
-                    <h3>AI across Africa. No internet required.</h3>
-                    <p class="panel-lead">Text a local number from any keypad phone or smartphone and get fast, practical AI answers over plain SMS, with no data bundle, app or account needed.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>No internet or app.</b> Works over standard GSM SMS with no downloads, Wi-Fi or sign-ups.</span></li>
-                        <li><span class="n">02</span><span><b>Tool-calling SMS AI.</b> Live FX, weather, arithmetic, reminders and factual lookups.</span></li>
-                        <li><span class="n">03</span><span><b>Practical daily help.</b> Exam revision, crop care, small-business margins and African languages.</span></li>
-                        <li><span class="n">04</span><span><b>29 country presets.</b> Starting in South Africa (+27), with Angola (+244) next.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit Rafiki <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                        <a href="./pages/products.html#rafiki" class="btn btn-outline">Product details</a>
-                    </div>
-                </div>
-                <div class="panel-media sms"><div class="sms-thread" role="img" aria-label="Example text conversation with Rafiki"><div class="sms-head"><img src="rafiki-icon.svg" alt=""><div><b>Rafiki</b><small>Plain SMS</small></div><em>0 KB data</em></div><p class="me" style="--i:0">Paid 800 for 20kg maize. Fair retail price?</p><p class="bot" style="--i:1">40 per kg. With a mark-up, perhaps 50 to 55.</p><p class="me" style="--i:2">Cabbage leaves are yellow. What should I do?</p><p class="bot" style="--i:3">Too much water, or a nutrient issue. Has it rained a lot?</p><p class="me" style="--i:4">Give me an algebra question.</p><p class="bot" style="--i:5">Solve 2(x-3)=10. Text your answer, or NEXT.</p></div></div>
-            </article>
-
-            <!-- AfriBush -->
-            <article class="panel p-afri" id="p-afri" role="tabpanel" aria-labelledby="t-afri">
-                <div class="panel-copy">
-                    <div class="panel-top"><img src="afribush-icon.png" alt="AfriBush logo"><span class="status status-soon">Launching 2026</span></div>
-                    <span class="panel-cat">AfriBush · Wilderness OS &amp; LoRa mesh</span>
-                    <h3>Where the signal ends, the safari begins.</h3>
-                    <p class="panel-lead">A wilderness operating system and companion hardware mesh for navigating, tracking and protecting wildlife with no cell towers and no roaming fees.</p>
-                    <ul class="feats">
-                        <li><span class="n">01</span><span><b>Offline satellite maps.</b> Reserve map bundles for Greater Kruger, Sabi Sand, Mara and Serengeti.</span></li>
-                        <li><span class="n">02</span><span><b>15 km LoRa mesh.</b> A clip-on radio puck for voice memos, convoy chat and SOS beacons.</span></li>
-                        <li><span class="n">03</span><span><b>Bush ID.</b> Whisker-spot identification that runs smoothly on low-spec field handsets.</span></li>
-                        <li><span class="n">04</span><span><b>Conservation first.</b> Location blackouts for endangered species, and 10% of proceeds to anti-poaching units.</span></li>
-                    </ul>
-                    <div class="panel-actions">
-                        <a href="https://afribush.com/" target="_blank" rel="noopener noreferrer" class="btn btn-acc">Visit AfriBush <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                        <a href="./pages/products.html#afribush" class="btn btn-outline">Product details</a>
-                    </div>
-                </div>
-                <div class="panel-media"><video src="videos/afribush-side.mp4" muted loop playsinline preload="none" poster="videos/afribush-side-poster.jpg" aria-label="AfriBush promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
-            </article>
-
-        </div>
-    </section>
-
-    <div class="marquee" aria-hidden="true">
-        <div class="marquee-track"><span>Custom software</span><span>Mobile apps</span><span>CRM systems</span><span>Integrations</span><span>Accounting systems</span><span>Website builds</span><span>AI automation</span><span>Cloud &amp; DevOps</span><span>Custom software</span><span>Mobile apps</span><span>CRM systems</span><span>Integrations</span><span>Accounting systems</span><span>Website builds</span><span>AI automation</span><span>Cloud &amp; DevOps</span></div>
-    </div>
-
-    <!-- Services -->
-    <section class="block" id="services">
-        <canvas class="section-particles" aria-hidden="true"></canvas>
-        <div class="wrap">
-            <div class="section-head reveal">
-                <div>
-                    <span class="eyebrow">What we build for you</span>
-                    <h2>Software for your business. <span class="soft">Built the way we build our own.</span></h2>
-                </div>
-                <div class="side">
-                    <p>We ship and run our own products, so we know how to take a client build from idea to production and keep it running.</p>
-                    <a href="./pages/services.html" class="btn btn-outline">All services
-                        <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-                    </a>
-                </div>
-            </div>
-
-            <div class="services-grid">
-                <a href="./pages/services.html#custom-software" class="svc feature reveal">
-                    <canvas class="mini-particles" aria-hidden="true"></canvas>
-                    <span class="num">01</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></span>
-                    <h3>Custom software</h3>
-                    <p>Internal tools, client portals and platforms shaped to your team's workflow, with automation and AI where it earns its place.</p>
-                    <div class="tags"><span>Web platforms</span><span>Portals</span><span>Workflow automation</span><span>AI features</span></div>
-                </a>
-                <a href="./pages/services.html#apps" class="svc reveal">
-                    <span class="num">02</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-                    <h3>Mobile apps</h3>
-                    <p>Native-quality iOS and Android apps, from MVP to App Store and Play Store launch.</p>
-                    <div class="tags"><span>iOS</span><span>Android</span><span>Store launch</span></div>
-                </a>
-                <a href="./pages/services.html#crm" class="svc reveal">
-                    <span class="num">03</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.8-3 3-4.6 5.5-4.6s4.7 1.6 5.5 4.6"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.6c1.4.6 2.3 2 2.6 4.4"/></svg></span>
-                    <h3>CRM systems</h3>
-                    <p>One place for leads, quotes, clients and follow-ups, with pipelines designed around your sales process.</p>
-                    <div class="tags"><span>Pipelines</span><span>Quoting</span><span>Reminders</span></div>
-                </a>
-                <a href="./pages/services.html#integrations" class="svc reveal">
-                    <span class="num">04</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></span>
-                    <h3>Integrations</h3>
-                    <p>Connect the tools you already use so data moves on its own, with no more copying between systems.</p>
-                    <div class="tags"><span>APIs</span><span>Webhooks</span><span>Data sync</span></div>
-                </a>
-                <a href="./pages/services.html#accounting" class="svc reveal">
-                    <span class="num">05</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 7h8M8 11.5h2M14 11.5h2M8 15.5h2M14 15.5h2"/></svg></span>
-                    <h3>Accounting systems</h3>
-                    <p>Bookkeeping automation, reconciliation and reporting, connected to Xero, Sage and your bank data.</p>
-                    <div class="tags"><span>Xero</span><span>Sage</span><span>Reconciliation</span></div>
-                </a>
-                <a href="./pages/services.html#websites" class="svc reveal">
-                    <span class="num">06</span>
-                    <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 8.5h19M6 6.3h.01M8.5 6.3h.01"/></svg></span>
-                    <h3>Website builds</h3>
-                    <p>Fast, well-designed websites with lead capture wired straight into your CRM.</p>
-                    <div class="tags"><span>Design</span><span>SEO</span><span>Lead capture</span></div>
-                </a>
-                <a href="./pages/contact.html" class="svc more reveal">
-                    <canvas class="more-particles" aria-hidden="true"></canvas>
-                    <div>
-                        <h3>Something else in mind?</h3>
-                        <p>AI automation, cloud and DevOps, data dashboards, or modernising an existing system. If it's software, we can scope it.</p>
-                    </div>
-                    <span class="btn btn-light">Tell us about it <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Process -->
-    <section class="block process" id="process">
-        <canvas class="section-particles" aria-hidden="true"></canvas>
-        <div class="wrap">
-            <div class="section-head reveal">
-                <div>
-                    <span class="eyebrow">Process</span>
-                    <h2>From first call to launch day. <span class="soft">And every release after.</span></h2>
-                </div>
-                <div class="side"><p>A simple, transparent process, whether we're building a CRM for your team or launching an app to the stores.</p></div>
-            </div>
-            <ol class="steps reveal">
-                <li class="step">
-                    <span class="step-n">01</span>
-                    <h3>Discover</h3>
-                    <p>We learn how your team works today, agree what success looks like, and price the work before anything is built.</p>
-                    <div class="step-out"><small>You get</small><span>A written scope and a quote</span></div>
-                </li>
-                <li class="step">
-                    <span class="step-n">02</span>
-                    <h3>Design</h3>
-                    <p>Clickable prototypes and a technical plan, so you can see the product before it's built.</p>
-                    <div class="step-out"><small>You get</small><span>A prototype you can click through</span></div>
-                </li>
-                <li class="step">
-                    <span class="step-n">03</span>
-                    <h3>Build &amp; launch</h3>
-                    <p>Milestone-based delivery with testing, data migration and a clean go-live.</p>
-                    <div class="step-out"><small>You get</small><span>Working software at every milestone</span></div>
-                </li>
-                <li class="step">
-                    <span class="step-n">04</span>
-                    <h3>Support &amp; grow</h3>
-                    <p>Monitoring, updates and new features once you're live, so the software keeps up with your business.</p>
-                    <div class="step-out"><small>You get</small><span>The same team, after launch</span></div>
-                </li>
-            </ol>
-
-            <div class="proven">
-                <div class="reveal">
-                    <span class="eyebrow">Proven in our own products</span>
-                    <h3>The standards we ship with, every time.</h3>
-                    <p>Each one comes from a product we run ourselves, so your build starts from what already works in production.</p>
-                </div>
-                <ul class="proof-list">
-                    <li class="reveal"><img src="finyang-logo.svg" alt=""><div><h4>Accuracy you can check</h4><p>Financial data reconciled to the cent, with an audit trail behind every number.</p><small>From FinYang AI</small></div></li>
-                    <li class="reveal"><img src="upbook-icon.svg" alt=""><div><h4>You stay in control</h4><p>Automation that asks before it acts on anything important.</p><small>From Upbook</small></div></li>
-                    <li class="reveal"><img src="afribush-icon.png" alt=""><div><h4>Built for real conditions</h4><p>Software that keeps working on low-end devices and patchy connections.</p><small>From AfriBush &amp; Rafiki</small></div></li>
-                    <li class="reveal"><img src="crave-match.png" alt=""><div><h4>Privacy by default</h4><p>Sensitive data stays on-device or under your control wherever possible.</p><small>From CraveMatch</small></div></li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <!-- Founder -->
-    <section class="founder-section" id="founder">
-        <canvas class="section-particles" aria-hidden="true"></canvas>
-        <div class="wrap">
-            <div class="founder on-dark reveal">
-                <canvas id="founder-particles" aria-hidden="true"></canvas>
-                <div class="founder-photo">
-                    <div class="founder-glow" aria-hidden="true"></div>
-                    <canvas class="halo" aria-hidden="true"></canvas>
-                    <div class="portrait"><div class="portrait-disc"><picture>
-                        <source srcset="founder.webp" type="image/webp">
-                        <img src="founder.png" alt="Jamie Abrahams, founder of AppCraft Studios" width="775" height="796" loading="lazy" decoding="async"
-                             onerror="this.closest('.founder-photo').classList.add('no-photo')">
-                    </picture></div></div>
-                    <span class="founder-initials" aria-hidden="true">JA</span>
-                </div>
-                <div class="founder-copy">
-                    <span class="eyebrow">Meet the founder</span>
-                    <blockquote>“I started AppCraft to build software that people actually rely on — <span class="soft">the same standard we hold our own products to, applied to every client build.</span>”</blockquote>
-                    <div class="founder-meta">
-                        <div>
-                            <b>Jamie Abrahams</b>
-                            <small>Founder &amp; Lead Engineer</small>
+        <!-- Services, told as problems -->
+        <section class="sec" id="services">
+            <h2>Sound like your week?</h2>
+            <div class="pains">
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="true" aria-controls="pain-crm"><span>Leads and quotes slip through the cracks.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-crm">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">A CRM built around how you sell</p>
+                                <p class="pain-what">Leads, quotes, clients and follow-ups in one place, shaped around your sales process.</p>
+                                <p class="pain-inc">Quoting, reminders and your existing contacts moved over.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="CRM system">Price a CRM</a><a class="more" href="./pages/services.html#crm">More about this</a></div>
                         </div>
-                        <a href="./pages/contact.html" class="btn btn-light">Talk to Jamie <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+                        <div class="pain-art"><svg viewBox="0 0 660 460" role="img" aria-label="A sales pipeline with a deal moving from quoted to won" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="660" height="460" fill="#EEF3FF" /><rect x="24" y="28" width="192" height="460" fill="#DCE6FB" /><text x="36" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">New lead</text><rect x="228" y="28" width="192" height="460" fill="#DCE6FB" /><text x="240" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">Quoted</text><rect x="432" y="28" width="192" height="460" fill="#DCE6FB" /><text x="444" y="62" font-size="19" fill="#0A0E26" font-weight="600" text-anchor="start">Won</text><g><rect x="32" y="82" width="176" height="72" fill="#fff" /><text x="46" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Dental practice</text><text x="46" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$42,000</text></g><g><rect x="32" y="164" width="176" height="72" fill="#fff" /><text x="46" y="194" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Bakery group</text><text x="46" y="218" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$18,500</text></g><g><rect x="32" y="246" width="176" height="72" fill="#fff" /><text x="46" y="276" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Law firm</text><text x="46" y="300" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$96,000</text></g><g><rect x="236" y="82" width="176" height="72" fill="#fff" /><text x="250" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Fleet hire</text><text x="250" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$64,000</text></g><g><rect x="440" y="82" width="176" height="72" fill="#fff" /><text x="454" y="112" font-size="17" fill="#0A0E26" font-weight="600" text-anchor="start">Gym chain</text><text x="454" y="136" font-size="16" fill="#46506F" font-weight="500" text-anchor="start">$120,000</text></g><g class="won"><rect x="236" y="164" width="176" height="72" fill="#1D57E6" /><text x="250" y="194" font-size="17" fill="#fff" font-weight="600" text-anchor="start">Hotel supplier</text><text x="250" y="218" font-size="16" fill="#DCE6FF" font-weight="500" text-anchor="start">$88,000</text></g></svg></div>
                     </div>
-                    <ul class="founder-facts">
-                        <li><b>6</b><span>products designed and built</span></li>
-                        <li><b>4</b><span>live in production</span></li>
-                        <li><b>3</b><span>platforms: web, iOS, Android</span></li>
-                    </ul>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA -->
-    <div class="wrap">
-        <section class="cta on-dark reveal">
-            <canvas id="cta-particles" aria-hidden="true"></canvas>
-            <div>
-                <span class="eyebrow">New project</span>
-                <h2>Have a project in mind? <span class="soft">Let's build it properly.</span></h2>
-            </div>
-            <div>
-                <p>A CRM, an app, an integration or a new website: tell us what you need and we'll reply with a plan, a timeline and a price.</p>
-                <div class="actions">
-                    <a href="./pages/contact.html" class="btn btn-light">Get in touch <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-                    <a href="./pages/services.html" class="btn btn-ghost">See what we build</a>
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="false" aria-controls="pain-integrations"><span>We copy the same data between systems.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-integrations">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">Tools that talk to each other</p>
+                                <p class="pain-what">We connect what you already use, so information moves on its own.</p>
+                                <p class="pain-inc">Accounting, email, payments, messaging and your own databases.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="Integration">Price an integration</a><a class="more" href="./pages/services.html#integrations">More about this</a></div>
+                        </div>
+                        <div class="pain-art"><svg viewBox="0 0 660 460" role="img" aria-label="Website, email and bank data flowing into CRM, accounts and reports" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><path class="flow" d="M90 90 C210.0 90 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M90 230 C210.0 230 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M90 370 C210.0 370 210.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:normal"/><path class="flow" d="M570 90 C450.0 90 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><path class="flow" d="M570 230 C450.0 230 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><path class="flow" d="M570 370 C450.0 370 450.0 230 330 230" fill="none" stroke="#7FE0FF" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round" style="animation-direction:reverse"/><rect x="18" y="58" width="144" height="64" fill="#fff" /><text x="90" y="97" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Website</text><rect x="18" y="198" width="144" height="64" fill="#fff" /><text x="90" y="237" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Email</text><rect x="18" y="338" width="144" height="64" fill="#fff" /><text x="90" y="377" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Bank</text><rect x="498" y="58" width="144" height="64" fill="#fff" /><text x="570" y="97" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">CRM</text><rect x="498" y="198" width="144" height="64" fill="#fff" /><text x="570" y="237" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Accounts</text><rect x="498" y="338" width="144" height="64" fill="#fff" /><text x="570" y="377" font-size="20" fill="#0A0E26" font-weight="700" text-anchor="middle">Reports</text><rect x="268" y="168" width="124" height="124" fill="#fff" transform="rotate(45 330 230)"/><image href="assets/img/logo-mark.webp" x="282" y="182" width="96" height="96"></image></svg></div>
+                    </div>
+                </div>
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="false" aria-controls="pain-accounting"><span>Month end takes days.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-accounting">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">Books that keep themselves</p>
+                                <p class="pain-what">Bookkeeping, reconciliation and reporting on top of Xero, Sage and your bank data.</p>
+                                <p class="pain-inc">We know this work well. Our own Slip&#8209;Scan sends receipts straight to the books, and Upbook is an AI bookkeeper and accountant you simply talk to.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="Accounting">Price an accounting system</a><a class="more" href="./pages/services.html#accounting">More about this</a></div>
+                        </div>
+                        <div class="pain-art"><div style="position:absolute;container-type:inline-size;width:min(42%,262px);left:5%;top:36px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:linear-gradient(180deg,#FCE3EA 0%,#FFF6F8 34%,#fff 100%);color:#24070F;height:196cqw;white-space:normal;font:500 4.5cqw/1.35 Archivo,sans-serif"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:transparent;color:#24070F;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#24070F"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#24070F" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#24070F"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#24070F" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#24070F"/><path d="M63.500 5v4" stroke="#24070F" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="display:flex;align-items:center;gap:2.6cqw;padding:1.6cqw 5cqw 3.4cqw"><img loading="lazy" decoding="async" src="upbook-icon.svg" alt="" style="width:9.4cqw;height:9.4cqw;border-radius:2.6cqw"><span style="line-height:1.15"><b style="font-size:5.2cqw">Upbook</b><br><span style="font-size:3.7cqw;color:#7C4A58">Coastline Tours</span></span></div><div style="padding:0 5cqw;display:grid;gap:3.2cqw"><p style="margin:0;justify-self:end;background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;font-weight:600;padding:2.8cqw 4.4cqw;border-radius:5cqw 5cqw 1.4cqw 5cqw">Who’s late paying me?</p><p style="margin:0;font-size:4.7cqw">You’re owed <b>£51,500</b>. Chase St Mary’s School first.</p><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);padding:1.2cqw 4.2cqw"><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:0"><b style="font-weight:600;white-space:nowrap">St Mary’s School</b><span style="font-size:3.9cqw;color:#B8063A">40 days</span><span style="text-align:right;font-weight:600">£12,400</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Harbour Hotel</b><span style="font-size:3.9cqw;color:#7C4A58">18 days</span><span style="text-align:right;font-weight:600">£6,150</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Bayside Cafe</b><span style="font-size:3.9cqw;color:#7C4A58">9 days</span><span style="text-align:right;font-weight:600">£2,380</span></div></div><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);border:0.4cqw solid #F7C3D1;padding:4cqw 4.2cqw"><b style="font-size:4.9cqw">Send a payment reminder?</b><p style="margin:1cqw 0 3.4cqw;color:#7C4A58;font-size:4.1cqw">To St Mary’s School, with the invoice attached. Nothing goes out until you approve.</p><div style="display:grid;grid-template-columns:1fr 1.35fr;gap:2.4cqw;text-align:center;font-weight:700"><span style="border:0.4cqw solid #EBCBD4;border-radius:99cqw;padding:2.6cqw 0">Not now</span><span class="tap" style="background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;border-radius:99cqw;padding:3cqw 0">Approve ✓</span></div></div><div style="margin-top:1cqw;background:#fff;border:0.4cqw solid #F1D5DD;border-radius:99cqw;color:#7C4A58;padding:3cqw 5cqw">Ask about your business</div></div></div><span style="position:absolute;left:50%;top:3.4cqw;width:5cqw;height:5cqw;margin-left:-2.5cqw;border-radius:50%;background:radial-gradient(circle at 40% 38%,#3F5488 0%,#0D1222 42%,#000 70%)"></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;width:min(42%,262px);right:5%;top:84px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:#EFF3FC;color:#0A0E26;font:500 4.7cqw/1.4 Archivo,sans-serif;height:196cqw;white-space:normal"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:#EFF3FC;color:#0A0E26;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#0A0E26"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#0A0E26" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#0A0E26"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#0A0E26" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#0A0E26"/><path d="M63.500 5v4" stroke="#0A0E26" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="padding:3cqw 5cqw 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw"><b style="font-size:7.2cqw;letter-spacing:-0.03em">New slip</b><span style="color:#0B6B4B;font-weight:700;font-size:4.2cqw">Read in full</span></div><div style="position:relative;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:5.4cqw 5cqw 4.6cqw;font-family:'IBM Plex Mono',monospace;font-size:4.4cqw;line-height:1.65"><div style="text-align:center;font-weight:600;font-size:4.9cqw">COASTAL FUEL &amp; GO</div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Fuel</span><span>55.83</span></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Tax</span><span>8.37</span></div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;font-weight:600;font-size:5.4cqw"><span>TOTAL</span><span>$64.20</span></div><div class="scan" style="position:absolute;left:0;right:0;top:0;height:23cqw;background:linear-gradient(180deg,rgba(29,87,230,0),rgba(29,87,230,0.2));border-bottom:0.8cqw solid #1D57E6"></div></div><div style="margin-top:3.4cqw;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:1cqw 5cqw"><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Category</span></span><span><b>Travel</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Paid by</span></span><span><b>Ben S.</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0"><span><span style="color:#5B6685">Approved by</span></span><span><b>Liam K.</b></span></div></div><div style="margin-top:4cqw;background:#1D57E6;color:#fff;font-weight:700;font-size:5cqw;padding:4.2cqw;border-radius:4.4cqw;text-align:center">Sent to Xero ✓</div></div></div><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+                    </div>
+                </div>
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="false" aria-controls="pain-custom-software"><span>Everything lives in one giant spreadsheet.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-custom-software">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">Software built for your workflow</p>
+                                <p class="pain-what">Internal tools and client portals that match how your team works.</p>
+                                <p class="pain-inc">Pictured: FinYang AI, our own tool for checking bank statements line by line.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="Custom software">Price custom software</a><a class="more" href="./pages/services.html#custom-software">More about this</a></div>
+                        </div>
+                        <div class="pain-art"><div role="img" aria-label="FinYang AI checking a bank statement line by line on a laptop" style="position:absolute;container-type:inline-size;left:2%;right:4%;top:clamp(24px,3vw,46px)"><div style="margin:0 6cqw;border-radius:2.6cqw 2.6cqw 0 0;padding:0.35cqw 0.35cqw 0;background:linear-gradient(180deg,#B8BECB,#5A6070)"><div style="position:relative;border-radius:2.3cqw 2.3cqw 0 0;background:#040509;padding:2.6cqw 1.5cqw 1.6cqw"><span style="position:absolute;left:50%;top:0.9cqw;width:0.9cqw;height:0.9cqw;margin-left:-0.45cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4A66A8,#10162A 60%)"></span><div style="position:relative;overflow:hidden;border-radius:0.8cqw;background:#0F1736;color:#E8EDFA;font:500 2.35cqw/1.3 Archivo,sans-serif"><div style="display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 2.6cqw;background:#172250"><span style="display:flex;align-items:center;gap:1.4cqw"><img loading="lazy" decoding="async" src="finyang-logo.svg" alt="" style="width:4cqw;height:4cqw"><b style="font-size:2.7cqw">Northbridge Bank, March 2026</b></span><span style="color:#F0CF85;font-weight:700">8 of 8 checked</span></div><div style="padding:0.6cqw 2.6cqw 1cqw"><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Opening balance</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA"></span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,480.00</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Cedar &amp; Co Market</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-86.40</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,393.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Alder Freight Ltd</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,200.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">16,593.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Quayside Properties</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,150.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">14,443.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Meridian Labs</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,920.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,363.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Brightwater Energy</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-312.75</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,050.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Loan repayment</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-1,640.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">17,410.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Staff wages</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,348.25</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">15,062.60</span></div></div><div style="display:flex;justify-content:space-between;background:#F0CF85;color:#14182B;padding:1.7cqw 2.6cqw;font-weight:700;font-size:2.6cqw"><span>Matches the bank’s printed total</span><span>15,062.60</span></div><span style="position:absolute;inset:0;background:linear-gradient(116deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 32%,rgba(255,255,255,0) 32.3%)"></span></div></div></div><div style="position:relative;height:2.5cqw;border-radius:0.3cqw 0.3cqw 2.4cqw 2.4cqw;background:linear-gradient(180deg,#E3E7EF 0%,#A4ABBA 22%,#6A7181 70%,#3C414D 100%);box-shadow:0 4cqw 6cqw -1cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:50%;top:0;width:15cqw;height:1.1cqw;margin-left:-7.5cqw;border-radius:0 0 1cqw 1cqw;background:linear-gradient(180deg,#6A7181,#8E95A5)"></span></div></div></div>
+                    </div>
+                </div>
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="false" aria-controls="pain-apps"><span>Customers keep asking if there’s an app.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-apps">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">Your app, in both stores</p>
+                                <p class="pain-what">iOS and Android apps, from a first version to App Store and Play Store launch.</p>
+                                <p class="pain-inc">Pictured: CraveMatch, our own app, live on both.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="Mobile app">Price an app</a><a class="more" href="./pages/services.html#apps">More about this</a></div>
+                        </div>
+                        <div class="pain-art"><div style="position:absolute;container-type:inline-size;width:min(42%,262px);left:5%;top:40px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;width:min(42%,262px);right:5%;top:96px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="assets/img/cravematch-swipe.webp" alt="Swiping through recipes in CraveMatch" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+                    </div>
+                </div>
+                <div class="pain">
+                    <h3><button type="button" class="pain-q" aria-expanded="false" aria-controls="pain-websites"><span>The website looks fine but brings in no work.</span><i aria-hidden="true"></i></button></h3>
+                    <div class="pain-a" id="pain-websites">
+                        <div class="pain-copy">
+                            <div>
+                                <p class="pain-name">A website that brings in work</p>
+                                <p class="pain-what">Fast, well-designed sites with enquiries going straight into your CRM.</p>
+                                <p class="pain-inc">Design, search visibility and lead capture included.</p>
+                            </div>
+                            <div class="pain-links"><a class="pill pill-white" href="#estimate" data-pick="Website">Price a website</a><a class="more" href="./pages/services.html#websites">More about this</a></div>
+                        </div>
+                        <div class="pain-art"><svg viewBox="0 0 660 460" role="img" aria-label="A website enquiry landing in a CRM" preserveAspectRatio="xMidYMin slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="60" y="50" width="640" height="460" fill="#fff" /><rect x="60" y="50" width="640" height="36" fill="#C9D8F8" /><rect x="92" y="120" width="250" height="26" fill="#0A0E26" /><rect x="92" y="156" width="190" height="26" fill="#0A0E26" /><rect x="92" y="204" width="220" height="10" fill="#A9B6D6" /><rect x="92" y="222" width="180" height="10" fill="#A9B6D6" /><rect x="92" y="256" width="130" height="42" fill="#1D57E6" /><text x="157" y="283" font-size="17" fill="#fff" font-weight="700" text-anchor="middle">Get a quote</text><rect x="380" y="120" width="320" height="250" fill="#12B0E8" /><path d="M380 370 L520 220 L600 300 L660 240 L700 280 L700 370 Z" fill="#1D57E6"/><g class="ping"><rect x="300" y="330" width="310" height="86" fill="#0A0E26" /><text x="324" y="366" font-size="20" fill="#fff" font-weight="700" text-anchor="start">New enquiry</text><text x="324" y="394" font-size="17" fill="#9FE4FF" font-weight="500" text-anchor="start">Added to your CRM</text></g></svg></div>
+                    </div>
                 </div>
             </div>
         </section>
-    </div>
 
+        <!-- Process -->
+        <section class="sec sec-pale" id="process">
+            <h2>You know the price before we build anything.</h2>
+            <ol class="steps">
+                <li>
+                    <div class="step-art"><svg viewBox="0 0 320 230" role="img" aria-label="We listen first" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="320" height="230" fill="#fff" /><text x="24" y="42" font-size="18" fill="#0A0E26" font-weight="800" text-anchor="start">Scope and quote</text><path d="M26 72 l6 7 l12 -14" fill="none" stroke="#1D57E6" stroke-width="4"/><rect x="58" y="68" width="170" height="7" fill="#A9B6D6" /><path d="M26 102 l6 7 l12 -14" fill="none" stroke="#1D57E6" stroke-width="4"/><rect x="58" y="98" width="130" height="7" fill="#A9B6D6" /><path d="M26 132 l6 7 l12 -14" fill="none" stroke="#1D57E6" stroke-width="4"/><rect x="58" y="128" width="190" height="7" fill="#A9B6D6" /><rect x="24" y="166" width="272" height="2" fill="#0A0E26" /><text x="24" y="200" font-size="16" fill="#0A0E26" font-weight="600" text-anchor="start">Fixed price</text><text x="296" y="200" font-size="16" fill="#1D57E6" font-weight="800" text-anchor="end">Agreed</text></svg></div>
+                    <h3>We listen first</h3>
+                    <p>We learn how your team works, then agree the scope.</p>
+                    <p class="step-get">You get a written quote</p>
+                </li>
+                <li>
+                    <div class="step-art"><svg viewBox="0 0 320 230" role="img" aria-label="You try it early" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="320" height="230" fill="#EDF3FF" /><rect x="20" y="20" width="62" height="190" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="98" y="20" width="94" height="58" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="206" y="20" width="94" height="58" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="98" y="94" width="202" height="116" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><path class="cursor" d="M206 128 l0 40 l10 -9 l8 17 l9 -4 l-8 -17 l14 -1 Z" fill="#0A0E26"/></svg></div>
+                    <h3>You try it early</h3>
+                    <p>Click through a prototype before it’s built.</p>
+                    <p class="step-get">You get a working prototype</p>
+                </li>
+                <li>
+                    <div class="step-art"><svg viewBox="0 0 320 230" role="img" aria-label="We build in stages" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="320" height="230" fill="#fff" /><rect x="0" y="0" width="82" height="230" fill="#0A0E26" /><rect x="18" y="28" width="44" height="7" fill="#5F7BC4" /><rect x="18" y="52" width="36" height="7" fill="#5F7BC4" /><rect x="18" y="76" width="42" height="7" fill="#5F7BC4" /><rect x="18" y="100" width="30" height="7" fill="#5F7BC4" /><rect x="98" y="20" width="94" height="58" fill="#1D57E6" /><rect x="110" y="36" width="40" height="7" fill="#fff" /><rect x="110" y="54" width="60" height="7" fill="#9FC0FF" /><rect x="207" y="21" width="92" height="56" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><rect x="99" y="95" width="200" height="114" fill="none" stroke="#1D57E6" stroke-width="2.5" stroke-dasharray="6 5"/><text x="199" y="158" font-size="17" fill="#0A0E26" font-weight="700" text-anchor="middle">Stage 2 of 3</text></svg></div>
+                    <h3>We build in stages</h3>
+                    <p>Every milestone is tested and yours to use.</p>
+                    <p class="step-get">You see progress all the way</p>
+                </li>
+                <li>
+                    <div class="step-art"><svg viewBox="0 0 320 230" role="img" aria-label="We stay" preserveAspectRatio="xMidYMid slice" style="display:block;width:100%;height:100%;font-family:Archivo,sans-serif"><rect x="0" y="0" width="320" height="230" fill="#fff" /><rect x="0" y="0" width="82" height="230" fill="#0A0E26" /><rect x="18" y="28" width="44" height="7" fill="#5F7BC4" /><rect x="18" y="52" width="36" height="7" fill="#5F7BC4" /><rect x="18" y="76" width="42" height="7" fill="#5F7BC4" /><rect x="18" y="100" width="30" height="7" fill="#5F7BC4" /><rect x="98" y="20" width="94" height="58" fill="#1D57E6" /><rect x="110" y="36" width="40" height="7" fill="#fff" /><rect x="110" y="54" width="60" height="7" fill="#9FC0FF" /><rect x="206" y="20" width="94" height="58" fill="#12B0E8" /><rect x="218" y="36" width="40" height="7" fill="#fff" /><rect x="218" y="54" width="60" height="7" fill="#D3F3FF" /><rect x="98" y="94" width="202" height="116" fill="#E6EEFD" /><rect x="112" y="166" width="20" height="34" fill="#1D57E6" /><rect x="143" y="148" width="20" height="52" fill="#1D57E6" /><rect x="174" y="156" width="20" height="44" fill="#1D57E6" /><rect x="205" y="130" width="20" height="70" fill="#1D57E6" /><rect x="236" y="138" width="20" height="62" fill="#1D57E6" /><rect x="267" y="108" width="20" height="92" fill="#1D57E6" /><g class="ping"><rect x="148" y="104" width="140" height="40" fill="#0A0E26" /><text x="218" y="130" font-size="16" fill="#fff" font-weight="700" text-anchor="middle">Update shipped</text></g></svg></div>
+                    <h3>We stay</h3>
+                    <p>Monitoring, updates and new features after launch.</p>
+                    <p class="step-get">You keep the same team</p>
+                </li>
+            </ol>
+        </section>
+
+        <!-- Our products -->
+        <section class="own on-dark" id="products">
+            <canvas data-field="strip" aria-hidden="true"></canvas>
+            <div class="own-head">
+                <h2>We rely on our own software too.</h2>
+                <p>Four of our own products are live and two are on the way. So we know what software needs after launch day.</p>
+            </div>
+            <div class="own-actions"><button type="button" id="strip-toggle">Pause</button><a href="./pages/products.html">All products</a></div>
+            <div class="strip" id="strip"><div class="strip-track"><div class="strip-set">
+                <article class="slide" style="--tint: rgba(29,87,230,0.55)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="assets/img/icon-slip-scan.webp" alt="" width="48" height="48"><span><b>Slip-Scan</b><br>Live on iOS, Android and web</span></div>
+                        <div><h3>Snap it. It’s in the books.</h3><p>Reads every line and tax, gets approval, then sends it to Xero or Sage.</p><a href="./pages/slip-scan.html">Explore Slip-Scan</a></div>
+                    </div>
+                    <div class="slide-art"><div style="position:absolute;container-type:inline-size;left:50%;margin-left:-146px;width:292px;top:34px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:#EFF3FC;color:#0A0E26;font:500 4.7cqw/1.4 Archivo,sans-serif;height:196cqw;white-space:normal"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:#EFF3FC;color:#0A0E26;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#0A0E26"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#0A0E26" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#0A0E26"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#0A0E26" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#0A0E26"/><path d="M63.500 5v4" stroke="#0A0E26" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="padding:3cqw 5cqw 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw"><b style="font-size:7.2cqw;letter-spacing:-0.03em">New slip</b><span style="color:#0B6B4B;font-weight:700;font-size:4.2cqw">Read in full</span></div><div style="position:relative;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:5.4cqw 5cqw 4.6cqw;font-family:'IBM Plex Mono',monospace;font-size:4.4cqw;line-height:1.65"><div style="text-align:center;font-weight:600;font-size:4.9cqw">COASTAL FUEL &amp; GO</div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Fuel</span><span>55.83</span></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Tax</span><span>8.37</span></div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;font-weight:600;font-size:5.4cqw"><span>TOTAL</span><span>$64.20</span></div><div class="scan" style="position:absolute;left:0;right:0;top:0;height:23cqw;background:linear-gradient(180deg,rgba(29,87,230,0),rgba(29,87,230,0.2));border-bottom:0.8cqw solid #1D57E6"></div></div><div style="margin-top:3.4cqw;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:1cqw 5cqw"><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Category</span></span><span><b>Travel</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Paid by</span></span><span><b>Ben S.</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0"><span><span style="color:#5B6685">Approved by</span></span><span><b>Liam K.</b></span></div></div><div style="margin-top:4cqw;background:#1D57E6;color:#fff;font-weight:700;font-size:5cqw;padding:4.2cqw;border-radius:4.4cqw;text-align:center">Sent to Xero ✓</div></div></div><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+                </article>
+                <article class="slide slide-wide" style="--tint: rgba(224,17,74,0.55)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b><br>Live on web, iOS and Android</span></div>
+                        <div><h3>The bookkeeper you just talk to.</h3><p>Your AI bookkeeper and accountant. Ask a question, approve the answer, and the books are done.</p><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Upbook</a></div>
+                    </div>
+                    <div class="slide-art"><div style="position:absolute;container-type:inline-size;left:0;top:clamp(58px,6vw,88px);width:min(88%,430px)"><div style="height:112cqw;border-radius:3cqw;overflow:hidden;background:#FFF9FA;color:#24070F;font:500 3.6cqw/1.4 Archivo,sans-serif;box-shadow:0 8cqw 14cqw -4cqw rgba(0,0,0,0.6)"><div style="display:flex;gap:1.5cqw;padding:2.6cqw 3.4cqw;background:#F9E4EA"><span style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:#EE6A5F"></span><span style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:#F5BD4F"></span><span style="width:2.4cqw;height:2.4cqw;border-radius:50%;background:#61C454"></span></div><div style="padding:4.4cqw 4.6cqw"><b style="font-size:5.8cqw;letter-spacing:-0.03em">Good morning</b><div style="width:39cqw"><p style="margin:3.4cqw 0 0;color:#7C4A58">Owed to you</p><p style="margin:0;font-size:9.6cqw;line-height:1.1;font-weight:700;letter-spacing:-0.04em">£51,500</p><p style="margin:1cqw 0 4cqw;color:#B8063A;font-weight:600">5 invoices overdue</p><p style="margin:0 0 1.6cqw;font-weight:700">Waiting for your OK</p><div style="padding:2.9cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600">Send a reminder</b><br><span style="color:#7C4A58;font-size:3.1cqw">St Mary’s School</span></div><div style="padding:2.9cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600">Match 6 payments</b><br><span style="color:#7C4A58;font-size:3.1cqw">This week’s bank feed</span></div></div></div></div></div><div style="position:absolute;container-type:inline-size;right:16px;top:30px;width:min(60%,272px)"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:linear-gradient(180deg,#FCE3EA 0%,#FFF6F8 34%,#fff 100%);color:#24070F;height:196cqw;white-space:normal;font:500 4.5cqw/1.35 Archivo,sans-serif"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:transparent;color:#24070F;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#24070F"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#24070F" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#24070F"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#24070F" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#24070F"/><path d="M63.500 5v4" stroke="#24070F" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="display:flex;align-items:center;gap:2.6cqw;padding:1.6cqw 5cqw 3.4cqw"><img loading="lazy" decoding="async" src="upbook-icon.svg" alt="" style="width:9.4cqw;height:9.4cqw;border-radius:2.6cqw"><span style="line-height:1.15"><b style="font-size:5.2cqw">Upbook</b><br><span style="font-size:3.7cqw;color:#7C4A58">Coastline Tours</span></span></div><div style="padding:0 5cqw;display:grid;gap:3.2cqw"><p style="margin:0;justify-self:end;background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;font-weight:600;padding:2.8cqw 4.4cqw;border-radius:5cqw 5cqw 1.4cqw 5cqw">Who’s late paying me?</p><p style="margin:0;font-size:4.7cqw">You’re owed <b>£51,500</b>. Chase St Mary’s School first.</p><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);padding:1.2cqw 4.2cqw"><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:0"><b style="font-weight:600;white-space:nowrap">St Mary’s School</b><span style="font-size:3.9cqw;color:#B8063A">40 days</span><span style="text-align:right;font-weight:600">£12,400</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Harbour Hotel</b><span style="font-size:3.9cqw;color:#7C4A58">18 days</span><span style="text-align:right;font-weight:600">£6,150</span></div><div style="display:grid;grid-template-columns:1fr auto 17cqw;gap:2.6cqw;align-items:baseline;padding:2.7cqw 0;border-top:1px solid #F6E1E7"><b style="font-weight:600;white-space:nowrap">Bayside Cafe</b><span style="font-size:3.9cqw;color:#7C4A58">9 days</span><span style="text-align:right;font-weight:600">£2,380</span></div></div><div style="background:#fff;border-radius:4.4cqw;box-shadow:0 0.5cqw 2.6cqw rgba(150,10,60,0.1);border:0.4cqw solid #F7C3D1;padding:4cqw 4.2cqw"><b style="font-size:4.9cqw">Send a payment reminder?</b><p style="margin:1cqw 0 3.4cqw;color:#7C4A58;font-size:4.1cqw">To St Mary’s School, with the invoice attached. Nothing goes out until you approve.</p><div style="display:grid;grid-template-columns:1fr 1.35fr;gap:2.4cqw;text-align:center;font-weight:700"><span style="border:0.4cqw solid #EBCBD4;border-radius:99cqw;padding:2.6cqw 0">Not now</span><span class="tap" style="background:linear-gradient(120deg,#F5316B,#B8063A);color:#fff;border-radius:99cqw;padding:3cqw 0">Approve ✓</span></div></div><div style="margin-top:1cqw;background:#fff;border:0.4cqw solid #F1D5DD;border-radius:99cqw;color:#7C4A58;padding:3cqw 5cqw">Ask about your business</div></div></div><span style="position:absolute;left:50%;top:3.4cqw;width:5cqw;height:5cqw;margin-left:-2.5cqw;border-radius:50%;background:radial-gradient(circle at 40% 38%,#3F5488 0%,#0D1222 42%,#000 70%)"></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+                </article>
+                <article class="slide" style="--tint: rgba(214,170,70,0.3)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="finyang-logo.svg" alt="" width="48" height="48"><span><b>FinYang AI</b><br>Live</span></div>
+                        <div><h3>Statements in. Credit decision out.</h3><p>Every balance checked against the bank’s own printed totals.</p><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">Visit FinYang</a></div>
+                    </div>
+                    <div class="slide-art"><div role="img" aria-label="FinYang AI checking a bank statement line by line on a laptop" style="position:absolute;container-type:inline-size;left:0;right:20px;top:clamp(48px,7vw,98px)"><div style="margin:0 6cqw;border-radius:2.6cqw 2.6cqw 0 0;padding:0.35cqw 0.35cqw 0;background:linear-gradient(180deg,#B8BECB,#5A6070)"><div style="position:relative;border-radius:2.3cqw 2.3cqw 0 0;background:#040509;padding:2.6cqw 1.5cqw 1.6cqw"><span style="position:absolute;left:50%;top:0.9cqw;width:0.9cqw;height:0.9cqw;margin-left:-0.45cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4A66A8,#10162A 60%)"></span><div style="position:relative;overflow:hidden;border-radius:0.8cqw;background:#0F1736;color:#E8EDFA;font:500 2.35cqw/1.3 Archivo,sans-serif"><div style="display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 2.6cqw;background:#172250"><span style="display:flex;align-items:center;gap:1.4cqw"><img loading="lazy" decoding="async" src="finyang-logo.svg" alt="" style="width:4cqw;height:4cqw"><b style="font-size:2.7cqw">Northbridge Bank, March 2026</b></span><span style="color:#F0CF85;font-weight:700">8 of 8 checked</span></div><div style="padding:0.6cqw 2.6cqw 1cqw"><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Opening balance</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA"></span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,480.00</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Cedar &amp; Co Market</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-86.40</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,393.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Alder Freight Ltd</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,200.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">16,593.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Quayside Properties</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,150.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">14,443.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Meridian Labs</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,920.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,363.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Brightwater Energy</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-312.75</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,050.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Loan repayment</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-1,640.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">17,410.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Staff wages</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,348.25</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">15,062.60</span></div></div><div style="display:flex;justify-content:space-between;background:#F0CF85;color:#14182B;padding:1.7cqw 2.6cqw;font-weight:700;font-size:2.6cqw"><span>Matches the bank’s printed total</span><span>15,062.60</span></div><span style="position:absolute;inset:0;background:linear-gradient(116deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 32%,rgba(255,255,255,0) 32.3%)"></span></div></div></div><div style="position:relative;height:2.5cqw;border-radius:0.3cqw 0.3cqw 2.4cqw 2.4cqw;background:linear-gradient(180deg,#E3E7EF 0%,#A4ABBA 22%,#6A7181 70%,#3C414D 100%);box-shadow:0 4cqw 6cqw -1cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:50%;top:0;width:15cqw;height:1.1cqw;margin-left:-7.5cqw;border-radius:0 0 1cqw 1cqw;background:linear-gradient(180deg,#6A7181,#8E95A5)"></span></div></div></div>
+                </article>
+                <article class="slide" style="--tint: rgba(240,104,80,0.55)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="assets/img/icon-cravematch.webp" alt="" width="48" height="48"><span><b>CraveMatch</b><br>Live on iOS and Android</span></div>
+                        <div><h3>Swipe right on dinner.</h3><p>Recipes, workouts and a daily vitality score in one app.</p><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">Visit CraveMatch</a></div>
+                    </div>
+                    <div class="slide-art"><div style="position:absolute;container-type:inline-size;left:7%;top:92px;width:228px;transform:rotate(-5deg)"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;right:5%;top:34px;width:262px;transform:rotate(4deg)"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="assets/img/cravematch-swipe.webp" alt="Swiping through recipes in CraveMatch" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+                </article>
+                <article class="slide" style="--tint: rgba(200,90,36,0.55)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="rafiki-icon.svg" alt="" width="48" height="48"><span><b>Rafiki</b><br>Coming soon</span></div>
+                        <div><h3>AI on any phone, by SMS.</h3><p>Answers for farmers and traders with no internet and no app.</p><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Rafiki</a></div>
+                    </div>
+                    <div class="slide-art"><svg viewBox="0 0 290 500" role="img" aria-label="Rafiki answering a farming question by SMS on a keypad phone" style="position:absolute;left:50%;top:26px;width:310px;margin-left:-155px;height:535px;font-family:Archivo,sans-serif;filter:drop-shadow(0 30px 28px rgba(0,0,0,0.6))"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A505D"/><stop offset="0.05" stop-color="#1F2229"/><stop offset="0.94" stop-color="#1B1E25"/><stop offset="1" stop-color="#59606E"/></linearGradient><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30343E"/><stop offset="0.5" stop-color="#22252D"/><stop offset="1" stop-color="#181A20"/></linearGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#444A57"/><stop offset="1" stop-color="#2A2E37"/></linearGradient><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF3E0"/><stop offset="1" stop-color="#D3E0BF"/></linearGradient></defs><rect x="4" y="0" width="282" height="580" rx="44" fill="url(#rb)"/><rect x="10" y="4" width="270" height="580" rx="39" fill="url(#rf)"/><rect x="112" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="121" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="130" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="139" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="148" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="157" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="166" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="175" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><text x="145" y="42" font-size="12.5" fill="#C3C9D4" font-weight="600" text-anchor="middle">rafiki</text><rect x="20" y="52" width="250" height="262" rx="14" fill="#050608"/><rect x="30" y="62" width="230" height="242" rx="4" fill="url(#rs)"/><path d="M38 77h3v5h-3zM43 74h3v8h-3zM48 71h3v11h-3z" fill="#1E3324"/><text x="145" y="83" font-size="14" fill="#1E3324" font-weight="700" text-anchor="middle">Rafiki</text><rect x="232" y="72" width="19" height="10" rx="2" fill="none" stroke="#1E3324" stroke-width="1.4"/><rect x="234" y="74" width="12" height="6" fill="#1E3324"/><path d="M30 90h230" stroke="#1E3324" stroke-opacity="0.25"/><rect x="84" y="97" width="168" height="72" rx="9" fill="#24523A"/><text x="95" y="119" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">Cabbage leaves are</text><text x="95" y="139" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">yellow. What should</text><text x="95" y="159" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">I do?</text><g class="reply"><rect x="38" y="175" width="184" height="92" rx="9" fill="#fff"/><text x="49" y="197" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">Too much water, or a</text><text x="49" y="217" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">nutrient issue. Has it</text><text x="49" y="237" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">rained a lot? Any</text><text x="49" y="257" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">yellow new leaves?</text></g><text x="40" y="295" font-size="14" fill="#1E3324" font-weight="700" text-anchor="start">Reply</text><text x="250" y="295" font-size="14" fill="#1E3324" font-weight="700" text-anchor="end">Back</text><path d="M30 62H190L96 304H30Z" fill="#fff" opacity="0.1"/><rect x="30" y="332.5" width="66" height="46" rx="18" fill="#07080B"/><rect x="30" y="330" width="66" height="46" rx="18" fill="url(#rk)"/><rect x="30.6" y="330.6" width="64.8" height="44.8" rx="17.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><path d="M48 353h30" stroke="#4FCB83" stroke-width="5" stroke-linecap="round"/><rect x="102" y="326.5" width="86" height="58" rx="22" fill="#07080B"/><rect x="102" y="324" width="86" height="58" rx="22" fill="url(#rk)"/><rect x="102.6" y="324.6" width="84.8" height="56.8" rx="21.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><rect x="122" y="338" width="46" height="30" rx="12" fill="#14161B" stroke="#6C7382" stroke-width="1.2"/><rect x="194" y="332.5" width="66" height="46" rx="18" fill="#07080B"/><rect x="194" y="330" width="66" height="46" rx="18" fill="url(#rk)"/><rect x="194.6" y="330.6" width="64.8" height="44.8" rx="17.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><path d="M212 353h30" stroke="#F0705A" stroke-width="5" stroke-linecap="round"/><rect x="30" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="67" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">1</text><rect x="108" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">2</text><text x="159" y="417" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">abc</text><rect x="186" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">3</text><text x="237" y="417" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">def</text><rect x="30" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="56" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">4</text><text x="81" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">ghi</text><rect x="108" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">5</text><text x="159" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">jkl</text><rect x="186" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">6</text><text x="237" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">mno</text><rect x="30" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="56" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">7</text><text x="81" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">pqrs</text><rect x="108" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">8</text><text x="159" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">tuv</text><rect x="186" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">9</text><text x="237" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">wxyz</text></svg></div>
+                </article>
+                <article class="slide" style="--tint: rgba(52,140,88,0.55)">
+                    <div class="slide-copy">
+                        <div class="slide-id"><img src="assets/img/icon-afribush.webp" alt="" width="48" height="48"><span><b>AfriBush</b><br>Coming 2026</span></div>
+                        <div><h3>Find your way with no signal.</h3><p>Offline maps and long-range radio for the wilderness.</p><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">Visit AfriBush</a></div>
+                    </div>
+                    <div class="slide-art"><svg viewBox="0 0 440 560" role="img" aria-label="AfriBush offline map with a lion sighting, shown on a rugged radio handheld" style="position:absolute;left:50%;top:14px;width:400px;margin-left:-200px;height:509px;font-family:Archivo,sans-serif;filter:drop-shadow(0 30px 28px rgba(0,0,0,0.6))"><defs><linearGradient id="ab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B7265"/><stop offset="0.04" stop-color="#33382F"/><stop offset="0.95" stop-color="#262A22"/><stop offset="1" stop-color="#5C6356"/></linearGradient><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4338"/><stop offset="1" stop-color="#22261E"/></linearGradient><linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DDBB"/><stop offset="1" stop-color="#CFC394"/></linearGradient><linearGradient id="at" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15170F"/><stop offset="0.45" stop-color="#4C5148"/><stop offset="1" stop-color="#15170F"/></linearGradient><clipPath id="afc"><rect x="42" y="78" width="356" height="500" rx="10"/></clipPath></defs><rect x="340" y="-30" width="28" height="80" rx="10" fill="url(#at)"/><rect x="334" y="28" width="40" height="22" rx="5" fill="#1B1E15"/><rect x="3" y="150" width="14" height="62" rx="5" fill="#D98A2B"/><rect x="3" y="226" width="14" height="42" rx="5" fill="#15180F"/><rect x="10" y="40" width="420" height="600" rx="40" fill="url(#ab)"/><rect x="17" y="46" width="406" height="600" rx="34" fill="url(#af)"/><path d="M10 120V80a40 40 0 0 1 40-40h40l-14 22H62a30 30 0 0 0-30 30v14z" fill="#171A12"/><path d="M430 120V80a40 40 0 0 0-40-40h-40l14 22h14a30 30 0 0 1 30 30v14z" fill="#171A12"/><circle cx="30" cy="60" r="6" fill="#4C5148"/><path d="M26.5 56.5l7 7" stroke="#15180F" stroke-width="2"/><circle cx="410" cy="60" r="6" fill="#4C5148"/><path d="M406.5 56.5l7 7" stroke="#15180F" stroke-width="2"/><rect x="36" y="72" width="368" height="520" rx="15" fill="#040503"/><g clip-path="url(#afc)"><rect x="42" y="78" width="356" height="500" fill="url(#am)"/><path d="M42 78H270C250 170 320 240 280 340S230 460 250 580H42Z" fill="#BFCB92"/><ellipse cx="136.0" cy="190" rx="159.0" ry="106" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="137.5" cy="191" rx="127.5" ry="85" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="139.0" cy="192" rx="96.0" ry="64" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="140.5" cy="193" rx="64.5" ry="43" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="142.0" cy="194" rx="33.0" ry="22" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="352.0" cy="392" rx="159.0" ry="106" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="353.5" cy="393" rx="127.5" ry="85" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="355.0" cy="394" rx="96.0" ry="64" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="356.5" cy="395" rx="64.5" ry="43" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="358.0" cy="396" rx="33.0" ry="22" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><circle cx="64" cy="300" r="6" fill="#4B7442"/><circle cx="62.5" cy="298.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="82" cy="314" r="8" fill="#4B7442"/><circle cx="80.5" cy="312.5" r="4.4" fill="#7BA468"/><circle cx="70" cy="332" r="5" fill="#4B7442"/><circle cx="68.5" cy="330.5" r="2.75" fill="#7BA468"/><circle cx="300" cy="120" r="6" fill="#4B7442"/><circle cx="298.5" cy="118.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="322" cy="132" r="8" fill="#4B7442"/><circle cx="320.5" cy="130.5" r="4.4" fill="#7BA468"/><circle cx="346" cy="118" r="5" fill="#4B7442"/><circle cx="344.5" cy="116.5" r="2.75" fill="#7BA468"/><circle cx="318" cy="390" r="7" fill="#4B7442"/><circle cx="316.5" cy="388.5" r="3.8500000000000005" fill="#7BA468"/><circle cx="340" cy="402" r="6" fill="#4B7442"/><circle cx="338.5" cy="400.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="150" cy="392" r="5" fill="#4B7442"/><circle cx="148.5" cy="390.5" r="2.75" fill="#7BA468"/><circle cx="168" cy="402" r="7" fill="#4B7442"/><circle cx="166.5" cy="400.5" r="3.8500000000000005" fill="#7BA468"/><circle cx="238" cy="132" r="5" fill="#4B7442"/><circle cx="236.5" cy="130.5" r="2.75" fill="#7BA468"/><circle cx="48" cy="250" r="5" fill="#4B7442"/><circle cx="46.5" cy="248.5" r="2.75" fill="#7BA468"/><path d="M322 60C292 150 372 210 332 300S242 420 282 600" fill="none" stroke="#2F7896" stroke-width="18" stroke-opacity="0.35"/><path d="M322 60C292 150 372 210 332 300S242 420 282 600" fill="none" stroke="#5FB2CE" stroke-width="12"/><path d="M36 470C140 440 170 370 250 360S370 270 430 260" fill="none" stroke="#A8925E" stroke-width="9"/><path d="M36 470C140 440 170 370 250 360S370 270 430 260" fill="none" stroke="#FFF9E8" stroke-width="5.5"/><path class="flow" d="M112 446L212 262L360 280" fill="none" stroke="#C2410C" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round"/><circle class="pulse" cx="212" cy="262" r="24" fill="#F0A030" fill-opacity="0.28"/><circle cx="212" cy="262" r="9" fill="#F0A030" stroke="#fff" stroke-width="3"/><rect x="145.0" y="208" width="134" height="33" rx="16.5" fill="#14201A"/><path d="M205 240h14l-7 8z" fill="#14201A"/><text x="212" y="230" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">Lion, 2 adults</text><circle cx="112" cy="446" r="9" fill="#1D57E6" stroke="#fff" stroke-width="3"/><rect x="83.0" y="392" width="58" height="33" rx="16.5" fill="#14201A"/><path d="M105 424h14l-7 8z" fill="#14201A"/><text x="112" y="414" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">You</text><circle cx="360" cy="280" r="9" fill="#fff" stroke="#fff" stroke-width="3"/><rect x="324.0" y="226" width="72" height="33" rx="16.5" fill="#14201A"/><path d="M353 258h14l-7 8z" fill="#14201A"/><text x="360" y="248" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">Guide</text><rect x="42" y="78" width="356" height="42" fill="#101711" fill-opacity="0.93"/><text x="58" y="105" font-size="16" fill="#F0B24A" font-weight="600" text-anchor="start">No signal</text><text x="384" y="105" font-size="16" fill="#A9DDA9" font-weight="600" text-anchor="end">Radio link on</text><path d="M42 78H300L130 580H42Z" fill="#fff" opacity="0.07"/></g></svg></div>
+                </article>
+            </div></div></div>
+        </section>
+
+        <!-- Founder -->
+        <section class="founder-sec" id="founder">
+            <div class="founder on-dark">
+                <canvas data-field="founder" aria-hidden="true"></canvas>
+                <div class="founder-photo">
+                    <div class="portrait"><div class="portrait-disc"><img src="founder.webp" alt="Jamie Abrahams, founder of AppCraft Studios" width="775" height="796" loading="lazy" decoding="async"></div></div>
+                    <canvas data-field="halo" aria-hidden="true"></canvas>
+                </div>
+                <div class="founder-copy">
+                    <h2>Meet the founder</h2>
+                    <blockquote>“I started AppCraft to build software that people actually rely on — <span>the same standard we hold our own products to, applied to every client build.</span>”</blockquote>
+                    <div class="founder-meta"><div><b>Jamie Abrahams</b><small>Founder &amp; Lead Engineer</small></div><a class="pill pill-white" href="./pages/contact.html">Talk to Jamie</a></div>
+                    <ul class="founder-facts"><li><b>6</b><span>products designed and built</span></li><li><b>4</b><span>live in production</span></li><li><b>3</b><span>platforms: web, iOS, Android</span></li></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estimate -->
+        <section class="est on-dark" id="estimate">
+            <canvas data-field="cta" aria-hidden="true"></canvas>
+            <div class="est-pick">
+                <h2>What would yours cost?</h2>
+                <p id="est-intro">Pick what you need and how big it is. We’ll come back with a fixed quote after we’ve talked.</p>
+                <div class="opts" role="group" aria-label="What do you need?">
+                        <button type="button" class="opt" data-name="Website" data-service="websites" aria-pressed="false">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 9.500h18M6 7.300h.010M8.500 7.300h.010M7 13h5M7 16h3"/></svg></span>
+                            <span class="opt-text"><b>Website</b>Brings in enquiries</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                        <button type="button" class="opt" data-name="Integration" data-service="integrations" aria-pressed="true">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM22 17a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM8 7h5a3 3 0 0 1 3 3v0a3 3 0 0 1-3 3h-2a3 3 0 0 0-3 3v0a1 1 0 0 0 1 1h7"/></svg></span>
+                            <span class="opt-text"><b>Integration</b>Connects your tools</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                        <button type="button" class="opt" data-name="Accounting" data-service="accounting" aria-pressed="false">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8.500 7h7M8.500 11.500h.010M12 11.500h.010M15.500 11.500h.010M8.500 14.500h.010M12 14.500h.010M15.500 14.500v3M8.500 17.500h3.500"/></svg></span>
+                            <span class="opt-text"><b>Accounting</b>Keeps books straight</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                        <button type="button" class="opt" data-name="CRM system" data-service="crm" aria-pressed="true">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.500 8a3.500 3.500 0 1 1-7 0 3.500 3.500 0 0 1 7 0zM2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.400c2.200.7 3.500 2.700 3.500 5.600"/></svg></span>
+                            <span class="opt-text"><b>CRM system</b>Tracks every lead</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                        <button type="button" class="opt" data-name="Custom software" data-service="custom-software" aria-pressed="false">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
+                            <span class="opt-text"><b>Custom software</b>Fits how you work</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                        <button type="button" class="opt" data-name="Mobile app" data-service="apps" aria-pressed="false">
+                            <span class="opt-icon"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2.500h10a1.500 1.500 0 0 1 1.500 1.500v16a1.500 1.500 0 0 1-1.500 1.500H7A1.500 1.500 0 0 1 5.500 20V4A1.500 1.500 0 0 1 7 2.500zM10.500 18.500h3"/></svg></span>
+                            <span class="opt-text"><b>Mobile app</b>iOS and Android</span>
+                            <span class="opt-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span>
+                        </button>
+                </div>
+                <div class="est-row">
+                    <div><p id="size-label">Project size</p><div class="seg" role="group" aria-labelledby="size-label" id="sizes"><button type="button" aria-pressed="false">Small</button><button type="button" aria-pressed="true">Medium</button><button type="button" aria-pressed="false">Large</button></div></div>
+                    <div id="cur-wrap" hidden><p id="cur-label">Currency</p><div class="seg" role="group" aria-labelledby="cur-label" id="curs"><button type="button" aria-pressed="true">USD</button><button type="button" aria-pressed="false">EUR</button><button type="button" aria-pressed="false">GBP</button></div></div>
+                </div>
+            </div>
+            <div class="receipt-wrap">
+                <div class="receipt-slot"></div>
+                <form class="receipt" id="estimate-form" action="./pages/contact.html">
+                    <div class="r-row r-head"><span>APPCRAFT STUDIOS</span><span>ESTIMATE</span></div>
+                    <div aria-live="polite">
+                        <div class="r-lines" id="est-lines"></div>
+                        <div class="r-total"><span id="est-label">PRICE</span><strong id="est-total">Fixed quote</strong></div>
+                    </div>
+                    <p class="r-note" id="est-note">The price depends on scope, and you’ll have it before we start.</p>
+                    <label for="est-email">Your email</label>
+                    <input id="est-email" type="email" autocomplete="email" required>
+                    <button type="submit" class="pill pill-blue">Get my fixed quote</button>
+                </form>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site">
         <div class="wrap">
             <div class="foot-grid">
                 <div>
@@ -929,359 +352,7 @@
         </div>
     </footer>
 
-    <script>
-    (() => {
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Header background on scroll
-        const header = document.getElementById('main-header');
-        // Slides away while scrolling down, comes back on any scroll up, and turns light over light sections.
-        // Which areas are dark depends on the theme: by day the hero is light, by night everything is.
-        const zonesFor = () => document.documentElement.dataset.theme === 'light' ? [...document.querySelectorAll('.products, footer')] : null;
-        let darkZones = zonesFor();
-        let lastY = window.scrollY, ticking = false;
-        const onScroll = () => {
-            ticking = false;
-            const y = window.scrollY, mid = header.offsetHeight / 2;
-            const menuOpen = document.getElementById('mobile-menu').classList.contains('open');
-            header.classList.toggle('scrolled', y > 30);
-            if (Math.abs(y - lastY) > 6) {
-                header.classList.toggle('tucked', y > lastY && y > 160 && !menuOpen);
-                lastY = y;
-            }
-            header.classList.toggle('light', !!darkZones && !menuOpen && !darkZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }));
-        };
-        onScroll();
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-        header.addEventListener('focusin', () => header.classList.remove('tucked'));
-        document.addEventListener('themechange', () => { darkZones = zonesFor(); onScroll(); });
-
-        // Mobile menu
-        const toggle = document.getElementById('menu-toggle');
-        const menu = document.getElementById('mobile-menu');
-        const setMenu = open => {
-            menu.classList.toggle('open', open);
-            if (open) header.classList.remove('light', 'tucked');
-            toggle.setAttribute('aria-expanded', open);
-            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-            if (!open) onScroll();
-        };
-        toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-        menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-        document.addEventListener('click', e => { if (menu.classList.contains('open') && !header.contains(e.target)) setMenu(false); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); toggle.focus(); } });
-
-        // Reveal on scroll
-        const io = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
-        }, { threshold: 0.12 });
-        document.querySelectorAll('.reveal').forEach((el, i) => {
-            el.style.transitionDelay = (i % 4) * 70 + 'ms';
-            io.observe(el);
-        });
-
-        // Product tabs
-        const tabs = [...document.querySelectorAll('.tab')];
-        const select = tab => {
-            tabs.forEach(t => {
-                const on = t === tab;
-                t.setAttribute('aria-selected', on);
-                t.tabIndex = on ? 0 : -1;
-                document.getElementById(t.getAttribute('aria-controls')).classList.toggle('active', on);
-            });
-            const row = tab.parentElement;
-            if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: tab.offsetLeft - row.offsetLeft - 24, behavior: reduceMotion ? 'auto' : 'smooth' });
-            fitActive();
-            syncVideos();
-        };
-
-        // Keep the side media column at the videos' 3:4 shape at any width:
-        // its width is set to 3/4 of the copy's height (re-measured, since copy height depends on its width).
-        const stacked = window.matchMedia('(max-width: 1180px)');
-        function fitPanel(panel) {
-            if (!panel || !panel.classList.contains('active')) return;
-            if (stacked.matches) { panel.style.gridTemplateColumns = ''; return; }
-            const copy = panel.querySelector('.panel-copy');
-            const total = panel.clientWidth;
-            let w = total * 0.45;
-            for (let i = 0; i < 6; i++) {
-                panel.style.gridTemplateColumns = `minmax(0, 1fr) ${Math.round(w)}px`;
-                const target = Math.min(total * 0.56, Math.max(total * 0.36, copy.offsetHeight * 0.75));
-                if (Math.abs(target - w) < 1) break;
-                w = target;
-            }
-        }
-        const fitActive = () => fitPanel(document.querySelector('.panel.active'));
-        window.addEventListener('resize', fitActive);
-        stacked.addEventListener('change', fitActive);
-        if (document.fonts) document.fonts.ready.then(fitActive);
-        fitActive();
-
-        // Product videos: only the active panel's video plays, and only while the section is on screen.
-        let productsVisible = false;
-        const userPaused = new WeakSet();
-        const videos = [...document.querySelectorAll('.panel-media video')];
-        function setCtrl(v) {
-            const btn = v.parentElement.querySelector('.media-ctrl');
-            const paused = v.paused;
-            btn.classList.toggle('paused', paused);
-            btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
-            btn.querySelector('span').textContent = paused ? 'Play' : 'Pause';
-        }
-        function syncVideos() {
-            videos.forEach(v => {
-                const active = v.closest('.panel').classList.contains('active');
-                if (active && productsVisible && !reduceMotion && !userPaused.has(v)) {
-                    v.preload = 'auto';
-                    v.play().catch(() => {});
-                } else if (!v.paused) {
-                    v.pause();
-                }
-                setCtrl(v);
-            });
-        }
-        const midWidth = window.matchMedia('(min-width: 761px) and (max-width: 1180px)');
-        videos.forEach(v => {
-            const amb = document.createElement('canvas');
-            amb.className = 'ambient'; amb.width = 24; amb.height = 32; amb.setAttribute('aria-hidden', 'true');
-            if (v.poster) amb.style.backgroundImage = `url("${v.poster}")`;
-            v.before(amb);
-            const actx = amb.getContext('2d');
-            let n = 0;
-            const paint = () => {
-                if (v.paused || !midWidth.matches) return;
-                if (n++ % 6 === 0 && v.readyState >= 2) { try { actx.drawImage(v, 0, 0, 24, 32); } catch (e) {} }
-                requestAnimationFrame(paint);
-            };
-            v.addEventListener('play', () => requestAnimationFrame(paint));
-        });
-        videos.forEach(v => {
-            const bar = v.parentElement.querySelector('.media-progress i');
-            v.addEventListener('timeupdate', () => { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
-            v.addEventListener('play', () => setCtrl(v));
-            v.addEventListener('pause', () => setCtrl(v));
-            v.parentElement.querySelector('.media-ctrl').addEventListener('click', () => {
-                if (v.paused) { userPaused.delete(v); v.preload = 'auto'; v.play().catch(() => {}); }
-                else { userPaused.add(v); v.pause(); }
-            });
-        });
-        new IntersectionObserver(([e]) => { productsVisible = e.isIntersecting; syncVideos(); }, { threshold: 0.25 })
-            .observe(document.getElementById('products'));
-        tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => select(tab));
-            tab.addEventListener('keydown', e => {
-                const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-                if (!d) return;
-                const next = tabs[(i + d + tabs.length) % tabs.length];
-                select(next); next.focus();
-            });
-        });
-
-        /* ---------- Particle field ----------
-           Drifting points that link up when close, gently pulled toward a
-           target shape (a rounded diamond echoing the AppCraft mark) and
-           pushed away by the cursor. */
-        // A ring of particles orbiting the founder portrait, linked to their neighbours.
-        function haloRing(canvas) {
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const portrait = canvas.parentElement.querySelector('.portrait');
-            const cols = ['92,206,250', '72,150,255', '120,140,255'];
-            let w, h, cx, cy, r, pts = [], running = false, t = 0;
-            function resize() {
-                const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const rect = canvas.getBoundingClientRect(), pr = portrait.getBoundingClientRect();
-                w = rect.width; h = rect.height;
-                canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                cx = pr.left - rect.left + pr.width / 2; cy = pr.top - rect.top + pr.height / 2; r = pr.width / 2;
-                const n = Math.round(Math.max(40, Math.min(90, r * 0.36)));
-                pts = Array.from({ length: n }, (_, i) => ({
-                    a: (i / n) * Math.PI * 2 + Math.random() * 0.08,
-                    off: 10 + Math.random() * 22, wob: Math.random() * Math.PI * 2,
-                    sp: (0.0016 + Math.random() * 0.0012) * (i % 4 === 0 ? -1 : 1),
-                    s: Math.random() * 1.5 + 0.7, c: cols[i % cols.length]
-                }));
-            }
-            function draw() {
-                t += 0.012;
-                ctx.clearRect(0, 0, w, h);
-                const xy = pts.map(p => {
-                    p.a += p.sp;
-                    const rr = r + p.off + Math.sin(t + p.wob) * 6;
-                    return [cx + Math.cos(p.a) * rr, cy + Math.sin(p.a) * rr, p];
-                });
-                const L2 = 56 * 56;
-                for (let i = 0; i < xy.length; i++) for (let j = i + 1; j < xy.length; j++) {
-                    const dx = xy[i][0] - xy[j][0], dy = xy[i][1] - xy[j][1], d2 = dx * dx + dy * dy;
-                    if (d2 < L2) { ctx.strokeStyle = `rgba(72,192,240,${(1 - d2 / L2) * 0.4})`; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(xy[i][0], xy[i][1]); ctx.lineTo(xy[j][0], xy[j][1]); ctx.stroke(); }
-                }
-                for (const [x, y, p] of xy) { ctx.fillStyle = `rgba(${p.c},0.9)`; ctx.beginPath(); ctx.arc(x, y, p.s, 0, Math.PI * 2); ctx.fill(); }
-            }
-            const loop = () => { if (!running) return; draw(); requestAnimationFrame(loop); };
-            new ResizeObserver(() => { resize(); if (!running) draw(); }).observe(canvas);
-            resize();
-            if (reduceMotion) { draw(); return; }
-            new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(loop); }).observe(canvas);
-        }
-
-        function particleField(canvas, opts) {
-            const ctx = canvas.getContext('2d');
-            const o = Object.assign({ density: 0.00011, link: 120, color: '72,192,240', dots: ['92,206,250', '72,150,255', '120,140,255'], shape: false, mouse: true, speed: 0.25 }, opts);
-            const dayHero = () => o.shape && document.documentElement.dataset.theme === 'light';
-            let w, h, dpr, pts = [], targets = [], fade = 1, running = true, mouse = { x: -9999, y: -9999 };
-
-            // The AppCraft logo, traced from the artwork (units of the 357x350 source, centred on 180,175).
-            // One quarter is listed; the mark is that quarter turned four times.
-            function logoPoints() {
-                const wide = w > 900;
-                const r = Math.min(wide ? w * 0.19 : w * 0.38, h * 0.32);
-                const cx = wide ? Math.min(w * 0.745, w / 2 + 740 - r) : w * 0.5;
-                const cy = wide ? h * 0.5 : h * 0.62;
-                const k = r / 168;
-                const arc = Array.from({ length: 8 }, (_, i) => { const a = (-135 + i * 135 / 7) * Math.PI / 180; return [-37 + Math.cos(a) * 36, -81 + Math.sin(a) * 36]; });
-                const paths = [
-                    { p: [[-168, 0], [-83, -168], [0, -168]], a: 0.75 },   // outer edge
-                    { p: [[-72, 0], [0, -72]], a: 0.75 },                   // square cut-out
-                    { p: [[0, -168], [0, -72]], a: 0.45 },                  // fold
-                    { p: [[-168, 0], [0, -168]], a: 0.26 },                 // long diagonal
-                    { p: arc, a: 0.26, raw: true }                          // rounded band end
-                ];
-                const out = [], gap = wide ? 24 : 20;
-                for (let q = 0; q < 4; q++) {
-                    const turn = ([x, y]) => { for (let i = 0; i < q; i++) [x, y] = [-y, x]; return [cx + x * k, cy + y * k]; };
-                    for (const path of paths) {
-                        const c = path.p.map(turn);
-                        let nodes = [c[0]];
-                        for (let i = 1; i < c.length; i++) {
-                            const [x0, y0] = c[i - 1], [x1, y1] = c[i];
-                            const m = path.raw ? 1 : Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / gap));
-                            for (let j = 1; j <= m; j++) nodes.push([x0 + (x1 - x0) * j / m, y0 + (y1 - y0) * j / m]);
-                        }
-                        nodes.forEach(([x, y], i) => {
-                            // indigo top-left to cyan bottom-right, as in the artwork
-                            const t = Math.max(0, Math.min(1, ((x - cx) + (y - cy)) / (r * 2.4) + 0.5));
-                            out.push({ x, y, a: path.a, join: i > 0, c: dayHero()
-                                ? `${Math.round(42 - 18 * t)},${Math.round(63 + 105 * t)},${Math.round(184 + 56 * t)}`
-                                : `${Math.round(104 - 12 * t)},${Math.round(124 + 92 * t)},255` });
-                        });
-                    }
-                }
-                return out;
-            }
-
-            function resize() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const rect = canvas.getBoundingClientRect();
-                w = rect.width; h = rect.height;
-                canvas.width = w * dpr; canvas.height = h * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                const n = Math.max(30, Math.min(220, Math.round(w * h * o.density)));
-                targets = o.shape ? logoPoints() : [];
-                const shapeN = targets.length;
-                fade = o.shape && w <= 900 ? 0.4 : 1; // quieter where the logo sits behind the text
-                pts = Array.from({ length: shapeN + (o.shape ? Math.round(n * 0.4) : n) }, (_, i) => ({
-                    x: Math.random() * w, y: Math.random() * h,
-                    vx: (Math.random() - 0.5) * o.speed, vy: (Math.random() - 0.5) * o.speed,
-                    r: Math.random() * 1.6 + 0.6,
-                    target: i < shapeN ? targets[i] : null,
-                    phase: Math.random() * Math.PI * 2,
-                    c: i < shapeN ? targets[i].c : (dayHero() ? ['24,140,230', '24,96,216', '42,63,184'] : o.dots)[i % o.dots.length]
-                }));
-            }
-
-            let tick = 0;
-            function frame() {
-                if (!running) return;
-                tick += 0.01;
-                ctx.clearRect(0, 0, w, h);
-                for (const p of pts) {
-                    if (p.target) {
-                        // ease toward target with a slight drift
-                        const tx = p.target.x + Math.cos(tick + p.phase) * 1.8;
-                        const ty = p.target.y + Math.sin(tick * 1.3 + p.phase) * 1.8;
-                        p.vx += (tx - p.x) * 0.009; p.vy += (ty - p.y) * 0.009;
-                        p.vx *= 0.9; p.vy *= 0.9;
-                    } else {
-                        if (p.x < 0 || p.x > w) p.vx *= -1;
-                        if (p.y < 0 || p.y > h) p.vy *= -1;
-                    }
-                    if (o.mouse) {
-                        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-                        if (d2 < 14000) { const f = (14000 - d2) / 14000 * 0.9; const d = Math.sqrt(d2) || 1; p.vx += dx / d * f; p.vy += dy / d * f; }
-                    }
-                    p.x += p.vx; p.y += p.vy;
-                }
-                const L = o.link, L2 = L * L;
-                for (let i = 0; i < pts.length; i++) {
-                    const a = pts[i];
-                    for (let j = i + 1; j < pts.length; j++) {
-                        const b = pts[j];
-                        if (a.target || b.target) continue; // the logo draws its own edges below
-                        const dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
-                        if (d2 < L2) {
-                            ctx.strokeStyle = `rgba(${dayHero() ? '24,96,216' : o.color},${(1 - d2 / L2) * 0.28})`;
-                            ctx.lineWidth = 0.8;
-                            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                        }
-                    }
-                }
-                for (let i = 1; i < targets.length; i++) {
-                    if (!targets[i].join) continue;
-                    const a = pts[i - 1], b = pts[i];
-                    const d = Math.hypot(a.x - b.x, a.y - b.y);
-                    if (d > 130) continue; // edges knit together as the particles arrive
-                    ctx.strokeStyle = `rgba(${b.c},${b.target.a * (1 - d / 130) * fade})`;
-                    ctx.lineWidth = b.target.a > 0.5 ? 1.5 : 1;
-                    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-                }
-                for (const p of pts) {
-                    ctx.fillStyle = `rgba(${p.c},${p.target ? 0.95 * fade : 0.55})`;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-                }
-                requestAnimationFrame(frame);
-            }
-
-            const host = canvas.parentElement;
-            let onScreen = false, hovered = !o.hover;
-            const go = () => { const was = running; running = onScreen && hovered; if (running && !was) requestAnimationFrame(frame); };
-            if (o.hover) {
-                host.addEventListener('pointerenter', () => { hovered = true; go(); });
-                host.addEventListener('pointerleave', () => { hovered = false; go(); });
-            }
-            host.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-            host.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-            // Reduced motion: one still frame with the logo already in place, redrawn on resize.
-            const still = () => { pts.forEach(p => { if (p.target) { p.x = p.target.x; p.y = p.target.y; } }); running = true; frame(); running = false; };
-            new ResizeObserver(() => { resize(); if (reduceMotion) still(); }).observe(canvas);
-            if (o.shape) document.addEventListener('themechange', () => { resize(); if (reduceMotion) still(); });
-            resize();
-            if (reduceMotion) { still(); return; }
-            // Pause when off-screen to save battery.
-            running = false;
-            new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; go(); }).observe(canvas);
-        }
-
-        particleField(document.getElementById('particles'), { shape: true, density: 0.00016, link: 110 });
-        particleField(document.getElementById('founder-particles'), { density: 0.00007, link: 120, speed: 0.2 });
-        particleField(document.getElementById('cta-particles'), { density: 0.00009, link: 130, speed: 0.3 });
-        document.querySelectorAll('.mini-particles').forEach(c => particleField(c, { density: 0.00025, link: 90, speed: 0.2, mouse: false }));
-        const lightDots = { color: '24,96,216', dots: ['24,168,240', '24,96,216', '42,63,184'] };
-        document.querySelectorAll('.section-particles').forEach(c => particleField(c, Object.assign({ density: 0.00005, link: 140, speed: 0.18 }, lightDots)));
-        particleField(document.querySelector('.more-particles'), { density: 0.00022, link: 100, speed: 0.22, color: '255,255,255', dots: ['255,255,255', '200,235,255', '170,200,255'] });
-        document.querySelectorAll('.founder-facts li').forEach(card => {
-            const c = document.createElement('canvas');
-            c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
-            card.prepend(c);
-            particleField(c, { density: 0.0012, link: 60, speed: 0.3, hover: true });
-        });
-        haloRing(document.querySelector('.founder-photo .halo'));
-        document.querySelectorAll('.services-grid .svc:not(.feature):not(.more), .proof-list li').forEach(card => {
-            const c = document.createElement('canvas');
-            c.className = 'card-particles'; c.setAttribute('aria-hidden', 'true');
-            card.prepend(c);
-            particleField(c, Object.assign({ density: 0.0004, link: 80, speed: 0.3, hover: true }, lightDots));
-        });
-    })();
-    </script>
+    <script src="assets/site.js"></script>
+    <script src="assets/home.js"></script>
 </body>
 </html>

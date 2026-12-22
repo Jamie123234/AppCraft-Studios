@@ -118,6 +118,18 @@
         const wanted = new URLSearchParams(location.search).get('service');
         const match = wanted && [...subject.options].find(op => op.dataset.service === wanted);
         if (match) subject.value = match.value;
+        // Details carried over from the homepage estimate
+        try {
+            const est = JSON.parse(sessionStorage.getItem('estimate'));
+            if (est) {
+                sessionStorage.removeItem('estimate');
+                const op = [...subject.options].find(x => x.dataset.service === est.service);
+                if (op) subject.value = op.value;
+                contactForm.elements.email.value = est.email || '';
+                contactForm.elements.body.value = est.body || '';
+                contactForm.elements.body.dispatchEvent(new Event('input'));
+            }
+        } catch (err) { /* nothing to carry over */ }
         contactForm.addEventListener('submit', e => {
             e.preventDefault();
             const f = contactForm.elements;
