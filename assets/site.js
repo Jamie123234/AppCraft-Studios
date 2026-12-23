@@ -1,4 +1,4 @@
-// AppCraft Studios: shared behaviour for the inner pages.
+// AppCraft Studios: shared behaviour for every page.
 (() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -153,6 +153,16 @@
         map.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
     }
 
+    // A blurred dot, drawn as a soft glow
+    const softDot = window.softDot = (ctx, x, y, r, c) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${c},0.34)`);
+        g.addColorStop(0.45, `rgba(${c},0.16)`);
+        g.addColorStop(1, `rgba(${c},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    };
+
     // Particle network (same look as the homepage)
     function particleField(canvas, opts) {
         const ctx = canvas.getContext('2d');
@@ -160,7 +170,7 @@
         const day = () => !!canvas.closest('.page-hero') && document.documentElement.dataset.theme === 'light';
         const pal = () => day() ? { color: '24,96,216', dots: ['24,140,230', '24,96,216', '42,63,184'] } : o;
         let w, h, dpr, pts = [], running = true;
-        const mouse = { x: -9999, y: -9999 };
+        const mouse = { x: -9999, y: -9999 }, lean = { x: 0, y: 0 };
 
         function resize() {
             dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -172,7 +182,7 @@
             pts = Array.from({ length: n }, (_, i) => ({
                 x: Math.random() * w, y: Math.random() * h,
                 vx: (Math.random() - 0.5) * o.speed, vy: (Math.random() - 0.5) * o.speed,
-                r: Math.random() * 1.6 + 0.6,
+                r: Math.random() * 1.6 + 0.6, z: Math.random(),
                 c: pal().dots[i % o.dots.length]
             }));
         }
@@ -192,6 +202,11 @@
                 }
                 p.x += p.vx; p.y += p.vy;
             }
+            // near dots shift more than far ones as the pointer moves, so the field has depth
+            const inside = mouse.x > -999;
+            lean.x += ((inside ? mouse.x / w - 0.5 : 0) - lean.x) * 0.05;
+            lean.y += ((inside ? mouse.y / h - 0.5 : 0) - lean.y) * 0.05;
+            for (const p of pts) { p.sx = p.x - lean.x * 70 * p.z; p.sy = p.y - lean.y * 70 * p.z; }
             const L2 = o.link * o.link;
             for (let i = 0; i < pts.length; i++) {
                 const a = pts[i];
@@ -200,11 +215,14 @@
                     if (d2 < L2) {
                         ctx.strokeStyle = `rgba(${pal().color},${(1 - d2 / L2) * 0.28})`;
                         ctx.lineWidth = 0.8;
-                        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+                        ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.stroke();
                     }
                 }
             }
-            for (const p of pts) { ctx.fillStyle = `rgba(${p.c},0.6)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+            for (const p of pts) {
+                if (p.z > 0.9) softDot(ctx, p.sx, p.sy, 5 + p.r * 5, p.c); // closest to you, so out of focus
+                else { ctx.fillStyle = `rgba(${p.c},${0.35 + p.z * 0.4})`; ctx.beginPath(); ctx.arc(p.sx, p.sy, p.r, 0, Math.PI * 2); ctx.fill(); }
+            }
             requestAnimationFrame(frame);
         }
 
@@ -227,4 +245,95 @@
         const preset = c.dataset.particles;
         particleField(c, preset === 'soft' ? { density: 0.00008, link: 130, speed: 0.2 } : { density: 0.00012, link: 120 });
     });
+
+    /* ---------- Motion ----------
+       Everything here is extra: without it, or with "reduce motion" switched on, the pages simply stand still. */
+    if (document.body.classList.contains('home') && !reduceMotion) {
+        document.documentElement.classList.add('moves');
+        const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        // 1. Things below the fold come into focus as you reach them, one after another
+        const focusIn = [...document.querySelectorAll(
+            '.sec > h2, .own-head, .show-bar, .row-copy, .end > h2, .end > div, .est-pick > h2, .est-pick > p, .duo h2, .caps > *, .how > *, .steps > *, .pains > *, .glass-grid > *, .others > *, .plain > *, .facts > *, .opts > *, .qa > *')];
+        const liftIn = [...document.querySelectorAll('.show, .row-art, .prod .product-tall, .shots > *, .founder, .receipt-wrap')];
+        const arrive = new IntersectionObserver(entries => {
+            entries.filter(e => e.isIntersecting).forEach((e, i) => {
+                const el = e.target;
+                arrive.unobserve(el);
+                el.style.setProperty('--wait', Math.min(i, 8) * 75 + 'ms');
+                el.classList.replace('unseen', el.dataset.arrive);
+                const done = ev => { if (ev.target !== el) return; el.classList.remove(el.dataset.arrive); el.removeAttribute('data-arrive'); el.style.removeProperty('--wait'); el.removeEventListener('animationend', done); };
+                el.addEventListener('animationend', done);
+            });
+        }, { rootMargin: '0px 0px -7% 0px' });
+        [[focusIn, 'focus-in'], [liftIn, 'lift-in']].forEach(([list, how]) => list.forEach(el => {
+            if (el.getBoundingClientRect().top < innerHeight * 0.96) return; // already on screen: leave it alone
+            el.dataset.arrive = how;
+            el.classList.add('unseen');
+            arrive.observe(el);
+        }));
+
+        // 2. Parallax. --sy runs from about 1 (entering at the bottom) to -1 (leaving at the top); --px and --py follow the pointer.
+        const layers = [...document.querySelectorAll('.row-art, .prod .product-tall, .shots, .portrait, .feats')].map(el => ({ el, box: el.classList.contains('feats') ? el : el.parentElement, on: false, now: 0 }));
+        const hero = document.querySelector('.hero, .page-hero');
+        const lean = { x: 0, y: 0, tx: 0, ty: 0, down: 0 };
+        let looping = false;
+        const tick = () => {
+            let busy = false;
+            const vh = innerHeight;
+            for (const l of layers) {
+                if (!l.on) continue;
+                const b = l.box.getBoundingClientRect(), want = Math.max(-1.2, Math.min(1.2, (b.top + b.height / 2 - vh / 2) / vh));
+                const step = (want - l.now) * 0.16;
+                if (Math.abs(step) < 0.0006) continue;
+                l.now += step; busy = true;
+                l.el.style.setProperty('--sy', l.now.toFixed(4));
+            }
+            if (hero) {
+                const down = Math.min(1, scrollY / (hero.offsetHeight || 1));
+                const dx = (lean.tx - lean.x) * 0.07, dy = (lean.ty - lean.y) * 0.07, dd = down - lean.down;
+                if (Math.abs(dx) + Math.abs(dy) > 0.0008 || dd) {
+                    lean.x += dx; lean.y += dy; lean.down = down; busy = true;
+                    hero.style.setProperty('--px', lean.x.toFixed(4));
+                    hero.style.setProperty('--py', lean.y.toFixed(4));
+                    hero.style.setProperty('--down', down.toFixed(4));
+                }
+            }
+            if (busy) requestAnimationFrame(tick); else looping = false;
+        };
+        const go = () => { if (!looping) { looping = true; requestAnimationFrame(tick); } };
+        const near = new IntersectionObserver(entries => { entries.forEach(e => { layers.forEach(l => { if (l.box === e.target) l.on = e.isIntersecting; }); }); go(); }, { rootMargin: '15% 0px' });
+        new Set(layers.map(l => l.box)).forEach(b => near.observe(b));
+        addEventListener('scroll', go, { passive: true });
+        addEventListener('resize', go);
+
+        if (finePointer) {
+            if (hero) {
+                hero.addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); lean.tx = (e.clientX - b.left) / b.width * 2 - 1; lean.ty = (e.clientY - b.top) / b.height * 2 - 1; go(); });
+                hero.addEventListener('pointerleave', () => { lean.tx = lean.ty = 0; go(); });
+            }
+            // 3. Light that follows the pointer across a card, and a slight tilt on the product cards
+            document.addEventListener('pointermove', e => {
+                const card = e.target.closest && e.target.closest('.glass, .opt, .others a, .slide, .own-art');
+                if (!card) return;
+                const b = card.getBoundingClientRect(), x = (e.clientX - b.left) / b.width, y = (e.clientY - b.top) / b.height;
+                card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+                card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+                if (card.matches('.slide, .own-art')) { card.style.setProperty('--ry', ((x - 0.5) * 5).toFixed(2) + 'deg'); card.style.setProperty('--rx', ((0.5 - y) * 5).toFixed(2) + 'deg'); }
+            }, { passive: true });
+            document.querySelectorAll('.slide, .own-art').forEach(c => c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); }));
+        }
+
+        // 4. Opening a product: its artwork travels from the card to the top of the product's page (and back), where the browser supports it
+        const artFor = url => {
+            const key = (url && url.match(/\/pages\/([a-z-]+)(?:\.html)?(?:[?#]|$)/) || [])[1];
+            const el = key && (document.querySelector(`#show-${key} .slide-art`) || document.querySelector(`.own-art[href$="/${key}.html"]`));
+            if (!el) return null;
+            const b = el.getBoundingClientRect();
+            return b.bottom > 0 && b.top < innerHeight && b.right > 0 && b.left < innerWidth ? el : null;
+        };
+        const lend = (el, transition) => { if (!el) return; el.style.viewTransitionName = 'product-art'; transition.finished.finally(() => { el.style.viewTransitionName = ''; }); };
+        addEventListener('pageswap', e => { if (e.viewTransition && e.activation) lend(artFor(e.activation.entry.url), e.viewTransition); });
+        addEventListener('pagereveal', e => { const from = window.navigation && navigation.activation && navigation.activation.from; if (e.viewTransition && from) lend(artFor(from.url), e.viewTransition); });
+    }
 })();

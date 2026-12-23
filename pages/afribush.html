@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
+    <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AfriBush is a safari app in development for places with no phone signal: offline maps, animal sightings and group chat, with a clip-on radio linking vehicles.">
+    <title>AfriBush: the safari app that works with no signal | AppCraft</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/afribush.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="AfriBush: the safari app that works with no signal | AppCraft">
+    <meta property="og:description" content="AfriBush is a safari app in development for places with no phone signal: offline maps, animal sightings and group chat, with a clip-on radio linking vehicles.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/afribush.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/afribush.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AfriBush">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.appcraftstudios.com/pages/products.html"},{"@type":"ListItem","position":3,"name":"AfriBush","item":"https://www.appcraftstudios.com/pages/afribush.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a safari app that works without signal?","acceptedAnswer":{"@type":"Answer","text":"That’s what AfriBush is being built to do. Maps, your position, your sightings and your journal are designed to work with no phone network."}},{"@type":"Question","name":"When can I get it?","acceptedAnswer":{"@type":"Answer","text":"Not yet. It’s still in development and isn’t in the app stores. Early access is planned to open one reserve at a time."}},{"@type":"Question","name":"How do vehicles talk with no phone signal?","acceptedAnswer":{"@type":"Answer","text":"Each vehicle carries a small radio that connects to a phone by Bluetooth, and messages go from radio to radio. Range is less in thick bush or hills than in open country."}},{"@type":"Question","name":"Could sharing sightings put rhinos at risk?","acceptedAnswer":{"@type":"Answer","text":"For visitors, the app moves the position of a rhino, pangolin or den by 15 to 30 km before the sighting is saved or shared. Photos and notes can still give a place away, so leave those out."}},{"@type":"Question","name":"Can it tell one lion from another?","acceptedAnswer":{"@type":"Answer","text":"It compares your photo with the lions a reserve has registered and suggests a match. It can only recognise animals that have been registered, so confirm the match by eye."}}]}]}</script>
+    <!-- /Search and sharing -->
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
+    </header>
+
+    <main id="main">
+        <!-- Product page -->
+        <section class="page-hero pp p-afribush" style="--tint: rgba(52,140,88,0.55)">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in app-in">
+                <div>
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="./products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">AfriBush</span></nav>
+                    <div class="row-id"><img src="../assets/img/icon-afribush.webp" alt="" width="52" height="52"><span><b>AfriBush</b><br>In development</span></div>
+                    <h1>Find your way <span>with no signal.</span></h1>
+                    <p>AfriBush is a safari app we’re building for places with no phone signal. Maps, animal sightings and group chat keep working, and a small clip-on radio links your vehicles.</p>
+                    <div class="row-links"><a class="pill pill-blue" href="./contact.html?service=afribush">Ask about early access</a><a class="underlined" href="https://afribush.com/" target="_blank" rel="noopener noreferrer">Visit AfriBush</a></div>
+                    <p class="pp-note">In development. It isn’t in the app stores yet.</p>
+                </div>
+                <div class="app-art"><svg viewBox="0 0 440 560" role="img" aria-label="AfriBush offline map with a lion sighting, shown on a rugged radio handheld" style="position:absolute;left:50%;top:14px;width:400px;margin-left:-200px;height:509px;font-family:Archivo,sans-serif;filter:drop-shadow(0 30px 28px rgba(0,0,0,0.6))"><defs><linearGradient id="ab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B7265"/><stop offset="0.04" stop-color="#33382F"/><stop offset="0.95" stop-color="#262A22"/><stop offset="1" stop-color="#5C6356"/></linearGradient><linearGradient id="af" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D4338"/><stop offset="1" stop-color="#22261E"/></linearGradient><linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6DDBB"/><stop offset="1" stop-color="#CFC394"/></linearGradient><linearGradient id="at" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#15170F"/><stop offset="0.45" stop-color="#4C5148"/><stop offset="1" stop-color="#15170F"/></linearGradient><clipPath id="afc"><rect x="42" y="78" width="356" height="500" rx="10"/></clipPath></defs><rect x="340" y="-30" width="28" height="80" rx="10" fill="url(#at)"/><rect x="334" y="28" width="40" height="22" rx="5" fill="#1B1E15"/><rect x="3" y="150" width="14" height="62" rx="5" fill="#D98A2B"/><rect x="3" y="226" width="14" height="42" rx="5" fill="#15180F"/><rect x="10" y="40" width="420" height="600" rx="40" fill="url(#ab)"/><rect x="17" y="46" width="406" height="600" rx="34" fill="url(#af)"/><path d="M10 120V80a40 40 0 0 1 40-40h40l-14 22H62a30 30 0 0 0-30 30v14z" fill="#171A12"/><path d="M430 120V80a40 40 0 0 0-40-40h-40l14 22h14a30 30 0 0 1 30 30v14z" fill="#171A12"/><circle cx="30" cy="60" r="6" fill="#4C5148"/><path d="M26.5 56.5l7 7" stroke="#15180F" stroke-width="2"/><circle cx="410" cy="60" r="6" fill="#4C5148"/><path d="M406.5 56.5l7 7" stroke="#15180F" stroke-width="2"/><rect x="36" y="72" width="368" height="520" rx="15" fill="#040503"/><g clip-path="url(#afc)"><rect x="42" y="78" width="356" height="500" fill="url(#am)"/><path d="M42 78H270C250 170 320 240 280 340S230 460 250 580H42Z" fill="#BFCB92"/><ellipse cx="136.0" cy="190" rx="159.0" ry="106" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="137.5" cy="191" rx="127.5" ry="85" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="139.0" cy="192" rx="96.0" ry="64" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="140.5" cy="193" rx="64.5" ry="43" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="142.0" cy="194" rx="33.0" ry="22" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(-18 136 190)"/><ellipse cx="352.0" cy="392" rx="159.0" ry="106" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="353.5" cy="393" rx="127.5" ry="85" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="355.0" cy="394" rx="96.0" ry="64" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="356.5" cy="395" rx="64.5" ry="43" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><ellipse cx="358.0" cy="396" rx="33.0" ry="22" fill="#5E8A4F" fill-opacity="0.13" stroke="#55794A" stroke-width="1.1" stroke-opacity="0.7" transform="rotate(24 352 392)"/><circle cx="64" cy="300" r="6" fill="#4B7442"/><circle cx="62.5" cy="298.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="82" cy="314" r="8" fill="#4B7442"/><circle cx="80.5" cy="312.5" r="4.4" fill="#7BA468"/><circle cx="70" cy="332" r="5" fill="#4B7442"/><circle cx="68.5" cy="330.5" r="2.75" fill="#7BA468"/><circle cx="300" cy="120" r="6" fill="#4B7442"/><circle cx="298.5" cy="118.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="322" cy="132" r="8" fill="#4B7442"/><circle cx="320.5" cy="130.5" r="4.4" fill="#7BA468"/><circle cx="346" cy="118" r="5" fill="#4B7442"/><circle cx="344.5" cy="116.5" r="2.75" fill="#7BA468"/><circle cx="318" cy="390" r="7" fill="#4B7442"/><circle cx="316.5" cy="388.5" r="3.8500000000000005" fill="#7BA468"/><circle cx="340" cy="402" r="6" fill="#4B7442"/><circle cx="338.5" cy="400.5" r="3.3000000000000003" fill="#7BA468"/><circle cx="150" cy="392" r="5" fill="#4B7442"/><circle cx="148.5" cy="390.5" r="2.75" fill="#7BA468"/><circle cx="168" cy="402" r="7" fill="#4B7442"/><circle cx="166.5" cy="400.5" r="3.8500000000000005" fill="#7BA468"/><circle cx="238" cy="132" r="5" fill="#4B7442"/><circle cx="236.5" cy="130.5" r="2.75" fill="#7BA468"/><circle cx="48" cy="250" r="5" fill="#4B7442"/><circle cx="46.5" cy="248.5" r="2.75" fill="#7BA468"/><path d="M322 60C292 150 372 210 332 300S242 420 282 600" fill="none" stroke="#2F7896" stroke-width="18" stroke-opacity="0.35"/><path d="M322 60C292 150 372 210 332 300S242 420 282 600" fill="none" stroke="#5FB2CE" stroke-width="12"/><path d="M36 470C140 440 170 370 250 360S370 270 430 260" fill="none" stroke="#A8925E" stroke-width="9"/><path d="M36 470C140 440 170 370 250 360S370 270 430 260" fill="none" stroke="#FFF9E8" stroke-width="5.5"/><path class="flow" d="M112 446L212 262L360 280" fill="none" stroke="#C2410C" stroke-width="4" stroke-dasharray="3 15" stroke-linecap="round"/><circle class="pulse" cx="212" cy="262" r="24" fill="#F0A030" fill-opacity="0.28"/><circle cx="212" cy="262" r="9" fill="#F0A030" stroke="#fff" stroke-width="3"/><rect x="145.0" y="208" width="134" height="33" rx="16.5" fill="#14201A"/><path d="M205 240h14l-7 8z" fill="#14201A"/><text x="212" y="230" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">Lion, 2 adults</text><circle cx="112" cy="446" r="9" fill="#1D57E6" stroke="#fff" stroke-width="3"/><rect x="83.0" y="392" width="58" height="33" rx="16.5" fill="#14201A"/><path d="M105 424h14l-7 8z" fill="#14201A"/><text x="112" y="414" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">You</text><circle cx="360" cy="280" r="9" fill="#fff" stroke="#fff" stroke-width="3"/><rect x="324.0" y="226" width="72" height="33" rx="16.5" fill="#14201A"/><path d="M353 258h14l-7 8z" fill="#14201A"/><text x="360" y="248" font-size="16.5" fill="#fff" font-weight="600" text-anchor="middle">Guide</text><rect x="42" y="78" width="356" height="42" fill="#101711" fill-opacity="0.93"/><text x="58" y="105" font-size="16" fill="#F0B24A" font-weight="600" text-anchor="start">No signal</text><text x="384" y="105" font-size="16" fill="#A9DDA9" font-weight="600" text-anchor="end">Radio link on</text><path d="M42 78H300L130 580H42Z" fill="#fff" opacity="0.07"/></g></svg></div>
+            </div>
+        </section>
+        <section class="sec">
+            <h2>From the app we’re building</h2>
+            <div class="shots" tabindex="0" role="region" aria-label="AfriBush screenshots"><figure><img src="../assets/img/products/afribush-map.webp" alt="AfriBush: Your position, your group and what they’ve spotted." width="640" height="1156" loading="lazy" decoding="async"><figcaption>Your position, your group and what they’ve spotted.</figcaption></figure><figure><img src="../assets/img/products/afribush-sighting.webp" alt="AfriBush: Log an animal in a few taps." width="640" height="1156" loading="lazy" decoding="async"><figcaption>Log an animal in a few taps.</figcaption></figure><figure><img src="../assets/img/products/afribush-bush-id.webp" alt="AfriBush: Recognise a known animal from a photo." width="640" height="1156" loading="lazy" decoding="async"><figcaption>Recognise a known animal from a photo.</figcaption></figure><figure><img src="../assets/img/products/afribush-radio.webp" alt="AfriBush: The BushLink radio, as designed." width="640" height="1156" loading="lazy" decoding="async"><figcaption>The BushLink radio, as designed.</figcaption></figure></div>
+            <p class="pp-note">Screens from a development version, and they may change. The radio is a design image. Map data © OpenStreetMap contributors, © CARTO.</p>
+        </section>
+        <section class="sec on-dark feats" style="--tint: rgba(52,140,88,0.55)">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>What AfriBush is being built to do</h2>
+            <div class="glass-grid"><div class="glass"><h3>Keep the map working</h3><p>Save a map of the central part of your reserve before you leave, with its main rivers, waterholes and tracks.</p></div><div class="glass"><h3>Share what you see</h3><p>Drop a pin with the animal, how many and what they’re doing. It shows on your group’s maps, and on other AfriBush phones in radio range.</p></div><div class="glass"><h3>Chat between vehicles</h3><p>Messages travel from radio to radio, with no phone network.</p></div><div class="glass"><h3>Talk hands-free</h3><p>Hold a button and speak. Your words are sent as text and read aloud in the other vehicle.</p></div><div class="glass"><h3>Call for help</h3><p>Hold SOS for three seconds to send your last known position to AfriBush radios in range. It doesn’t replace the emergency services.</p></div><div class="glass"><h3>Move rhino pins</h3><p>When a visitor logs a rhino, pangolin or den, the phone moves the pin 15 to 30 km away before it’s saved or shared.</p></div><div class="glass"><h3>Recognise an animal</h3><p>Compare a photo with the animals a reserve’s staff have added, on the phone itself.</p></div><div class="glass"><h3>Keep a trip journal</h3><p>Your sightings become a diary with a map, species list and photos, ready to export as a PDF.</p></div><div class="glass"><h3>Help reserve staff</h3><p>A web console where rangers see alerts and sightings as they come in.</p></div></div>
+        </section>
+        <section class="sec">
+            <h2>How it works</h2>
+            <ol class="how"><li><h3>Save your reserve</h3><p>Pick where you’re going and save the map while you have Wi-Fi.</p></li><li><h3>Pair the radio</h3><p>Your phone connects to the BushLink radio on your vehicle by Bluetooth.</p></li><li><h3>Bring your group in</h3><p>Share a six-character code with the other vehicles.</p></li><li><h3>Take the trip home</h3><p>Export your journal with its map, species list and photos.</p></li></ol>
+        </section>
+        <section class="sec sec-line">
+            <div class="duo">
+                <div><h2>Who it’s for</h2><ul class="plain"><li>Safari travellers in one or more vehicles</li><li>Guides and trackers</li><li>Lodges and operators running several vehicles</li><li>Wildlife photographers</li><li>Reserves and rangers</li></ul></div>
+                <div><h2>Works with</h2><ul class="plain"><li>iPhone and Android<small>The same app is being built for both</small></li><li>BushLink radio<small>A prototype today, designed to reach 5 to 15 km in open country. With no signal, group chat, shared sightings and SOS need it</small></li></ul></div>
+            </div>
+        </section>
+        <section class="sec sec-pale" id="questions">
+            <h2>Common questions</h2>
+            <div class="qa"><details><summary>Is there a safari app that works without signal?<i aria-hidden="true"></i></summary><div class="qa-a"><p>That’s what AfriBush is being built to do. Maps, your position, your sightings and your journal are designed to work with no phone network.</p></div></details><details><summary>When can I get it?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Not yet. It’s still in development and isn’t in the app stores. Early access is planned to open one reserve at a time.</p></div></details><details><summary>How do vehicles talk with no phone signal?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Each vehicle carries a small radio that connects to a phone by Bluetooth, and messages go from radio to radio. Range is less in thick bush or hills than in open country.</p></div></details><details><summary>Could sharing sightings put rhinos at risk?<i aria-hidden="true"></i></summary><div class="qa-a"><p>For visitors, the app moves the position of a rhino, pangolin or den by 15 to 30 km before the sighting is saved or shared. Photos and notes can still give a place away, so leave those out.</p></div></details><details><summary>Can it tell one lion from another?<i aria-hidden="true"></i></summary><div class="qa-a"><p>It compares your photo with the lions a reserve has registered and suggests a match. It can only recognise animals that have been registered, so confirm the match by eye.</p></div></details></div>
+            <p class="pp-note">Something else? <a class="underlined" href="./contact.html?service=afribush">Ask us</a></p>
+        </section>
+        <section class="sec">
+            <h2>More of our products</h2>
+            <div class="others"><a href="./slip-scan.html"><img src="../assets/img/icon-slip-scan.webp" alt="" width="48" height="48"><span><b>Slip-Scan</b>Reads receipts, gets them approved and sends them to your books.</span></a><a href="./upbook.html"><img src="../upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b>An AI bookkeeper and accountant you talk to in plain English.</span></a><a href="./finyang.html"><img src="../finyang-logo.svg" alt="" width="48" height="48"><span><b>FinYang AI</b>Reads bank statements and checks them against the bank’s own totals.</span></a><a href="./cravematch.html"><img src="../assets/img/icon-cravematch.webp" alt="" width="48" height="48"><span><b>CraveMatch</b>Swipe to choose dinner, and cook what’s already in your fridge.</span></a><a href="./rafiki.html"><img src="../rafiki-icon.svg" alt="" width="48" height="48"><span><b>Rafiki</b>An AI helper anyone can text, from any phone.</span></a></div>
+        </section>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Want something like this for your business?</h2>
+            <div><p>The team behind AfriBush builds software, apps and websites for clients, and helps customers find them.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
+        </section>
+    </main>
+
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
+                </div>
+                <div>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

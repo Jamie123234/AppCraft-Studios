@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
+    <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FinYang AI reads PDF bank statements, checks them against the bank’s own totals, and shows cash flow, debt cover and signs of tampering. For lenders and accountants.">
+    <title>FinYang AI: bank statement analysis software | AppCraft Studios</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/finyang.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="FinYang AI: bank statement analysis software | AppCraft Studios">
+    <meta property="og:description" content="FinYang AI reads PDF bank statements, checks them against the bank’s own totals, and shows cash flow, debt cover and signs of tampering. For lenders and accountants.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/finyang.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/finyang.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="FinYang AI">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"SoftwareApplication","name":"FinYang AI","description":"FinYang AI reads PDF bank statements, checks them against the bank’s own totals, and shows cash flow, debt cover and signs of tampering. For lenders and accountants.","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.appcraftstudios.com/pages/finyang.html","image":"https://www.appcraftstudios.com/assets/og/finyang.jpg","publisher":{"@id":"https://www.appcraftstudios.com/#org"},"sameAs":["https://finyang.net/"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.appcraftstudios.com/pages/products.html"},{"@type":"ListItem","position":3,"name":"FinYang AI","item":"https://www.appcraftstudios.com/pages/finyang.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can it read statements from any bank?","acceptedAnswer":{"@type":"Answer","text":"It reads the page as printed instead of matching it to a bank’s template, so a bank it hasn’t seen before isn’t a barrier. If it can’t check a statement against its own totals, it tells you."}},{"@type":"Question","name":"How can I tell if a bank statement has been altered?","acceptedAnswer":{"@type":"Answer","text":"Each line should move the running balance by exactly its own amount. FinYang checks that chain and shows the rows where it breaks. That’s a reason to look closer, not proof."}},{"@type":"Question","name":"Can it turn PDF statements into Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. It builds one categorised ledger from the PDFs and exports it as an Excel workbook with real numbers and dates."}},{"@type":"Question","name":"Does FinYang decide whether to approve a loan?","acceptedAnswer":{"@type":"Answer","text":"No. It gives you the figures and a suggested outcome against your own limits. The decision stays with you."}},{"@type":"Question","name":"What’s in each plan?","acceptedAnswer":{"@type":"Answer","text":"The free and Silver plans show where the money went, and the free plan reads up to 5 pages per document. Loan affordability and altered-statement checks are on Platinum and Gold, and loan affordability isn’t available in every country. Prices are on finyang.net."}},{"@type":"Question","name":"Are my statements used to train AI?","acceptedAnswer":{"@type":"Answer","text":"No. FinYang’s privacy policy says statements aren’t used to train AI and are never sold. You can delete your documents yourself."}}]}]}</script>
+    <!-- /Search and sharing -->
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
+    </header>
+
+    <main id="main">
+        <!-- Product page -->
+        <section class="page-hero pp p-finyang" style="--tint: rgba(214,170,70,0.3)">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in app-in">
+                <div>
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="./products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">FinYang AI</span></nav>
+                    <div class="row-id"><img src="../finyang-logo.svg" alt="" width="52" height="52"><span><b>FinYang AI</b><br>Live on the web</span></div>
+                    <h1>Statements in. <span>Checked figures out.</span></h1>
+                    <p>FinYang AI reads bank statements and accounts, and checks them against the bank’s own printed totals. Then it shows where the money went, whether a loan looks affordable, and what looks out of place.</p>
+                    <div class="row-links"><a class="pill pill-blue" href="https://finyang.net/#sandbox" target="_blank" rel="noopener noreferrer">Try the live sample</a><a class="underlined" href="https://finyang.net/" target="_blank" rel="noopener noreferrer">Visit FinYang</a></div>
+                    <p class="pp-note">There’s a free plan. The lending decision always stays with you.</p>
+                </div>
+                <div class="app-art"><div role="img" aria-label="FinYang AI checking a bank statement line by line on a laptop" style="position:absolute;container-type:inline-size;left:0;right:20px;top:clamp(48px,7vw,98px)"><div style="margin:0 6cqw;border-radius:2.6cqw 2.6cqw 0 0;padding:0.35cqw 0.35cqw 0;background:linear-gradient(180deg,#B8BECB,#5A6070)"><div style="position:relative;border-radius:2.3cqw 2.3cqw 0 0;background:#040509;padding:2.6cqw 1.5cqw 1.6cqw"><span style="position:absolute;left:50%;top:0.9cqw;width:0.9cqw;height:0.9cqw;margin-left:-0.45cqw;border-radius:50%;background:radial-gradient(circle at 40% 40%,#4A66A8,#10162A 60%)"></span><div style="position:relative;overflow:hidden;border-radius:0.8cqw;background:#0F1736;color:#E8EDFA;font:500 2.35cqw/1.3 Archivo,sans-serif"><div style="display:flex;justify-content:space-between;align-items:center;padding:1.8cqw 2.6cqw;background:#172250"><span style="display:flex;align-items:center;gap:1.4cqw"><img loading="lazy" decoding="async" src="../finyang-logo.svg" alt="" style="width:4cqw;height:4cqw"><b style="font-size:2.7cqw">Northbridge Bank, March 2026</b></span><span style="color:#F0CF85;font-weight:700">8 of 8 checked</span></div><div style="padding:0.6cqw 2.6cqw 1cqw"><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Opening balance</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA"></span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,480.00</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Cedar &amp; Co Market</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-86.40</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">12,393.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Alder Freight Ltd</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,200.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">16,593.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Quayside Properties</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,150.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">14,443.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Meridian Labs</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#7FE3B4">+4,920.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,363.60</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Brightwater Energy</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-312.75</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">19,050.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Loan repayment</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-1,640.00</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">17,410.85</span></div><div style="display:grid;grid-template-columns:2.6cqw 1fr 15cqw 15cqw;gap:1cqw;padding:1.28cqw 0;border-bottom:1px solid #232F63;align-items:center"><span style="color:#F0CF85">✓</span><span>Staff wages</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace;color:#A9B5DA">-2,348.25</span><span style="text-align:right;font-family:'IBM Plex Mono',monospace">15,062.60</span></div></div><div style="display:flex;justify-content:space-between;background:#F0CF85;color:#14182B;padding:1.7cqw 2.6cqw;font-weight:700;font-size:2.6cqw"><span>Matches the bank’s printed total</span><span>15,062.60</span></div><span style="position:absolute;inset:0;background:linear-gradient(116deg,rgba(255,255,255,0.09) 0%,rgba(255,255,255,0.02) 32%,rgba(255,255,255,0) 32.3%)"></span></div></div></div><div style="position:relative;height:2.5cqw;border-radius:0.3cqw 0.3cqw 2.4cqw 2.4cqw;background:linear-gradient(180deg,#E3E7EF 0%,#A4ABBA 22%,#6A7181 70%,#3C414D 100%);box-shadow:0 4cqw 6cqw -1cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:50%;top:0;width:15cqw;height:1.1cqw;margin-left:-7.5cqw;border-radius:0 0 1cqw 1cqw;background:linear-gradient(180deg,#6A7181,#8E95A5)"></span></div></div></div>
+            </div>
+        </section>
+        <section class="sec rows pp-film">
+            <article class="row prod">
+                <div class="row-copy"><h2>Built on figures you can trust.</h2><p>Each statement’s opening balance, closing balance and turnover are compared with what the bank printed. If something doesn’t add up, FinYang says so.</p></div>
+                <div class="product-media product-tall" style="--poster:url(../videos/finyang-side-poster.jpg)"><video src="../videos/finyang-side.mp4" muted loop playsinline preload="none" poster="../videos/finyang-side-poster.jpg" aria-label="FinYang AI promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
+            </article>
+        </section>
+        <section class="sec">
+            <h2>See a sample report</h2>
+            <div class="shots wide" tabindex="0" role="region" aria-label="FinYang AI screenshots"><figure><img src="../assets/img/products/finyang-cash-flow.webp" alt="FinYang AI: Twelve months of cash flow, month by month." width="1400" height="952" loading="lazy" decoding="async"><figcaption>Twelve months of cash flow, month by month.</figcaption></figure><figure><img src="../assets/img/products/finyang-ledger.webp" alt="FinYang AI: Every transaction in one ledger you can search." width="1400" height="952" loading="lazy" decoding="async"><figcaption>Every transaction in one ledger you can search.</figcaption></figure></div>
+            <p class="pp-note">From the public sample on finyang.net. The company is made up.</p>
+        </section>
+        <section class="sec on-dark feats" style="--tint: rgba(214,170,70,0.3)">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>What FinYang does</h2>
+            <div class="glass-grid"><div class="glass"><h3>Reads the page as printed</h3><p>Digital or scanned PDFs, and CSV files. It works out the country, currency and number format instead of relying on a bank template.</p></div><div class="glass"><h3>Checks it against the bank</h3><p>Balances and turnover are matched to the bank’s own totals. Anything that doesn’t add up is labelled, not hidden.</p></div><div class="glass"><h3>Shows where the money went</h3><p>What came in, what went out and who it went to, by category and month by month.</p></div><div class="glass"><h3>Tests if a loan is affordable</h3><p>Debt cover before and after the loan, month by month, against your own limits.</p></div><div class="glass"><h3>Looks for altered statements</h3><p>Broken balance chains, split deposits and money passed straight through, each with the rows behind it.</p></div><div class="glass"><h3>Writes the credit memo</h3><p>On the Platinum and Gold plans: a memo built from the checked figures, naming any months it couldn’t verify.</p></div><div class="glass"><h3>Reads annual accounts too</h3><p>Financial statements, trial balances and ledgers from PDF, Excel, Word or a photo, lined up year by year.</p></div><div class="glass"><h3>Answers questions</h3><p>Ask “What’s the largest recurring debit?” and see the transactions behind the answer.</p></div><div class="glass"><h3>Exports it all</h3><p>The ledger as Excel or CSV, reports as PDF, and answers from the chat as Word documents too.</p></div></div>
+        </section>
+        <section class="sec">
+            <h2>How it works</h2>
+            <ol class="how"><li><h3>Add the statements</h3><p>Upload PDFs or CSVs, forward an email, or bring files in from OneDrive, SharePoint or Zoho WorkDrive.</p></li><li><h3>It reads and checks them</h3><p>Every line goes into one ledger and is checked against the bank’s printed totals.</p></li><li><h3>Pick your question</h3><p>Where did the money go? Can they afford it? Is this statement honest?</p></li><li><h3>Export and decide</h3><p>Ask follow-up questions, then download the report. The decision is yours.</p></li></ol>
+        </section>
+        <section class="sec sec-line">
+            <div class="duo">
+                <div><h2>Who it’s for</h2><ul class="plain"><li>Lenders, credit teams and loan brokers</li><li>Accountants working from a client’s pile of PDFs</li><li>Forensic accountants and investigators</li><li>Compliance teams checking where money came from</li><li>Owners who want to see their own year clearly</li></ul></div>
+                <div><h2>Works with</h2><ul class="plain"><li>OneDrive, SharePoint and Zoho WorkDrive<small>Read-only, so nothing in your storage changes</small></li><li>Email<small>Forward statements to your team’s own inbox address, on paid plans</small></li><li>Excel, CSV, PDF and Word<small>For the files you download</small></li></ul></div>
+            </div>
+        </section>
+        <section class="sec sec-pale" id="questions">
+            <h2>Common questions</h2>
+            <div class="qa"><details><summary>Can it read statements from any bank?<i aria-hidden="true"></i></summary><div class="qa-a"><p>It reads the page as printed instead of matching it to a bank’s template, so a bank it hasn’t seen before isn’t a barrier. If it can’t check a statement against its own totals, it tells you.</p></div></details><details><summary>How can I tell if a bank statement has been altered?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Each line should move the running balance by exactly its own amount. FinYang checks that chain and shows the rows where it breaks. That’s a reason to look closer, not proof.</p></div></details><details><summary>Can it turn PDF statements into Excel?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. It builds one categorised ledger from the PDFs and exports it as an Excel workbook with real numbers and dates.</p></div></details><details><summary>Does FinYang decide whether to approve a loan?<i aria-hidden="true"></i></summary><div class="qa-a"><p>No. It gives you the figures and a suggested outcome against your own limits. The decision stays with you.</p></div></details><details><summary>What’s in each plan?<i aria-hidden="true"></i></summary><div class="qa-a"><p>The free and Silver plans show where the money went, and the free plan reads up to 5 pages per document. Loan affordability and altered-statement checks are on Platinum and Gold, and loan affordability isn’t available in every country. Prices are on finyang.net.</p></div></details><details><summary>Are my statements used to train AI?<i aria-hidden="true"></i></summary><div class="qa-a"><p>No. FinYang’s privacy policy says statements aren’t used to train AI and are never sold. You can delete your documents yourself.</p></div></details></div>
+            <p class="pp-note">Something else? <a class="underlined" href="./contact.html?service=finyang">Ask us</a></p>
+        </section>
+        <section class="sec">
+            <h2>More of our products</h2>
+            <div class="others"><a href="./slip-scan.html"><img src="../assets/img/icon-slip-scan.webp" alt="" width="48" height="48"><span><b>Slip-Scan</b>Reads receipts, gets them approved and sends them to your books.</span></a><a href="./upbook.html"><img src="../upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b>An AI bookkeeper and accountant you talk to in plain English.</span></a><a href="./cravematch.html"><img src="../assets/img/icon-cravematch.webp" alt="" width="48" height="48"><span><b>CraveMatch</b>Swipe to choose dinner, and cook what’s already in your fridge.</span></a><a href="./rafiki.html"><img src="../rafiki-icon.svg" alt="" width="48" height="48"><span><b>Rafiki</b>An AI helper anyone can text, from any phone.</span></a><a href="./afribush.html"><img src="../assets/img/icon-afribush.webp" alt="" width="48" height="48"><span><b>AfriBush</b>A safari app for places with no phone signal. In development.</span></a></div>
+        </section>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Want something like this for your business?</h2>
+            <div><p>The team behind FinYang AI builds software, apps and websites for clients, and helps customers find them.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
+        </section>
+    </main>
+
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
+                </div>
+                <div>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

@@ -13,6 +13,11 @@
         'Custom software': [10, 30],
         'Mobile app': [15, 40]
     };
+    // Low and high per MONTH, not counting what is paid to Google or Meta for the adverts themselves. Also placeholders.
+    const MONTHLY = {
+        'SEO': [1, 3],
+        'Google & Meta Ads': [1, 3]
+    };
     const SIZE_SCALE = { Small: 0.6, Medium: 1, Large: 2.2 };
     const CURRENCIES = { USD: ['$', 1], EUR: ['\u20ac', 0.9], GBP: ['\u00a3', 0.8] }; // approximate rates
 
@@ -38,21 +43,67 @@
         });
     });
 
-    /* ---------- Product strip: loops, and can be paused and scrolled by hand ---------- */
-    const strip = $('strip'), track = strip.querySelector('.strip-track'), stripBtn = $('strip-toggle');
-    if (reduceMotion) {
-        stripBtn.hidden = true;
-    } else {
-        const copy = track.firstElementChild.cloneNode(true);
-        copy.setAttribute('aria-hidden', 'true');
-        copy.inert = true;
-        track.append(copy);
-        stripBtn.addEventListener('click', () => {
-            const paused = strip.classList.toggle('paused');
-            stripBtn.textContent = paused ? 'Play' : 'Pause';
-            if (!paused) strip.scrollLeft = 0;
-        });
-    }
+    /* ---------- Product showcase ----------
+       A normal scrolling row: swipe it, use a trackpad, drag it with a mouse, or use the names and arrows. It never moves by itself. */
+    const show = $('show'), slides = [...show.querySelectorAll('.slide')], tabs = [...document.querySelectorAll('.show-tabs button')];
+    const prev = $('show-prev'), next = $('show-next');
+    let current = 0, target = -1, settle = 0;
+    const maxLeft = () => show.scrollWidth - show.clientWidth;
+    const leftOf = i => Math.min(slides[i].offsetLeft - slides[0].offsetLeft, maxLeft());
+    // How far each card is from its resting place at the left; the artwork uses it to slide at its own pace
+    const drift = () => slides.forEach((x, i) => x.style.setProperty('--p', Math.max(-1, Math.min(1, (leftOf(i) - show.scrollLeft) / x.offsetWidth)).toFixed(3)));
+    const mark = i => {
+        current = i;
+        tabs.forEach((t, k) => { if (k === i) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+        slides.forEach((x, k) => x.classList.toggle('on', k === i));
+        prev.disabled = i === 0;
+        next.disabled = i === slides.length - 1;
+    };
+    const go = i => {
+        target = Math.max(0, Math.min(slides.length - 1, i));
+        mark(target);
+        show.scrollTo({ left: leftOf(target), behavior: reduceMotion ? 'instant' : 'smooth' });
+    };
+    show.addEventListener('scroll', () => {
+        if (!reduceMotion) drift();
+        clearTimeout(settle);
+        settle = setTimeout(() => { target = -1; }, 160);
+        if (target >= 0) return; // on the way to a chosen product: keep that one marked
+        const x = show.scrollLeft, end = x >= maxLeft() - 2 && leftOf(current) < maxLeft() - 2;
+        const near = slides.reduce((best, _, k) => Math.abs(leftOf(k) - x) < Math.abs(leftOf(best) - x) ? k : best, 0);
+        const same = Math.abs(leftOf(near) - leftOf(current)) < 2; // wide screens: the last few share one position
+        mark(end ? slides.length - 1 : same ? current : near);
+    }, { passive: true });
+    tabs.forEach((t, i) => t.addEventListener('click', () => go(i)));
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    show.addEventListener('keydown', e => {
+        if (e.target !== show || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+        e.preventDefault();
+        go(current + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    // Drag with a mouse. Touch and trackpads already scroll the row natively.
+    let grab = null, dragged = false;
+    show.addEventListener('pointerdown', e => { dragged = false; if (e.pointerType === 'mouse' && e.button === 0) grab = { x: e.clientX, left: show.scrollLeft, from: current }; });
+    addEventListener('pointermove', e => {
+        if (!grab) return;
+        const dx = e.clientX - grab.x;
+        if (!dragged && Math.abs(dx) > 6) { dragged = true; target = -1; show.classList.add('dragging'); }
+        if (dragged) show.scrollLeft = grab.left - dx;
+    });
+    addEventListener('pointerup', e => {
+        if (!grab) return;
+        const dx = e.clientX - grab.x, from = grab.from;
+        grab = null;
+        if (!dragged) return;
+        show.classList.remove('dragging');
+        const near = slides.reduce((best, _, k) => Math.abs(leftOf(k) - show.scrollLeft) < Math.abs(leftOf(best) - show.scrollLeft) ? k : best, 0);
+        go(near === from && Math.abs(dx) > 60 ? from - Math.sign(dx) : near);
+    });
+    show.addEventListener('dragstart', e => e.preventDefault());
+    show.addEventListener('click', e => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
+    mark(0);
+    if (!reduceMotion) { drift(); addEventListener('resize', drift); }
 
     /* ---------- Estimate ---------- */
     const local = ['localhost', '127.0.0.1', ''].includes(location.hostname);
@@ -62,7 +113,7 @@
     const valueOf = group => group.find(pressed).textContent;
     let shown = new Set(opts.filter(pressed).map(o => o.dataset.name)); // lines already on the receipt don't animate in
     const range = ([a, b]) => `${CURRENCIES[valueOf(curs)][0]}${a}k \u2013 ${b}k`;
-    const amounts = name => RANGES[name].map(v => {
+    const amounts = name => (RANGES[name] || MONTHLY[name]).map(v => {
         const n = v * CURRENCIES[valueOf(curs)][1] * SIZE_SCALE[valueOf(sizes)];
         return n >= 10 ? Math.round(n) : Math.max(0.5, Math.round(n * 2) / 2);
     });
@@ -75,12 +126,17 @@
             const row = document.createElement('div'), left = document.createElement('span'), right = document.createElement('span');
             row.className = 'r-row' + (shown.has(name) ? '' : ' new');
             left.textContent = name;
-            right.textContent = !names.length ? '' : showRanges ? range(amounts(name)) : valueOf(sizes);
+            right.textContent = !names.length ? '' : showRanges ? range(amounts(name)) + (MONTHLY[name] ? ' /mo' : '') : valueOf(sizes);
             row.append(left, right);
             return row;
         }));
         shown = new Set(names);
-        if (showRanges) $('est-total').textContent = names.length ? totalOf(names) : '\u2013';
+        if (showRanges) {
+            const once = names.filter(n => RANGES[n]), monthly = names.filter(n => MONTHLY[n]), both = once.length && monthly.length;
+            $('est-total').textContent = !names.length ? '\u2013' : totalOf(once.length ? once : monthly) + (once.length ? '' : ' /mo');
+            $('est-monthly').hidden = !both;
+            $('est-monthly').textContent = both ? `plus ${totalOf(monthly)} a month` : '';
+        }
     }
     if (showRanges) {
         $('cur-wrap').hidden = false;
@@ -111,7 +167,7 @@
         e.preventDefault();
         const names = picked(), chosen = opts.filter(pressed);
         const lines = [names.length ? `I'd like a quote for: ${names.join(', ')}` : 'I\'d like a quote.', `Project size: ${valueOf(sizes)}`];
-        if (RANGES_CONFIRMED && names.length) lines.push(`Range shown on the website: ${totalOf(names)} (${valueOf(curs)})`);
+        if (RANGES_CONFIRMED && names.length) lines.push(`Range shown on the website: ${[$('est-total').textContent, $('est-monthly').textContent].filter(Boolean).join(', ')} (${valueOf(curs)})`);
         lines.push('', 'About the project: ');
         try {
             sessionStorage.setItem('estimate', JSON.stringify({ service: chosen.length === 1 ? chosen[0].dataset.service : 'project', email: $('est-email').value, body: lines.join('\n') }));
@@ -134,10 +190,11 @@
         }
       }
       const n = Math.max(24, Math.min(200, Math.round(w * h * o.density))), sp = o.speed;
-      const P = Array.from({ length: T.length + (T.length ? Math.round(n * 0.45) : n) }, (_, i) => { const g = T[i]; return { x: g ? g.x + (Math.random() - 0.5) * 260 : Math.random() * w, y: g ? g.y + (Math.random() - 0.5) * 260 : Math.random() * h, vx: (Math.random() - 0.5) * sp, vy: (Math.random() - 0.5) * sp, r: Math.random() * 1.6 + 0.6, g, f: Math.random() * 6.28, c: g ? g.c : dots[i % 3] }; });
+      const P = Array.from({ length: T.length + (T.length ? Math.round(n * 0.45) : n) }, (_, i) => { const g = T[i]; return { x: g ? g.x + (Math.random() - 0.5) * 260 : Math.random() * w, y: g ? g.y + (Math.random() - 0.5) * 260 : Math.random() * h, vx: (Math.random() - 0.5) * sp, vy: (Math.random() - 0.5) * sp, r: Math.random() * 1.6 + 0.6, z: g ? 0.25 : Math.random(), g, f: Math.random() * 6.28, c: g ? g.c : dots[i % 3] }; });
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) P.forEach((p) => { if (p.g) { p.x = p.g.x; p.y = p.g.y; } });
       const ms = cv.mouse = cv.mouse || { x: -9999, y: -9999 }, L = o.link, L2 = L * L;
       if (!cv.hooked) { cv.hooked = true; const H = cv.parentElement; H.addEventListener('pointermove', (e) => { const R = cv.getBoundingClientRect(), z = R.width / cv.clientWidth || 1; ms.x = (e.clientX - R.left) / z; ms.y = (e.clientY - R.top) / z; }); H.addEventListener('pointerleave', () => { ms.x = ms.y = -9999; }); }
+      const lean = { x: 0, y: 0 };
       const step = (t) => {
         for (const p of P) {
           if (p.g) { p.vx = (p.vx + (p.g.x + Math.cos(t * 0.6 + p.f) * 1.8 - p.x) * 0.009) * 0.9; p.vy = (p.vy + (p.g.y + Math.sin(t * 0.8 + p.f) * 1.8 - p.y) * 0.009) * 0.9; }
@@ -150,10 +207,17 @@
       cv.made = true;
       return (t) => {
         step(t); x.clearRect(0, 0, w, h);
-        const seg = (a, b, c, wd) => { x.strokeStyle = c; x.lineWidth = wd; x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke(); };
+        // near dots shift more than far ones as the pointer moves, so the field has depth
+        const inside = ms.x > -999;
+        lean.x += ((inside ? ms.x / w - 0.5 : 0) - lean.x) * 0.05; lean.y += ((inside ? ms.y / h - 0.5 : 0) - lean.y) * 0.05;
+        for (const p of P) { p.sx = p.x - lean.x * 70 * p.z; p.sy = p.y - lean.y * 70 * p.z; }
+        const seg = (a, b, c, wd) => { x.strokeStyle = c; x.lineWidth = wd; x.beginPath(); x.moveTo(a.sx, a.sy); x.lineTo(b.sx, b.sy); x.stroke(); };
         for (let i = T.length; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y, d2 = dx * dx + dy * dy; if (d2 < L2) seg(P[i], P[j], `rgba(${line},${(1 - d2 / L2) * 0.28})`, 0.8); }
         for (let i = 1; i < T.length; i++) if (T[i].join) { const d = Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y); if (d < 130) seg(P[i - 1], P[i], `rgba(${T[i].c},${T[i].a * (1 - d / 130)})`, T[i].a > 0.5 ? 1.6 : 1); }
-        for (const p of P) { x.fillStyle = `rgba(${p.c},${p.g ? 0.95 : 0.55})`; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.3); x.fill(); }
+        for (const p of P) {
+          if (!p.g && p.z > 0.9 && window.softDot) { window.softDot(x, p.sx, p.sy, 5 + p.r * 5, p.c); continue; } // closest to you, so out of focus
+          x.fillStyle = `rgba(${p.c},${p.g ? 0.95 : 0.35 + p.z * 0.35})`; x.beginPath(); x.arc(p.sx, p.sy, p.r, 0, 6.3); x.fill();
+        }
       };
     }
     function drawHalo(x, w, h) {

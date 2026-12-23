@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
+    <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Swipe through 1,200+ recipes, see what you can cook from your own fridge, and track meals, movement and sleep in one daily score. Free on Android, no ads.">
+    <title>CraveMatch: the recipe app that helps you pick dinner | AppCraft</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/cravematch.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="CraveMatch: the recipe app that helps you pick dinner | AppCraft">
+    <meta property="og:description" content="Swipe through 1,200+ recipes, see what you can cook from your own fridge, and track meals, movement and sleep in one daily score. Free on Android, no ads.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/cravematch.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/cravematch.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="CraveMatch">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"SoftwareApplication","name":"CraveMatch","description":"Swipe through 1,200+ recipes, see what you can cook from your own fridge, and track meals, movement and sleep in one daily score. Free on Android, no ads.","applicationCategory":"LifestyleApplication","operatingSystem":"Android","url":"https://www.appcraftstudios.com/pages/cravematch.html","image":"https://www.appcraftstudios.com/assets/og/cravematch.jpg","publisher":{"@id":"https://www.appcraftstudios.com/#org"},"sameAs":["https://www.cravematch.app/","https://play.google.com/store/apps/details?id=com.appcraftstudios.cravematch"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.appcraftstudios.com/pages/products.html"},{"@type":"ListItem","position":3,"name":"CraveMatch","item":"https://www.appcraftstudios.com/pages/cravematch.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there an app that tells me what to cook with what I have?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add your food to CraveMatch by scanning, photographing or typing it in, and each recipe shows how much of it you already have."}},{"@type":"Question","name":"Is CraveMatch free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The recipes, fridge, grocery list, household matching and a daily workout are free, with no ads. Photo scans and the AI coach share a small free allowance each month, and an optional Pro plan adds more. You’ll need an account, which is free too."}},{"@type":"Question","name":"Is it on iPhone and Android?","acceptedAnswer":{"@type":"Answer","text":"It’s on Google Play for Android phones now. The iPhone version isn’t in the App Store yet."}},{"@type":"Question","name":"Can it count calories from a photo?","acceptedAnswer":{"@type":"Answer","text":"It can estimate them. Photograph your plate and it lists the foods it sees, with calories, protein, carbs and sugar. You can change the portions."}},{"@type":"Question","name":"Does it work with my fitness tracker?","acceptedAnswer":{"@type":"Answer","text":"If your tracker’s app shares its data with Health Connect on Android, CraveMatch can read it with your permission. It doesn’t connect to trackers directly."}}]}]}</script>
+    <!-- /Search and sharing -->
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
+    </header>
+
+    <main id="main">
+        <!-- Product page -->
+        <section class="page-hero pp p-cravematch" style="--tint: rgba(240,104,80,0.55)">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in app-in">
+                <div>
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="./products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">CraveMatch</span></nav>
+                    <div class="row-id"><img src="../assets/img/icon-cravematch.webp" alt="" width="52" height="52"><span><b>CraveMatch</b><br>Live on Android</span></div>
+                    <h1>Swipe right <span>on dinner.</span></h1>
+                    <p>CraveMatch helps you decide what to cook. Swipe through more than 1,200 recipes, see what you can make from your own fridge, and track your meals, movement and sleep in one daily score.</p>
+                    <div class="row-links"><div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.cravematch" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div><a class="underlined" href="https://www.cravematch.app/" target="_blank" rel="noopener noreferrer">Visit CraveMatch</a></div>
+                    <p class="pp-note">Free, with no ads. The iPhone version is on its way.</p>
+                </div>
+                <div class="app-art"><div style="position:absolute;container-type:inline-size;left:7%;top:92px;width:228px;transform:rotate(-5deg)"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="../assets/img/cravematch-vitality.webp" alt="CraveMatch daily vitality score" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div><div style="position:absolute;container-type:inline-size;right:5%;top:34px;width:262px;transform:rotate(4deg)"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><img loading="lazy" decoding="async" src="../assets/img/cravematch-swipe.webp" alt="Swiping through recipes in CraveMatch" style="display:block;width:100%"><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
+            </div>
+        </section>
+        <section class="sec">
+            <h2>See it in the app</h2>
+            <div class="shots" tabindex="0" role="region" aria-label="CraveMatch screenshots"><figure><img src="../assets/img/products/cravematch-vitality.webp" alt="CraveMatch: Your day in one score." width="640" height="1422" loading="lazy" decoding="async"><figcaption>Your day in one score.</figcaption></figure><figure><img src="../assets/img/products/cravematch-fridge.webp" alt="CraveMatch: What’s in the fridge, and what needs using first." width="640" height="1422" loading="lazy" decoding="async"><figcaption>What’s in the fridge, and what needs using first.</figcaption></figure><figure><img src="../assets/img/products/cravematch-meal-scan.webp" alt="CraveMatch: Photograph your plate to log the meal." width="640" height="1422" loading="lazy" decoding="async"><figcaption>Photograph your plate to log the meal.</figcaption></figure><figure><img src="../assets/img/products/cravematch-week.webp" alt="CraveMatch: Your week in one grid." width="640" height="1422" loading="lazy" decoding="async"><figcaption>Your week in one grid.</figcaption></figure></div>
+            <p class="pp-note">Sample data. CraveMatch is for general wellbeing. It isn’t medical advice.</p>
+        </section>
+        <section class="sec on-dark feats" style="--tint: rgba(240,104,80,0.55)">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>What CraveMatch does</h2>
+            <div class="glass-grid"><div class="glass"><h3>Settles what’s for dinner</h3><p>Swipe right to save a dish, left to pass. It learns what you like, then you pick one from tonight’s shortlist.</p></div><div class="glass"><h3>Knows your fridge</h3><p>Scan a barcode, photograph a shelf or type it in. Every recipe shows how much of it you already have.</p></div><div class="glass"><h3>Saves food from the bin</h3><p>A reminder before something goes off, and recipes that use it.</p></div><div class="glass"><h3>Logs meals from a photo</h3><p>It estimates the calories, protein, carbs and sugar. You can adjust each portion.</p></div><div class="glass"><h3>Gives you one daily score</h3><p>Meals, movement and sleep in a single score out of 100, with tips on what to do next.</p></div><div class="glass"><h3>Guides your workouts</h3><p>A suggestion each day with animated moves, rep counters and rest breaks. No equipment needed.</p></div><div class="glass"><h3>Writes the grocery list</h3><p>Adds what’s missing in one tap, skips what you have, and groups it by aisle.</p></div><div class="glass"><h3>Helps a household agree</h3><p>Share an invite code, and it combines everyone’s tastes and ranks the dinners you’re all likely to enjoy.</p></div><div class="glass"><h3>Adapts to your cycle</h3><p>If you track your cycle, meals and workouts adjust to each phase. That data stays on your phone.</p></div></div>
+        </section>
+        <section class="sec">
+            <h2>How it works</h2>
+            <ol class="how"><li><h3>Say what you like</h3><p>Pick your favourite cuisines and your goals.</p></li><li><h3>Add what’s in your fridge</h3><p>Scan it, photograph it or type it in.</p></li><li><h3>Swipe and lock in dinner</h3><p>Missing ingredients go on your grocery list.</p></li><li><h3>Cook it</h3><p>Follow the steps with built-in timers. The meal is logged when you finish.</p></li></ol>
+        </section>
+        <section class="sec sec-line">
+            <div class="duo">
+                <div><h2>Who it’s for</h2><ul class="plain"><li>Anyone tired of deciding what to cook</li><li>Couples, families and housemates who need to agree</li><li>Home cooks who hate throwing food away</li><li>People who’d rather photograph a plate than type it in</li></ul></div>
+                <div><h2>Works with</h2><ul class="plain"><li>Health Connect on Android<small>Reads your steps, sleep, heart rate and weight if you allow it</small></li><li>Fitness trackers<small>If the tracker’s own app shares its data with Health Connect</small></li><li>Home screen widgets<small>For tonight’s dinner, groceries and food about to expire</small></li></ul></div>
+            </div>
+        </section>
+        <section class="sec sec-pale" id="questions">
+            <h2>Common questions</h2>
+            <div class="qa"><details><summary>Is there an app that tells me what to cook with what I have?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Add your food to CraveMatch by scanning, photographing or typing it in, and each recipe shows how much of it you already have.</p></div></details><details><summary>Is CraveMatch free?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. The recipes, fridge, grocery list, household matching and a daily workout are free, with no ads. Photo scans and the AI coach share a small free allowance each month, and an optional Pro plan adds more. You’ll need an account, which is free too.</p></div></details><details><summary>Is it on iPhone and Android?<i aria-hidden="true"></i></summary><div class="qa-a"><p>It’s on Google Play for Android phones now. The iPhone version isn’t in the App Store yet.</p></div></details><details><summary>Can it count calories from a photo?<i aria-hidden="true"></i></summary><div class="qa-a"><p>It can estimate them. Photograph your plate and it lists the foods it sees, with calories, protein, carbs and sugar. You can change the portions.</p></div></details><details><summary>Does it work with my fitness tracker?<i aria-hidden="true"></i></summary><div class="qa-a"><p>If your tracker’s app shares its data with Health Connect on Android, CraveMatch can read it with your permission. It doesn’t connect to trackers directly.</p></div></details></div>
+            <p class="pp-note">Something else? <a class="underlined" href="./contact.html?service=cravematch">Ask us</a></p>
+        </section>
+        <section class="sec">
+            <h2>More of our products</h2>
+            <div class="others"><a href="./slip-scan.html"><img src="../assets/img/icon-slip-scan.webp" alt="" width="48" height="48"><span><b>Slip-Scan</b>Reads receipts, gets them approved and sends them to your books.</span></a><a href="./upbook.html"><img src="../upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b>An AI bookkeeper and accountant you talk to in plain English.</span></a><a href="./finyang.html"><img src="../finyang-logo.svg" alt="" width="48" height="48"><span><b>FinYang AI</b>Reads bank statements and checks them against the bank’s own totals.</span></a><a href="./rafiki.html"><img src="../rafiki-icon.svg" alt="" width="48" height="48"><span><b>Rafiki</b>An AI helper anyone can text, from any phone.</span></a><a href="./afribush.html"><img src="../assets/img/icon-afribush.webp" alt="" width="48" height="48"><span><b>AfriBush</b>A safari app for places with no phone signal. In development.</span></a></div>
+        </section>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Want something like this for your business?</h2>
+            <div><p>The team behind CraveMatch builds software, apps and websites for clients, and helps customers find them.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
+        </section>
+    </main>
+
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
+                </div>
+                <div>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

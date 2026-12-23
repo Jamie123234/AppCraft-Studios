@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
+    <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rafiki is an AI helper that works by SMS. Text a question from any phone, even a basic one, and get a short answer back. No data, Wi-Fi or app on your phone.">
+    <title>Rafiki: AI by text message, no internet needed | AppCraft Studios</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/rafiki.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="Rafiki: AI by text message, no internet needed | AppCraft Studios">
+    <meta property="og:description" content="Rafiki is an AI helper that works by SMS. Text a question from any phone, even a basic one, and get a short answer back. No data, Wi-Fi or app on your phone.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/rafiki.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/rafiki.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Rafiki">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.appcraftstudios.com/pages/products.html"},{"@type":"ListItem","position":3,"name":"Rafiki","item":"https://www.appcraftstudios.com/pages/rafiki.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use AI without the internet?","acceptedAnswer":{"@type":"Answer","text":"With Rafiki, yes. You send an ordinary text and the answer comes back by SMS, so your phone needs no data. Rafiki does the online part for you."}},{"@type":"Question","name":"Does it work on a basic keypad phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. If your phone can send and receive texts, it can use Rafiki."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"The Rafiki site says there’s no subscription or app fee. Your mobile network’s normal message rates apply."}},{"@type":"Question","name":"Is Rafiki available where I live?","acceptedAnswer":{"@type":"Answer","text":"Not yet. It hasn’t launched. African countries come first."}},{"@type":"Question","name":"Can I rely on the answers?","acceptedAnswer":{"@type":"Answer","text":"Treat them as a starting point. Rafiki uses Google’s Gemini AI and can make mistakes, so check anything important with a teacher, a farming adviser or a clinician."}}]}]}</script>
+    <!-- /Search and sharing -->
+    <link rel="icon" href="../favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site.css">
+    <link rel="stylesheet" href="../assets/shared.css">
+    <link rel="stylesheet" href="../assets/home.css">
+    <link rel="stylesheet" href="../assets/pages.css">
+</head>
+<body class="home">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site" id="main-header">
+        <div class="wrap nav">
+            <a href="/" class="brand">
+                <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
+                <span>AppCraft Studios</span>
+            </a>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <a href="/#estimate" class="btn btn-light">Price a project
+                <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
+            </a>
+            <button class="menu-btn" id="menu-toggle" aria-label="Open menu" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
+            </button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
+    </header>
+
+    <main id="main">
+        <!-- Product page -->
+        <section class="page-hero pp p-rafiki" style="--tint: rgba(200,90,36,0.55)">
+            <canvas data-particles aria-hidden="true"></canvas>
+            <div class="top-in app-in">
+                <div>
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="./products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">Rafiki</span></nav>
+                    <div class="row-id"><img src="../rafiki-icon.svg" alt="" width="52" height="52"><span><b>Rafiki</b><br>Coming soon</span></div>
+                    <h1>AI on any phone, <span>by text message.</span></h1>
+                    <p>Rafiki is an AI helper you use by SMS. Text a question from any phone, even a basic keypad one, and get a short answer back. Your phone needs no data, Wi-Fi or app.</p>
+                    <div class="row-links"><a class="pill pill-blue" href="./contact.html?service=rafiki">Talk to us about Rafiki</a><a class="underlined" href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Rafiki</a></div>
+                    <p class="pp-note">Rafiki hasn’t launched yet.</p>
+                </div>
+                <div class="app-art"><svg viewBox="0 0 290 500" role="img" aria-label="Rafiki answering a farming question by SMS on a keypad phone" style="position:absolute;left:50%;top:26px;width:310px;margin-left:-155px;height:535px;font-family:Archivo,sans-serif;filter:drop-shadow(0 30px 28px rgba(0,0,0,0.6))"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A505D"/><stop offset="0.05" stop-color="#1F2229"/><stop offset="0.94" stop-color="#1B1E25"/><stop offset="1" stop-color="#59606E"/></linearGradient><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30343E"/><stop offset="0.5" stop-color="#22252D"/><stop offset="1" stop-color="#181A20"/></linearGradient><linearGradient id="rk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#444A57"/><stop offset="1" stop-color="#2A2E37"/></linearGradient><linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDF3E0"/><stop offset="1" stop-color="#D3E0BF"/></linearGradient></defs><rect x="4" y="0" width="282" height="580" rx="44" fill="url(#rb)"/><rect x="10" y="4" width="270" height="580" rx="39" fill="url(#rf)"/><rect x="112" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="121" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="130" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="139" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="148" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="157" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="166" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><rect x="175" y="17" width="5" height="5" rx="2.5" fill="#07080B"/><text x="145" y="42" font-size="12.5" fill="#C3C9D4" font-weight="600" text-anchor="middle">rafiki</text><rect x="20" y="52" width="250" height="262" rx="14" fill="#050608"/><rect x="30" y="62" width="230" height="242" rx="4" fill="url(#rs)"/><path d="M38 77h3v5h-3zM43 74h3v8h-3zM48 71h3v11h-3z" fill="#1E3324"/><text x="145" y="83" font-size="14" fill="#1E3324" font-weight="700" text-anchor="middle">Rafiki</text><rect x="232" y="72" width="19" height="10" rx="2" fill="none" stroke="#1E3324" stroke-width="1.4"/><rect x="234" y="74" width="12" height="6" fill="#1E3324"/><path d="M30 90h230" stroke="#1E3324" stroke-opacity="0.25"/><rect x="84" y="97" width="168" height="72" rx="9" fill="#24523A"/><text x="95" y="119" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">Cabbage leaves are</text><text x="95" y="139" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">yellow. What should</text><text x="95" y="159" font-size="15.5" fill="#fff" font-weight="500" text-anchor="start">I do?</text><g class="reply"><rect x="38" y="175" width="184" height="92" rx="9" fill="#fff"/><text x="49" y="197" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">Too much water, or a</text><text x="49" y="217" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">nutrient issue. Has it</text><text x="49" y="237" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">rained a lot? Any</text><text x="49" y="257" font-size="15.5" fill="#14251A" font-weight="500" text-anchor="start">yellow new leaves?</text></g><text x="40" y="295" font-size="14" fill="#1E3324" font-weight="700" text-anchor="start">Reply</text><text x="250" y="295" font-size="14" fill="#1E3324" font-weight="700" text-anchor="end">Back</text><path d="M30 62H190L96 304H30Z" fill="#fff" opacity="0.1"/><rect x="30" y="332.5" width="66" height="46" rx="18" fill="#07080B"/><rect x="30" y="330" width="66" height="46" rx="18" fill="url(#rk)"/><rect x="30.6" y="330.6" width="64.8" height="44.8" rx="17.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><path d="M48 353h30" stroke="#4FCB83" stroke-width="5" stroke-linecap="round"/><rect x="102" y="326.5" width="86" height="58" rx="22" fill="#07080B"/><rect x="102" y="324" width="86" height="58" rx="22" fill="url(#rk)"/><rect x="102.6" y="324.6" width="84.8" height="56.8" rx="21.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><rect x="122" y="338" width="46" height="30" rx="12" fill="#14161B" stroke="#6C7382" stroke-width="1.2"/><rect x="194" y="332.5" width="66" height="46" rx="18" fill="#07080B"/><rect x="194" y="330" width="66" height="46" rx="18" fill="url(#rk)"/><rect x="194.6" y="330.6" width="64.8" height="44.8" rx="17.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><path d="M212 353h30" stroke="#F0705A" stroke-width="5" stroke-linecap="round"/><rect x="30" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="67" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">1</text><rect x="108" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">2</text><text x="159" y="417" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">abc</text><rect x="186" y="394.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="392" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="392.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="418" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">3</text><text x="237" y="417" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">def</text><rect x="30" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="56" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">4</text><text x="81" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">ghi</text><rect x="108" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">5</text><text x="159" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">jkl</text><rect x="186" y="440.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="438" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="438.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="464" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">6</text><text x="237" y="463" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">mno</text><rect x="30" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="30" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="30.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="56" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">7</text><text x="81" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">pqrs</text><rect x="108" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="108" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="108.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="134" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">8</text><text x="159" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">tuv</text><rect x="186" y="486.5" width="74" height="38" rx="13" fill="#07080B"/><rect x="186" y="484" width="74" height="38" rx="13" fill="url(#rk)"/><rect x="186.6" y="484.6" width="72.8" height="36.8" rx="12.4" fill="none" stroke="#fff" stroke-opacity="0.14" stroke-width="1.2"/><text x="212" y="510" font-size="20" fill="#fff" font-weight="600" text-anchor="middle">9</text><text x="237" y="509" font-size="12.5" fill="#B9C0CC" font-weight="500" text-anchor="middle">wxyz</text></svg></div>
+            </div>
+        </section>
+        <section class="sec rows pp-film">
+            <article class="row prod p-raf">
+                <div class="row-copy"><h2>A question. A text back.</h2><p>In Sub-Saharan Africa, 65% of people live within reach of mobile internet but don’t use it. Rafiki is for them: ordinary words in, a short and useful reply out.</p><p class="row-note">Source: <a class="src" href="https://www.gsma.com/somic/wp-content/uploads/2025/09/The-State-of-Mobile-Internet-Connectivity-2025-Overview-Report.pdf" target="_blank" rel="noopener noreferrer">GSMA, 2025</a>. The messages are examples.</p></div>
+                <div class="product-media product-tall sms"><div class="sms-thread" role="img" aria-label="Example text conversation with Rafiki"><div class="sms-head"><img src="../rafiki-icon.svg" alt=""><div><b>Rafiki</b><small>Plain SMS</small></div><em>0 KB data</em></div><p class="me" style="--i:0">Paid 800 for 20kg maize. Fair retail price?</p><p class="bot" style="--i:1">40 per kg. With a mark-up, perhaps 50 to 55.</p><p class="me" style="--i:2">Cabbage leaves are yellow. What should I do?</p><p class="bot" style="--i:3">Too much water, or a nutrient issue. Has it rained a lot?</p><p class="me" style="--i:4">Give me an algebra question.</p><p class="bot" style="--i:5">Solve 2(x-3)=10. Text your answer, or NEXT.</p></div></div>
+            </article>
+        </section>
+        <section class="sec on-dark feats" style="--tint: rgba(200,90,36,0.55)">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>What Rafiki is built to do</h2>
+            <div class="glass-grid"><div class="glass"><h3>Work on any phone</h3><p>If it can send a text, it can use Rafiki. No smartphone needed.</p></div><div class="glass"><h3>Need nothing installed</h3><p>No app, no form and no password. Your phone number is all it takes.</p></div><div class="glass"><h3>Keep it short</h3><p>Answers fit in a text. Ask for more detail and it sends a longer one.</p></div><div class="glass"><h3>Help with everyday questions</h3><p>Schoolwork, crops, shop prices, basic health information or a message to an employer.</p></div><div class="glass"><h3>Look things up</h3><p>It can do sums and look up exchange rates, the weather and short facts.</p></div><div class="glass"><h3>Remember the conversation</h3><p>Ask a follow-up without starting again. Text RESET to clear it, or STOP to opt out.</p></div></div>
+        </section>
+        <section class="sec">
+            <h2>How it works</h2>
+            <ol class="how"><li><h3>Send a text</h3><p>Say hi, or just ask.</p></li><li><h3>Use your own words</h3><p>There are no menus or codes to learn.</p></li><li><h3>Read the reply</h3><p>It comes back as an ordinary text message.</p></li><li><h3>Carry on</h3><p>Ask a follow-up, or start again whenever you like.</p></li></ol>
+        </section>
+        <section class="sec sec-line">
+            <div class="duo">
+                <div><h2>Who it’s for</h2><ul class="plain"><li>People with a signal but no affordable data</li><li>Learners who want help with schoolwork</li><li>Farmers with questions about their crops</li><li>Shop owners and traders working out prices</li><li>Organisations that want to reach people by SMS</li></ul></div>
+                <div><h2>Works with</h2><ul class="plain"><li>Any phone that can text<small>From basic keypad phones to smartphones</small></li><li>Any mobile network<small>It uses ordinary SMS. Your network’s message rates apply</small></li></ul></div>
+            </div>
+        </section>
+        <section class="sec sec-pale" id="questions">
+            <h2>Common questions</h2>
+            <div class="qa"><details><summary>Can I use AI without the internet?<i aria-hidden="true"></i></summary><div class="qa-a"><p>With Rafiki, yes. You send an ordinary text and the answer comes back by SMS, so your phone needs no data. Rafiki does the online part for you.</p></div></details><details><summary>Does it work on a basic keypad phone?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. If your phone can send and receive texts, it can use Rafiki.</p></div></details><details><summary>How much does it cost?<i aria-hidden="true"></i></summary><div class="qa-a"><p>The Rafiki site says there’s no subscription or app fee. Your mobile network’s normal message rates apply.</p></div></details><details><summary>Is Rafiki available where I live?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Not yet. It hasn’t launched. African countries come first.</p></div></details><details><summary>Can I rely on the answers?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Treat them as a starting point. Rafiki uses Google’s Gemini AI and can make mistakes, so check anything important with a teacher, a farming adviser or a clinician.</p></div></details></div>
+            <p class="pp-note">Something else? <a class="underlined" href="./contact.html?service=rafiki">Ask us</a></p>
+        </section>
+        <section class="sec">
+            <h2>More of our products</h2>
+            <div class="others"><a href="./slip-scan.html"><img src="../assets/img/icon-slip-scan.webp" alt="" width="48" height="48"><span><b>Slip-Scan</b>Reads receipts, gets them approved and sends them to your books.</span></a><a href="./upbook.html"><img src="../upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b>An AI bookkeeper and accountant you talk to in plain English.</span></a><a href="./finyang.html"><img src="../finyang-logo.svg" alt="" width="48" height="48"><span><b>FinYang AI</b>Reads bank statements and checks them against the bank’s own totals.</span></a><a href="./cravematch.html"><img src="../assets/img/icon-cravematch.webp" alt="" width="48" height="48"><span><b>CraveMatch</b>Swipe to choose dinner, and cook what’s already in your fridge.</span></a><a href="./afribush.html"><img src="../assets/img/icon-afribush.webp" alt="" width="48" height="48"><span><b>AfriBush</b>A safari app for places with no phone signal. In development.</span></a></div>
+        </section>
+        <section class="end on-dark">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>Want something like this for your business?</h2>
+            <div><p>The team behind Rafiki builds software, apps and websites for clients, and helps customers find them.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
+        </section>
+    </main>
+
+    <footer class="site">
+        <div class="wrap">
+            <div class="foot-grid">
+                <div>
+                    <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
+                </div>
+                <div>
+                    <h5>Services</h5>
+                    <ul>
+                        <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
+                        <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
+                        <li><a href="./services.html#crm">CRM systems</a></li>
+                        <li><a href="./services.html#integrations">Integrations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Products</h5>
+                    <ul>
+                        <li><a href="./slip-scan.html">Slip-Scan</a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Company</h5>
+                    <ul>
+                        <li><a href="./products.html">All products</a></li>
+                        <li><a href="./contact.html">Contact</a></li>
+                        <li><a href="./privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="./terms-of-service.html">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <span>&copy; 2026 AppCraft Studios (Pty) Ltd. All rights reserved.</span>
+                <nav><a href="./privacy-policy.html">Privacy</a><a href="./terms-of-service.html">Terms</a><a href="./contact.html">Support</a></nav>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../assets/site.js"></script>
+</body>
+</html>

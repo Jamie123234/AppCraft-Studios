@@ -5,8 +5,22 @@
     <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
     <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Slip-Scan captures every receipt line item with AI, runs team expense approvals and syncs to Xero and Sage.">
-    <title>Slip-Scan - AppCraft Studios</title>
+    <meta name="description" content="Slip-Scan reads every line of your receipts and invoices, gets them approved, and sends them to Xero, Sage or QuickBooks. On iPhone, Android and the web.">
+    <title>Slip-Scan: receipt scanner for Xero, Sage and QuickBooks | AppCraft</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/slip-scan.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="Slip-Scan: receipt scanner for Xero, Sage and QuickBooks | AppCraft">
+    <meta property="og:description" content="Slip-Scan reads every line of your receipts and invoices, gets them approved, and sends them to Xero, Sage or QuickBooks. On iPhone, Android and the web.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/slip-scan.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/slip-scan.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Slip-Scan">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"SoftwareApplication","name":"Slip-Scan","description":"Slip-Scan reads every line of your receipts and invoices, gets them approved, and sends them to Xero, Sage or QuickBooks. On iPhone, Android and the web.","applicationCategory":"FinanceApplication","operatingSystem":"iOS, Android, Web","url":"https://www.appcraftstudios.com/pages/slip-scan.html","image":"https://www.appcraftstudios.com/assets/og/slip-scan.jpg","publisher":{"@id":"https://www.appcraftstudios.com/#org"},"sameAs":["https://www.slip-scan.com/","https://apps.apple.com/us/app/slip-scan/id6754660832","https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Products","item":"https://www.appcraftstudios.com/pages/products.html"},{"@type":"ListItem","position":3,"name":"Slip-Scan","item":"https://www.appcraftstudios.com/pages/slip-scan.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Slip-Scan send receipts to Xero, Sage or QuickBooks?","acceptedAnswer":{"@type":"Answer","text":"Yes. It connects directly to Xero, Sage and QuickBooks Online and sends receipts in as bills or expenses. You don’t need any other bookkeeping software in between. This is part of the Business and Enterprise plans."}},{"@type":"Question","name":"Is there a free version?","acceptedAnswer":{"@type":"Answer","text":"Yes. Slip-Scan is free to start and doesn’t ask for a card. Current plans and prices are on slip-scan.com."}},{"@type":"Question","name":"Does it read every item, or just the total?","acceptedAnswer":{"@type":"Answer","text":"Every item. It reads the shop, date, each line, tax, tips, discounts and the total. On the free plan that covers your first 20 scans. After that, free scans read the shop, date, tax and total."}},{"@type":"Question","name":"Can my team scan receipts for me to approve?","acceptedAnswer":{"@type":"Answer","text":"Yes. Invite people as managers, employees or your accountant. They scan, and you or their manager approve or decline each one."}},{"@type":"Question","name":"Can I email receipts in?","acceptedAnswer":{"@type":"Answer","text":"Yes. You get your own Slip-Scan email address, and anything you forward to it is read and filed. On the web you can also connect Outlook and other mailboxes."}},{"@type":"Question","name":"Can I use it on my computer?","acceptedAnswer":{"@type":"Answer","text":"Yes. The same account works on iPhone, iPad, Android and in your web browser."}}]}]}</script>
+    <!-- /Search and sharing -->
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +39,7 @@
                 <img src="../assets/img/logo-mark.webp" alt="AppCraft Studios logo">
                 <span>AppCraft Studios</span>
             </a>
-            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
+            <nav class="nav-links" aria-label="Main"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="./contact.html">Contact</a></nav>
             <a href="/#estimate" class="btn btn-light">Price a project
                 <span class="arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
             </a>
@@ -33,36 +47,46 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M10 17h10"/></svg>
             </button>
         </div>
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile"><a href="./services.html">What we do</a><a href="/#process">How we work</a><a href="./products.html" aria-current="page">Products</a><a href="/#founder">About</a><a href="/#estimate">Price a project</a><a href="./contact.html">Contact</a></nav>
     </header>
 
     <main id="main">
-        <section class="page-hero">
+        <!-- Product page -->
+        <section class="page-hero pp p-slip-scan" style="--tint: rgba(29,87,230,0.55)">
             <canvas data-particles aria-hidden="true"></canvas>
             <div class="top-in app-in">
                 <div>
+                    <nav class="crumbs" aria-label="Breadcrumb"><a href="./products.html">Products</a><span aria-hidden="true">/</span><span aria-current="page">Slip-Scan</span></nav>
                     <div class="row-id"><img src="../assets/img/icon-slip-scan.webp" alt="" width="52" height="52"><span><b>Slip-Scan</b><br>Live on iOS, Android and web</span></div>
                     <h1>Snap it. <span>It’s in the books.</span></h1>
-                    <p>Slip-Scan reads every line of your receipts and invoices, gets them approved, and sends them straight to Xero or Sage.</p>
-                    <div class="row-links"><div class="stores">
-                    <a class="store" href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4.1ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
-                    <a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
-                </div></div>
+                    <p>Slip-Scan is a receipt scanner for businesses. It reads every line of a receipt or invoice, gets it approved, and sends it straight to Xero, Sage or QuickBooks.</p>
+                    <div class="row-links"><div class="stores"><a class="store" href="https://apps.apple.com/us/app/slip-scan/id6754660832" target="_blank" rel="noopener noreferrer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8c1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.7 1.3-2.7s-2.4-1-2.4-4.1ZM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4Z" fill="currentColor" stroke="none"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="store" href="https://play.google.com/store/apps/details?id=com.appcraftstudios.slip_scan" target="_blank" rel="noopener noreferrer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5 15.5 12 5 20.5v-17Z"/><path d="m5 3.5 13 6.8L15.5 12M5 20.5l13-6.8"/></svg><span><small>Get it on</small><b>Google Play</b></span></a></div><a class="underlined" href="https://www.slip-scan.com/" target="_blank" rel="noopener noreferrer">Visit slip-scan.com</a></div>
+                    <p class="pp-note">Free to start, no card needed.</p>
                 </div>
                 <div class="app-art"><div style="position:absolute;container-type:inline-size;left:50%;margin-left:-146px;width:292px;top:34px"><div style="position:relative;border-radius:17cqw;padding:1.5cqw;background:linear-gradient(100deg,#F2F4F9 0%,#A9B0C0 4%,#6C7385 14%,#8E95A6 50%,#5D6475 86%,#A9B0C0 96%,#F2F4F9 100%);box-shadow:0 1cqw 2cqw rgba(0,0,0,0.35),0 12cqw 22cqw -6cqw rgba(0,0,0,0.65)"><span style="position:absolute;left:-0.9cqw;top:34cqw;width:1.3cqw;height:8cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:49cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;left:-0.9cqw;top:68cqw;width:1.3cqw;height:15cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><span style="position:absolute;right:-0.9cqw;top:54cqw;width:1.3cqw;height:24cqw;border-radius:0.7cqw;background:linear-gradient(90deg,#8C93A5,#2B2F3A 60%,#171A21)"></span><div style="position:relative;border-radius:15.8cqw;padding:2.7cqw;background:#030407;box-shadow:inset 0 0 0 0.35cqw #3A3F4C"><div style="position:relative;border-radius:13.2cqw;overflow:hidden;background:#fff"><div style="background:#EFF3FC;color:#0A0E26;font:500 4.7cqw/1.4 Archivo,sans-serif;height:196cqw;white-space:normal"><div style="height:13.4cqw;box-sizing:border-box;padding:0 7cqw 0 8.4cqw;display:flex;justify-content:space-between;align-items:center;background:#EFF3FC;color:#0A0E26;font:600 4.6cqw/1 Archivo,sans-serif"><span>9:41</span><svg viewBox="0 0 66 14" aria-hidden="true" style="width:17.5cqw;height:3.8cqw;display:block"><path d="M0 9h3v4H0zM5 7h3v6H5zM10 4h3v9h-3zM15 1h3v12h-3z" fill="#0A0E26"/><path d="M24 5.2a9 9 0 0 1 12.600 0M26.600 8a5.300 5.300 0 0 1 7.400 0" fill="none" stroke="#0A0E26" stroke-width="1.900" stroke-linecap="round"/><circle cx="30.300" cy="11.300" r="1.700" fill="#0A0E26"/><rect x="42" y="1.500" width="20" height="11" rx="3.200" fill="none" stroke="#0A0E26" stroke-width="1.200" opacity="0.5"/><rect x="44" y="3.500" width="14" height="7" rx="1.600" fill="#0A0E26"/><path d="M63.500 5v4" stroke="#0A0E26" stroke-width="1.600" stroke-linecap="round" opacity="0.5"/></svg></div><div style="padding:3cqw 5cqw 0"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4cqw"><b style="font-size:7.2cqw;letter-spacing:-0.03em">New slip</b><span style="color:#0B6B4B;font-weight:700;font-size:4.2cqw">Read in full</span></div><div style="position:relative;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:5.4cqw 5cqw 4.6cqw;font-family:'IBM Plex Mono',monospace;font-size:4.4cqw;line-height:1.65"><div style="text-align:center;font-weight:600;font-size:4.9cqw">COASTAL FUEL &amp; GO</div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Fuel</span><span>55.83</span></div><div style="display:flex;justify-content:space-between;gap:2cqw;"><span>Tax</span><span>8.37</span></div><div style="border-top:0.5cqw dashed #9AA3BC;margin:3cqw 0"></div><div style="display:flex;justify-content:space-between;gap:2cqw;font-weight:600;font-size:5.4cqw"><span>TOTAL</span><span>$64.20</span></div><div class="scan" style="position:absolute;left:0;right:0;top:0;height:23cqw;background:linear-gradient(180deg,rgba(29,87,230,0),rgba(29,87,230,0.2));border-bottom:0.8cqw solid #1D57E6"></div></div><div style="margin-top:3.4cqw;background:#fff;border-radius:4.4cqw;box-shadow:0 0.6cqw 2.4cqw rgba(24,48,144,0.09);padding:1cqw 5cqw"><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Category</span></span><span><b>Travel</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0;border-bottom:1px solid #E4E9F5"><span><span style="color:#5B6685">Paid by</span></span><span><b>Ben S.</b></span></div><div style="display:flex;justify-content:space-between;gap:2cqw;padding:3cqw 0"><span><span style="color:#5B6685">Approved by</span></span><span><b>Liam K.</b></span></div></div><div style="margin-top:4cqw;background:#1D57E6;color:#fff;font-weight:700;font-size:5cqw;padding:4.2cqw;border-radius:4.4cqw;text-align:center">Sent to Xero ✓</div></div></div><span style="position:absolute;left:50%;top:2.6cqw;width:27cqw;height:7.6cqw;margin-left:-13.5cqw;border-radius:4cqw;background:#000"><span style="position:absolute;right:2.2cqw;top:2.3cqw;width:3cqw;height:3cqw;border-radius:50%;background:radial-gradient(circle at 38% 36%,#4A66A8 0%,#141B33 45%,#05070D 100%)"></span></span><span style="position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,0.2) 0%,rgba(255,255,255,0.05) 24%,rgba(255,255,255,0) 24.4%)"></span></div></div></div></div></div>
             </div>
         </section>
-        <section class="sec rows">
-            <article class="row prod p-slip">
-                <div class="row-copy">
-                    <h2>Every receipt, captured and filed.</h2>
-                    <p>For one person keeping track of expenses, or a whole company with approvals.</p>
-                    <ul class="facts"><li><b>Team approvals</b>Expenses go through as many levels of sign-off as you need.</li><li><b>Accounting sync</b>Export directly to Xero and Sage.</li><li><b>Every line read</b>Subtotals, taxes, dates and categories.</li><li><b>Reports</b>Spending dashboards and profit and loss at a glance.</li></ul>
-                </div>
-                <div class="product-media product-tall" style="--poster:url(../videos/slip-scan-side-poster.jpg)"><video src="../videos/slip-scan-side.mp4" muted loop playsinline preload="none" poster="../videos/slip-scan-side-poster.jpg" aria-label="Slip-Scan promo video"></video><button class="media-ctrl" type="button" aria-label="Pause video"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg><span>Pause</span></button><div class="media-progress"><i></i></div></div>
-            </article>
+        <section class="sec">
+            <h2>See it in the app</h2>
+            <div class="shots" tabindex="0" role="region" aria-label="Slip-Scan screenshots"><figure><img src="../assets/img/products/slip-scan-scan.webp" alt="Slip-Scan: Scan one slip, or a whole stack at once." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Scan one slip, or a whole stack at once.</figcaption></figure><figure><img src="../assets/img/products/slip-scan-receipt.webp" alt="Slip-Scan: Every line is read and filled in for you." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Every line is read and filled in for you.</figcaption></figure><figure><img src="../assets/img/products/slip-scan-approve.webp" alt="Slip-Scan: Approve a claim, send it back or decline it." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Approve a claim, send it back or decline it.</figcaption></figure><figure><img src="../assets/img/products/slip-scan-books.webp" alt="Slip-Scan: Send it to your books as you save it." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Send it to your books as you save it.</figcaption></figure><figure><img src="../assets/img/products/slip-scan-ask.webp" alt="Slip-Scan: Ask your receipts a question." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Ask your receipts a question.</figcaption></figure><figure><img src="../assets/img/products/slip-scan-reports.webp" alt="Slip-Scan: Reports ready for tax time." width="640" height="1377" loading="lazy" decoding="async"><figcaption>Reports ready for tax time.</figcaption></figure></div>
+            <p class="pp-note">Sample data. Expense claims and the Schedule C report are on the web and Android for now.</p>
         </section>
-        <section class="sec sec-pale" id="support">
+        <section class="sec on-dark feats" style="--tint: rgba(29,87,230,0.55)">
+            <canvas data-particles="soft" aria-hidden="true"></canvas>
+            <h2>What Slip-Scan does</h2>
+            <div class="glass-grid"><div class="glass"><h3>Reads every line</h3><p>Shop, date, tax, tip, total and each item are filled in for you. Anything it can’t read is flagged, so you only check that part.</p></div><div class="glass"><h3>Sends it to your books</h3><p>Receipts go straight to Xero, Sage or QuickBooks Online with the account and supplier filled in. No other bookkeeping software is needed.</p></div><div class="glass"><h3>Gets it approved</h3><p>Your team scans. A manager sees the photo and the amount, then approves or declines it. The owner can check the managers’ slips too.</p></div><div class="glass"><h3>Takes receipts any way</h3><p>Use the camera, photos, PDFs or a stack of slips, or forward an email to your own Slip-Scan address.</p></div><div class="glass"><h3>Makes the reports</h3><p>Profit and loss, tax, and spending by category, card or item. Download them as Excel, PDF or CSV.</p></div><div class="glass"><h3>Answers questions</h3><p>Ask “What was my biggest expense in March?” and get the answer from your own receipts.</p></div><div class="glass"><h3>Handles claims and mileage</h3><p>People claim back what they paid themselves. Trips are measured in the Android app or typed in on the web, and paid at your rate.</p></div><div class="glass"><h3>Works in your currency</h3><p>More than 150 currencies, and receipts in other languages can be translated into English.</p></div><div class="glass"><h3>Has a desk for accountants</h3><p>Accounting firms see every client’s receipts in one place and send approved slips to each client’s Xero.</p></div></div>
+        </section>
+        <section class="sec">
+            <h2>How it works</h2>
+            <ol class="how"><li><h3>Take a photo</h3><p>Snap the slip, forward the email, or drop in a PDF.</p></li><li><h3>Check what it read</h3><p>Slip-Scan fills everything in and points out anything it couldn’t read.</p></li><li><h3>Get it approved</h3><p>A manager sees the photo and the amount and decides. On your own? Skip this.</p></li><li><h3>Send it to your books</h3><p>Send it to Xero, Sage or QuickBooks, or download the file.</p></li></ol>
+        </section>
+        <section class="sec sec-line">
+            <div class="duo">
+                <div><h2>Who it’s for</h2><ul class="plain"><li>Small businesses whose staff hand in slips</li><li>Freelancers who want tidy records at tax time</li><li>Managers who approve what the team spends</li><li>Accountants and bookkeepers with many clients</li></ul></div>
+                <div><h2>Works with</h2><ul class="plain"><li>Xero, Sage and QuickBooks Online<small>On the Business and Enterprise plans</small></li><li>Outlook and most other mailboxes<small>Gmail connection is coming; forwarding works from any address</small></li><li>Excel, PDF and CSV</li><li>Upbook<small>Optional. Slip-Scan sends to your books without it</small></li></ul></div>
+            </div>
+        </section>
+        <section class="sec sec-line" id="support">
             <h2>Help and privacy</h2>
             <div class="caps">
                 <div><h3>Need support?</h3><p>Answers to common questions, and a direct line to our support team.</p><p><a class="underlined" href="./slip-scan-support.html">Get support</a></p></div>
@@ -70,10 +94,19 @@
                 <div><h3>Your account and data</h3><p>You’re in control of your data, and can delete your account at any time.</p><p><a class="underlined" href="./slip-scan-account-deletion.html">Delete an account</a></p></div>
             </div>
         </section>
+        <section class="sec sec-pale" id="questions">
+            <h2>Common questions</h2>
+            <div class="qa"><details><summary>Can Slip-Scan send receipts to Xero, Sage or QuickBooks?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. It connects directly to Xero, Sage and QuickBooks Online and sends receipts in as bills or expenses. You don’t need any other bookkeeping software in between. This is part of the Business and Enterprise plans.</p></div></details><details><summary>Is there a free version?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Slip-Scan is free to start and doesn’t ask for a card. Current plans and prices are on slip-scan.com.</p></div></details><details><summary>Does it read every item, or just the total?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Every item. It reads the shop, date, each line, tax, tips, discounts and the total. On the free plan that covers your first 20 scans. After that, free scans read the shop, date, tax and total.</p></div></details><details><summary>Can my team scan receipts for me to approve?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. Invite people as managers, employees or your accountant. They scan, and you or their manager approve or decline each one.</p></div></details><details><summary>Can I email receipts in?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. You get your own Slip-Scan email address, and anything you forward to it is read and filed. On the web you can also connect Outlook and other mailboxes.</p></div></details><details><summary>Can I use it on my computer?<i aria-hidden="true"></i></summary><div class="qa-a"><p>Yes. The same account works on iPhone, iPad, Android and in your web browser.</p></div></details></div>
+            <p class="pp-note">Something else? <a class="underlined" href="./slip-scan-support.html">Ask us</a></p>
+        </section>
+        <section class="sec">
+            <h2>More of our products</h2>
+            <div class="others"><a href="./upbook.html"><img src="../upbook-icon.svg" alt="" width="48" height="48"><span><b>Upbook</b>An AI bookkeeper and accountant you talk to in plain English.</span></a><a href="./finyang.html"><img src="../finyang-logo.svg" alt="" width="48" height="48"><span><b>FinYang AI</b>Reads bank statements and checks them against the bank’s own totals.</span></a><a href="./cravematch.html"><img src="../assets/img/icon-cravematch.webp" alt="" width="48" height="48"><span><b>CraveMatch</b>Swipe to choose dinner, and cook what’s already in your fridge.</span></a><a href="./rafiki.html"><img src="../rafiki-icon.svg" alt="" width="48" height="48"><span><b>Rafiki</b>An AI helper anyone can text, from any phone.</span></a><a href="./afribush.html"><img src="../assets/img/icon-afribush.webp" alt="" width="48" height="48"><span><b>AfriBush</b>A safari app for places with no phone signal. In development.</span></a></div>
+        </section>
         <section class="end on-dark">
             <canvas data-particles="soft" aria-hidden="true"></canvas>
             <h2>Want something like this for your business?</h2>
-            <div><p>The team behind Slip-Scan builds custom software, apps and business systems for clients.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
+            <div><p>The team behind Slip-Scan builds software, apps and websites for clients, and helps customers find them.</p><div class="row-links"><a class="pill pill-white" href="/#estimate">Price your project</a><a class="underlined" href="./services.html">See what we do</a></div></div>
         </section>
     </main>
 
@@ -82,28 +115,30 @@
             <div class="foot-grid">
                 <div>
                     <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
-                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
                 </div>
                 <div>
                     <h5>Services</h5>
                     <ul>
                         <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
                         <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
                         <li><a href="./services.html#crm">CRM systems</a></li>
                         <li><a href="./services.html#integrations">Integrations</a></li>
-                        <li><a href="./services.html#accounting">Accounting systems</a></li>
-                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
                     <h5>Products</h5>
                     <ul>
                         <li><a href="./slip-scan.html">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
                     </ul>
                 </div>
                 <div>

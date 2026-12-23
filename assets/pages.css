@@ -152,3 +152,96 @@ html[data-theme="dark"] .home .store small, .home .end .store small { color: #46
     .doc-with-toc, .request, .app-in { grid-template-columns: minmax(0, 1fr); }
     .app-in > div:first-child { padding-bottom: 0; }
 }
+
+/* ========== Product pages ========== */
+.crumbs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 30px; font-size: 16px; color: var(--soft); }
+.crumbs a { padding: 4px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--rule); }
+.crumbs a:hover { color: var(--link); text-decoration-color: currentColor; }
+.pp .app-art { isolation: isolate; height: clamp(440px, 37vw, 540px); overflow: visible; overflow-y: clip; }
+.home .pp { --glow: color-mix(in srgb, var(--tint) 30%, transparent); }
+html[data-theme="dark"] .home .pp { --glow: color-mix(in srgb, var(--tint) 58%, transparent); }
+.home .pp h1 { font-size: clamp(42px, 5.6vw, 88px); }
+.pp .row-links { margin-top: 32px; }
+.pp-note { margin-top: 20px; font-size: 16px; color: var(--soft); }
+.sec-head { max-width: 40em; }
+.sec-head > p { margin-top: 18px; font-size: 20px; color: var(--soft); }
+
+/* Steps, in the order people do them */
+.how { list-style: none; counter-reset: step; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 36px clamp(28px, 3vw, 52px); }
+.how li { counter-increment: step; }
+.how li::before { content: counter(step); display: block; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 40px; line-height: 1; font-weight: 600; font-stretch: 93%; letter-spacing: -0.04em; color: var(--link); }
+.how h3 { font-size: 26px; line-height: 1.1; font-weight: 600; font-stretch: 95%; letter-spacing: -0.025em; }
+.how p { margin-top: 10px; color: var(--soft); }
+
+/* Real screenshots: a row that swipes on phones */
+.shots { display: flex; justify-content: space-between; gap: clamp(14px, 1.8vw, 28px); margin: clamp(32px, 4vw, 56px) calc(-1 * var(--pad)) 0; padding: 4px var(--pad) 18px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.shots figure { flex: 1 1 0; min-width: 186px; max-width: 370px; margin: 0; scroll-snap-align: start; }
+.shots img { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 0 0 1px var(--rule); }
+.shots figcaption { margin-top: 14px; font-size: 16px; line-height: 1.4; color: var(--soft); }
+.shots.wide figure { max-width: none; }
+.shots.wide img { border-radius: 16px; }
+
+/* Works with, and who it is for */
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px clamp(40px, 7vw, 120px); align-items: start; }
+.home .duo h2 { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.02; }
+.plain { list-style: none; margin: 26px 0 0; padding: 0; border-bottom: 1px solid var(--rule); font-size: 19px; }
+.plain li { padding: 14px 0; border-top: 1px solid var(--rule); }
+.plain small { display: block; font-size: 16px; color: var(--soft); }
+
+/* Other products */
+.others { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin-top: clamp(28px, 3vw, 44px); }
+.others a { display: flex; flex-direction: column; gap: 14px; padding: 22px; border: 1.5px solid var(--rule); border-radius: 22px; background: var(--bg); transition: border-color 0.2s; }
+.others a:hover { border-color: var(--link); }
+.others img { width: 48px; height: 48px; border-radius: 12px; object-fit: contain; }
+.others b { display: block; font-size: 20px; letter-spacing: -0.02em; }
+.others span { font-size: 16px; line-height: 1.4; color: var(--soft); }
+
+@media (max-width: 1100px) { .others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+    .others { grid-template-columns: minmax(0, 1fr); }
+    .shots figure { flex: none; width: min(62vw, 260px); }
+    .shots.wide figure { width: 86vw; }
+    .others a { flex-direction: row; align-items: center; padding: 16px; }
+    .pp .app-art { height: 420px; }
+}
+.sec-line { border-top: 1px solid var(--rule); }
+.pp-film { padding-bottom: 0; }
+.row h2 a:hover { color: var(--link); }
+.own-art { position: relative; display: block; height: clamp(430px, 36vw, 540px); border-radius: 28px; background: radial-gradient(520px 440px at 60% 46%, var(--tint), transparent 72%), #0C1230; }
+.own-art::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+
+/* What it does: glass cards over drifting dots */
+.feats { position: relative; overflow: hidden; color: #fff; background: #070B22; }
+.feats canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.feats::before, .feats::after { content: ''; position: absolute; width: max(46vw, 420px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, var(--tint), transparent); pointer-events: none; }
+.feats::before { left: -8%; top: -6%; translate: 0 calc(var(--sy, 0) * 190px); }
+.feats::after { right: -10%; bottom: -12%; background: radial-gradient(closest-side, rgba(29,87,230,0.42), transparent); translate: 0 calc(var(--sy, 0) * -150px); }
+.feats > h2, .glass-grid { position: relative; z-index: 1; }
+.glass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(32px, 4vw, 56px); }
+.glass { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; min-height: 196px; padding: clamp(22px, 2vw, 32px); border: 1px solid rgba(175,198,255,0.17); border-radius: 24px; background: linear-gradient(155deg, rgba(255,255,255,0.105), rgba(255,255,255,0.03)); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); transition: border-color 0.3s; }
+.glass::before { content: ''; position: absolute; inset: 0; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), var(--tint), transparent 72%); opacity: 0; transition: opacity 0.35s; }
+.glass > * { position: relative; }
+.glass h3 { font-size: clamp(23px, 1.9vw, 30px); line-height: 1.08; font-weight: 600; font-stretch: 95%; letter-spacing: -0.028em; }
+.glass p { margin-top: 10px; color: #CDD7F3; }
+@media (hover: hover) { .glass:hover { border-color: rgba(195,212,255,0.46); } .glass:hover::before { opacity: 0.85; } }
+/* wider cards set a rhythm and fill every row */
+@media (min-width: 1000px) {
+    .glass:nth-child(1), .glass:nth-child(4), .glass:last-child { grid-column: span 2; }
+    .glass:nth-child(1) h3 { font-size: clamp(32px, 3.2vw, 50px); line-height: 1; }
+    .glass:nth-child(1) p { max-width: 32em; font-size: 20px; }
+    .glass:nth-child(1), .glass:nth-child(2) { min-height: 250px; }
+}
+@media (max-width: 999px) { .glass-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .glass:first-child:nth-last-child(odd) { grid-column: span 2; } }
+@media (max-width: 640px) { .glass-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; } .glass:first-child:nth-last-child(odd) { grid-column: auto; } .glass { min-height: 0; } }
+
+/* Screenshots: neighbours drift apart a little as you scroll */
+@media (min-width: 900px) {
+    .shots:not(.wide) { padding-top: 34px; padding-bottom: 34px; }
+    .shots:not(.wide) figure:nth-child(odd) { translate: 0 calc(var(--sy, 0) * 30px); }
+    .shots:not(.wide) figure:nth-child(even) { translate: 0 calc(var(--sy, 0) * -30px); }
+}
+.row-note .src { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The film's play control is a small round icon; its label stays available to screen readers through aria-label */
+.pp-film .media-ctrl { width: 44px; height: 44px; padding: 0; justify-content: center; }
+.pp-film .media-ctrl span { display: none; }

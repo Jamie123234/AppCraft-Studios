@@ -5,8 +5,22 @@
     <!-- Day/night theme, set before paint: light 06:00-18:59 local time, dark otherwise. ?theme=light|dark forces one. -->
     <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search).get('theme');function pick(){var h=new Date().getHours();return q==='light'||q==='dark'?q:(h>=6&&h<19?'light':'dark');}d.dataset.theme=pick();setInterval(function(){var t=pick();if(t!==d.dataset.theme){d.dataset.theme=t;document.dispatchEvent(new Event('themechange'));}},60000);})();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact AppCraft Studios about our products or a custom software, app, CRM, integration, accounting or website project.">
-    <title>Contact Us - AppCraft Studios</title>
+    <meta name="description" content="Talk to AppCraft Studios about custom software, an app, a website, an accounting system, SEO or an ad campaign, or get help with one of our products.">
+    <title>Contact AppCraft Studios | Start a project or get support</title>
+    <!-- Search and sharing -->
+    <link rel="canonical" href="https://www.appcraftstudios.com/pages/contact.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AppCraft Studios">
+    <meta property="og:title" content="Contact AppCraft Studios | Start a project or get support">
+    <meta property="og:description" content="Talk to AppCraft Studios about custom software, an app, a website, an accounting system, SEO or an ad campaign, or get help with one of our products.">
+    <meta property="og:url" content="https://www.appcraftstudios.com/pages/contact.html">
+    <meta property="og:image" content="https://www.appcraftstudios.com/assets/og/appcraft.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AppCraft Studios">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.appcraftstudios.com/#org","name":"AppCraft Studios","legalName":"AppCraft Studios (Pty) Ltd","url":"https://www.appcraftstudios.com/","logo":"https://www.appcraftstudios.com/appcraft_studios.png","founder":{"@type":"Person","name":"Jamie Abrahams"},"description":"A software studio that builds custom software, mobile apps, websites, accounting systems, CRMs and integrations, and runs SEO, Google Ads and Meta Ads."},{"@type":"ContactPage","name":"Contact AppCraft Studios","url":"https://www.appcraftstudios.com/pages/contact.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.appcraftstudios.com/"},{"@type":"ListItem","position":2,"name":"Contact","item":"https://www.appcraftstudios.com/pages/contact.html"}]}]}</script>
+    <!-- /Search and sharing -->
     <link rel="icon" href="../favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,12 +79,12 @@
                             <label for="subject">What is it about?</label>
                             <select name="subject" id="subject" required>
                                 <option value="General Inquiry">General Studio Inquiry</option>
-                                <option value="Slip-Scan Business Support">Slip-Scan · Enterprise &amp; Team Support</option>
-                                <option value="FinYang AI Platform Inquiries">FinYang AI · Financial Intelligence &amp; Underwriting</option>
-                                <option value="Upbook AI Accounting">Upbook · Plain-English AI Accounting</option>
-                                <option value="CraveMatch Vitality">CraveMatch · Vitality, Nutrition &amp; Fitness</option>
-                                <option value="Rafiki SMS AI">Rafiki · Offline SMS AI Partnerships</option>
-                                <option value="AfriBush Early Access">AfriBush · Safari OS &amp; Hardware Mesh</option>
+                                <option value="Slip-Scan Business Support" data-service="slip-scan">Slip-Scan · Help or team setup</option>
+                                <option value="FinYang AI Platform Inquiries" data-service="finyang">FinYang AI · Bank statement analysis</option>
+                                <option value="Upbook AI Accounting" data-service="upbook">Upbook · AI bookkeeper</option>
+                                <option value="CraveMatch Vitality" data-service="cravematch">CraveMatch · Recipes and wellbeing</option>
+                                <option value="Rafiki SMS AI" data-service="rafiki">Rafiki · AI by SMS</option>
+                                <option value="AfriBush Early Access" data-service="afribush">AfriBush · Early access</option>
                                 <optgroup label="New project">
                                     <option value="New Project" data-service="project">New Project (more than one service)</option>
                                     <option value="Custom Engineering Partnership" data-service="custom-software">Custom Software</option>
@@ -79,6 +93,8 @@
                                     <option value="Integration Project" data-service="integrations">Integrations</option>
                                     <option value="Accounting System Project" data-service="accounting">Accounting System</option>
                                     <option value="Website Build" data-service="websites">Website Build</option>
+                                    <option value="SEO Project" data-service="seo">SEO</option>
+                                    <option value="Google and Meta Ads" data-service="ads">Google Ads and Meta Ads</option>
                                 </optgroup>
                             </select>
                         </div>
@@ -101,28 +117,30 @@
             <div class="foot-grid">
                 <div>
                     <a href="/" class="brand"><img src="../appcraft_studios.png" alt="AppCraft Studios logo"><span>AppCraft Studios</span></a>
-                    <p>Custom software, apps and business systems, from the studio behind Slip-Scan, FinYang AI, Upbook and CraveMatch.</p>
+                    <p>Custom software, apps, websites, SEO and ads, from the studio behind Slip-Scan, Upbook, FinYang AI and CraveMatch.</p>
                 </div>
                 <div>
                     <h5>Services</h5>
                     <ul>
                         <li><a href="./services.html#custom-software">Custom software</a></li>
+                        <li><a href="./services.html#websites">Websites</a></li>
+                        <li><a href="./services.html#seo">SEO</a></li>
+                        <li><a href="./services.html#ads">Google and Meta Ads</a></li>
                         <li><a href="./services.html#apps">Mobile apps</a></li>
+                        <li><a href="./services.html#accounting">Accounting systems</a></li>
                         <li><a href="./services.html#crm">CRM systems</a></li>
                         <li><a href="./services.html#integrations">Integrations</a></li>
-                        <li><a href="./services.html#accounting">Accounting systems</a></li>
-                        <li><a href="./services.html#websites">Website builds</a></li>
                     </ul>
                 </div>
                 <div>
                     <h5>Products</h5>
                     <ul>
                         <li><a href="./slip-scan.html">Slip-Scan</a></li>
-                        <li><a href="https://finyang.net/" target="_blank" rel="noopener noreferrer">FinYang AI</a></li>
-                        <li><a href="https://upbook.vercel.app/" target="_blank" rel="noopener noreferrer">Upbook</a></li>
-                        <li><a href="https://cravematch.app" target="_blank" rel="noopener noreferrer">CraveMatch</a></li>
-                        <li><a href="https://rafiki-sms.vercel.app/" target="_blank" rel="noopener noreferrer">Rafiki<small>Soon</small></a></li>
-                        <li><a href="https://afribush.com/" target="_blank" rel="noopener noreferrer">AfriBush<small>2026</small></a></li>
+                        <li><a href="./upbook.html">Upbook</a></li>
+                        <li><a href="./finyang.html">FinYang AI</a></li>
+                        <li><a href="./cravematch.html">CraveMatch</a></li>
+                        <li><a href="./rafiki.html">Rafiki<small>Soon</small></a></li>
+                        <li><a href="./afribush.html">AfriBush<small>Soon</small></a></li>
                     </ul>
                 </div>
                 <div>
